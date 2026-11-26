@@ -1,0 +1,19 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# API 확인 스크립트 결과
+tools/api_check/results/
+tools/api_check/cache/
+
+# 빌드·IDE
+__pycache__/
+build/
+.gradle/
+node_modules/
+dist/
+.idea/
+.vscode/
+*.log
+.DS_Store
