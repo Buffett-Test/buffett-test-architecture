@@ -1,6 +1,7 @@
 """
 기업명(또는 종목코드)과 기준일을 받아 평가 입력 md(15개 요소 + 시세·가치지표 + 5년 시세 추이)를 만듭니다. AI 요약은 하지 않습니다.
 
+- 시세·가치지표와 시세 추이는 {기준일}_price/{기업}_시세.md 에 따로 저장 (git 제외, 재배포 금지)
 - 필요: .env 의 DART_API_KEY, DATA_GO_KR_KEY, KRX_API_KEY (선택: TARGET_STOCKS, CORP_CODES)
 - 실행: python make_sample.py [기업명|종목코드 ...] [--date YYYYMMDD]
         기업을 생략하면 TARGET_STOCKS, 날짜를 생략하면 가장 최근 영업일
@@ -541,7 +542,12 @@ def main():
             failed.append(f"{code}: {type(e).__name__} {e}")
             continue
         path = next(iter(out.glob(f"**/{name}_통합_입력.md")), out / f"{name}_통합_입력.md")
-        path.write_text(md, encoding="utf-8")
+        # 시세는 재배포가 금지돼 있어 git 에서 제외하는 별도 파일에 둔다
+        body, mark, price = md.partition("## 시세·가치지표")
+        path.write_text(body, encoding="utf-8")
+        price_dir = out.parent / f"{out.name}_price"
+        price_dir.mkdir(exist_ok=True)
+        (price_dir / f"{name}_시세.md").write_text(mark + price, encoding="utf-8")
         print(f"{name}: {len(md):,}자 → {path.relative_to(SAMPLES)}" + (f"  [확인] {'; '.join(issues)}" if issues else ""),
               flush=True)
     if failed:

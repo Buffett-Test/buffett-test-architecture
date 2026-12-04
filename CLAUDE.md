@@ -16,7 +16,7 @@
 | `docs/architecture/AI_ARCHITECTURE_TEST_REDESIGN.md` | VDCE 실험의 배경·데이터셋·모델 선정 근거 |
 | `docs/data/데이터_소스_정리.md` | 사용하는 API, 실제 호출로 확인한 결과, 가공 규칙 |
 | `docs/data/정기보고서_요소_정리.md` | 정기보고서에서 평가에 넣는 15개 요소 |
-| `docs/data/samples/` | AI 실험용 샘플 입력: 2023-12-05 기준 반도체·제약바이오 20개 (`tools/api_check/make_sample.py`로 생성) |
+| `docs/data/samples/` | AI 실험용 샘플 입력: 2023-12-05 기준 반도체·제약바이오 20개 (`tools/api_check/make_sample.py`로 생성). 시세는 git에 올리지 않고 `*_price/`, `*_masked/`에 로컬 보관 |
 | `docs/data/api_check_results/` | OpenDART API 실제 호출 결과 (2026-11-25) |
 | `docs/법적가이드라인.md` | 운영 범위와 법적 주의 사항 |
 | `tools/api_check/` | OpenDART API 확인 스크립트 |

@@ -7,6 +7,10 @@
 tools/api_check/results/
 tools/api_check/cache/
 
+# 시세가 든 파일 (KRX·공공데이터포털 시세는 재배포 금지)
+docs/data/samples/*_price/
+docs/data/samples/*_masked/
+
 # 빌드·IDE
 __pycache__/
 build/
