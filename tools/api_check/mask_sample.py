@@ -5,7 +5,8 @@
         --dry 는 LLM 을 부르지 않고 규칙 변환 결과만 cache/mask/preview/ 에 씁니다.
 - 필요(--dry 제외): .env 의 GMS_KEY, GMS_URL(OpenAI Responses API 주소), GMS_MODEL
 - 입력: docs/data/samples/{기준일}/ 의 본문 + {기준일}_price/ 의 시세 (make_sample.py 가 생성)
-- 결과: docs/data/samples/{기준일}_masked/Company-X##.md (본문·시세를 합친 파일, 시세가 들어 git 제외)
+- 결과: docs/data/samples/{기준일}_masked/Company-X##.md (본문·시세를 합친 파일, git 제외)
+        저장소용 사본은 {기준일}_masked_public/ (원본과 같은 시장 수치를 뺌)
 - 별칭 대응표와 변환 계수는 cache/mask/map.json (AI 입력에 넣지 않음, 커밋하지 않음)
 - 매출 기준(=100)은 최근 사업연도 매출. 원본이 억원 단위 반올림이라 매출이 작은 회사는 오차가 큽니다.
 """
@@ -293,7 +294,20 @@ def leaks(doc, forbidden):
     return found
 
 
+def public(doc):
+    """저장소에 올리는 사본: 마스킹해도 원본과 같은 시장 수치(회전율, 수익률, 변동성, 고저 대비, PER·PBR)는 뺀다"""
+    head, mark, price = doc.partition("## 시세·가치지표")
+    price = re.sub(r"^- (?:수익률|변동성|5년 최고|상대 거래량)[^\n]*\n", "", price, flags=re.M)
+    price = re.sub(r" / 기준일 회전율 [\d.]+%|\. 회전율 = [^\n]*?상장주식수", "", price)
+    price = re.sub(r"^- PER (?![=])[^\n]*?(?=ROE )", "- ", price, flags=re.M)
+    price = re.sub(r"^(\|(?:[^|\n]*\|){5})[^|\n]*\|$", r"\1", price, flags=re.M)  # 봉 표의 회전율 열
+    return head + mark + price
+
+
 def demo():
+    got = public("## 시세·가치지표 [E1]\n- 종가 100 (T0) / 기준일 회전율 0.46%\n- PER 3.1 / PBR 1.86 / ROE -1.6%\n"
+                 "- 수익률: 1년 +1%\n| 월 | 시 | 고 | 저 | 종 | 회전율(%) |\n|---|---|---|---|---|---|\n| T0월 | 1 | 2 | 3 | 100.0 | 7.7 |\n")
+    assert got == "## 시세·가치지표 [E1]\n- 종가 100 (T0)\n- ROE -1.6%\n| 월 | 시 | 고 | 저 | 종 |\n|---|---|---|---|---|\n| T0월 | 1 | 2 | 3 | 100.0 |\n"
     assert reply_text({"output": [{"type": "reasoning"}, {"type": "message", "content": [{"type": "output_text", "text": "가"}]}]}) == "가"
     base = "20231205"
     assert mask_dates("2023년 9월 30일, 2022.12, 2021년, '23.03, 20230814", base) == "T-3M, T-12M, FY-2, T-9M, T-4M"
@@ -358,6 +372,10 @@ def main():
         saved[name].update(code=code, factor=factor)
         issues += leaks(doc, set(files) | set(hidden) | {code})
         (out / f"{saved[name]['alias']}.md").write_text(doc, encoding="utf-8")
+        if not args.dry:
+            shared = SAMPLES / f"{day}_masked_public"
+            shared.mkdir(exist_ok=True)
+            (shared / f"{saved[name]['alias']}.md").write_text(public(doc), encoding="utf-8")
         print(f"{name} → {saved[name]['alias']}" + (f"  [확인] {'; '.join(issues)}" if issues else ""), flush=True)
     map_file.parent.mkdir(parents=True, exist_ok=True)
     map_file.write_text(json.dumps(book, ensure_ascii=False, indent=2), encoding="utf-8")
