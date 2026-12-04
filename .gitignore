@@ -1,7 +1,5 @@
 # 비밀값
 .env
-.env.*
-!.env.example
 
 # API 확인 스크립트 결과
 tools/api_check/results/
