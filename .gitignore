@@ -10,8 +10,13 @@ tools/api_check/cache/
 # 원본 시세 파일 (KRX·공공데이터포털 시세는 재배포 금지)
 docs/data/samples/*_price/
 
+# 로컬 Codex IDE 연결 설정
+/.codex/config.toml
+
 # 빌드·IDE
 __pycache__/
+*.pyc
+.venv/
 build/
 .gradle/
 node_modules/
