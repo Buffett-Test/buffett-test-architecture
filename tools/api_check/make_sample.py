@@ -36,7 +36,7 @@ EQ_OWN = (["ifrs-full_EquityAttributableToOwnersOfParent"], [])
 EQ_ALL = (["ifrs-full_Equity"], ["자본총계"])
 ASSETS = (["ifrs-full_Assets"], ["자산총계"])
 DEBT = (["ifrs-full_Liabilities"], ["부채총계"])
-CFO = (["ifrs-full_CashFlowsFromUsedInOperatingActivities"], ["영업활동현금흐름", "영업활동으로 인한 현금흐름"])
+CFO = (["ifrs-full_CashFlowsFromUsedInOperatingActivities"], ["영업활동현금흐름", "영업활동으로 인한 현금흐름", "영업활동으로부터의 순현금유입"])
 
 
 def cached_get(url, params=None, timeout=30):

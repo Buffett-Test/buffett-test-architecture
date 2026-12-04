@@ -74,6 +74,10 @@ UNIT = {"조": 1e4, "억": 1, "백만": 1e-2, "만": 1e-4, "천": 1e-5, "": 1e-8
 NUM = r"\d[\d,]*(?:\.\d+)?"
 
 
+# 상대값은 항상 소수점이 붙으므로, 쉼표만 있는 정수는 변환되지 않은 원본 수치
+RAW = r"(?<![\d.,])-?\d{1,3}(?:,\d{3})+(?!\d|\.\d)"
+
+
 def mask_amounts(text, factor):
     """원화 금액 -> 매출=100 상대값. 표는 직전의 '단위' 줄을 따른다."""
     f = lambda s: float(s.replace(",", ""))
@@ -94,13 +98,15 @@ def mask_amounts(text, factor):
         line = re.sub(NUM + r"\s?(?:조|억|만|천|백만)?\s?(?:" + NUM + r"\s?(?:억|만)\s?)?(?:달러|불|유로|위안|엔(?![가-힣]))", "[외화 금액]", line)
         line = re.sub(r"(1주당[^\d\n]{0,10})" + NUM + r"\s?원", r"\1[금액]", line)
         line = re.sub(NUM + r"\s?억\s?(?:" + NUM + r"\s?만\s?)?주(?![가-힣])", "[주식 수]", line)
-        line = re.sub(rf"({NUM})\s?조(?![가-힣])\s?(?:({NUM})\s?억)?(?:\s?원)?",
+        line = re.sub(r"(?<![\d,.])(\d)\s?천\s?(\d)\s?백\s?(?=여?(?:억|만\s?원))", lambda m: m[1] + m[2] + "00", line)
+        line = re.sub(rf"({NUM})\s?([십백천])\s?(?=여?(?:억|만\s?원))", lambda m: f"{f(m[1]) * 10 ** ('십백천'.index(m[2]) + 1):.0f}", line)
+        line = re.sub(rf"(?<!제)(?<!제\s)(?<![\d,.])({NUM})\s?조(?!\s?(?:제?\s?\d+\s?항|의\s?\d))(?=원|(?![가-힣]))\s?(?:({NUM})\s?억)?(?:\s?원)?",
                       lambda m: "상대 " + rel_value(f(m[1]) * 1e4 + (f(m[2]) if m[2] else 0), factor), line)
         line = re.sub(rf"({NUM})\s?억(?:\s?원)?", lambda m: "상대 " + rel_value(f(m[1]), factor), line)
         line = re.sub(rf"({NUM})\s?(백만|만|천)?\s?원", lambda m: "상대 " + rel_value(f(m[1]) * UNIT[m[2] or ""], factor), line)
         line = re.sub(NUM + r"\s?(?:만|천|백만)?\s?주(?![가-힣])", "[주식 수]", line)
-        # 단위를 알 수 없는 큰 수(백만 이상)는 가린다
-        line = re.sub(r"(?<![\d.])-?\d{1,3}(?:,\d{3}){2,}(?![\d,])", "[수치]", line)
+        # 단위를 알 수 없어 변환하지 못한 수는 가린다
+        line = re.sub(RAW, "[수치]", line)
         out.append(line)
     return "\n".join(out)
 
@@ -285,8 +291,8 @@ def leaks(doc, forbidden):
     flat = norm(doc)
     found = [f"이름 '{n}'" for n in sorted(forbidden) if len(norm(n)) > 1 and norm(n) in flat]
     for label, pattern in (("연도", r"(?<![\d,.])20[12]\d(?!\d|,\d)"), ("URL", r"https?://|www\."),
-                           ("원 단위 금액", r"\d\s?(?:(?:백만|천|만)?원|억|조(?![가-힣]))"),
-                           ("큰 수", r"\d{1,3}(?:,\d{3}){2,}")):
+                           ("원 단위 금액", r"(?<!제)(?<!제\d)\d\s?(?:(?:백만|천|만)?원|[십백천]?\s?억|[십백천]\s?만\s?원|조(?=원|(?![가-힣])))"),
+                           ("원본 수치", RAW)):
         hit = re.findall(pattern, doc)
         if hit:
             found.append(f"{label} {len(hit)}건")
@@ -305,6 +311,10 @@ def demo():
     assert "억" not in mask_amounts("2,208억 감소한 1조 115억, 3억 주", 0.01)
     assert mask_amounts("연구개발비 123,754,388 / 1주당 200원", 1) == "연구개발비 [수치] / 1주당 [금액]"
     assert mask_amounts("합병가액 2원", 1) == "합병가액 상대 0.001 미만"
+    assert mask_amounts("매출 302조원, 8천억원, 3천만원", 0.01) == "매출 상대 30,200.0, 상대 80.0, 상대 0.003"
+    assert mask_amounts("2천4백만원", 1) == mask_amounts("2400만원", 1)
+    assert mask_amounts("제27조, 제 32조 및 355조 1항", 1) == "제27조, 제 32조 및 355조 1항"
+    assert mask_amounts("| 계 | 4,091 | 129,825백만 | 1,633.1", 1) == "| 계 | [수치] | [수치]백만 | 1,633.1"
     assert mask_terms("제55기 제53기", 55) == "당기 FY-2기"
 
 
