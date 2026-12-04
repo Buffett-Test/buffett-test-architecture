@@ -5,7 +5,7 @@
         --dry 는 LLM 을 부르지 않고 규칙 변환 결과만 cache/mask/preview/ 에 씁니다.
 - 필요(--dry 제외): .env 의 GMS_KEY, GMS_URL(OpenAI Responses API 주소), GMS_MODEL
 - 입력: docs/data/samples/{기준일}/ 의 본문 + {기준일}_price/ 의 시세 (make_sample.py 가 생성)
-- 결과: docs/data/samples/{기준일}_masked/Company-X##.md (본문·시세를 합친 파일)
+- 결과: docs/data/samples/{기준일}_masked/{업종}/Company-X##.md (본문·시세를 합친 파일)
 - 별칭 대응표와 변환 계수는 cache/mask/map.json (AI 입력에 넣지 않음, 커밋하지 않음)
 - 매출 기준(=100)은 최근 사업연도 매출. 원본이 억원 단위 반올림이라 매출이 작은 회사는 오차가 큽니다.
 """
@@ -340,7 +340,6 @@ def main():
 
     cap = {n: float(re.search(r"- 시가총액 ([\d,]+)억", t)[1].replace(",", "")) for n, t in texts.items()}
     out = CACHE / "mask" / "preview" if args.dry else SAMPLES / f"{day}_masked"
-    out.mkdir(parents=True, exist_ok=True)
     failed = []
     for name in wanted:
         sector = files[name].parent.name
@@ -357,7 +356,8 @@ def main():
             continue
         saved[name].update(code=code, factor=factor)
         issues += leaks(doc, set(files) | set(hidden) | {code})
-        (out / f"{saved[name]['alias']}.md").write_text(doc, encoding="utf-8")
+        (out / sector).mkdir(parents=True, exist_ok=True)
+        (out / sector / f"{saved[name]['alias']}.md").write_text(doc, encoding="utf-8")
         print(f"{name} → {saved[name]['alias']}" + (f"  [확인] {'; '.join(issues)}" if issues else ""), flush=True)
     map_file.parent.mkdir(parents=True, exist_ok=True)
     map_file.write_text(json.dumps(book, ensure_ascii=False, indent=2), encoding="utf-8")
