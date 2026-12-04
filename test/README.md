@@ -17,6 +17,27 @@
 
 실제 호출에 사용할 전문과 양식은 [Small Agent 프롬프트](Small_Agent_프롬프트.md)와 [Large Agent 프롬프트](Large_Agent_프롬프트.md)의 ‘입력 계약’과 ‘출력 계약’에 있습니다.
 
+## GMS로 실행하기
+
+Python 3.10 이상과 표준 라이브러리를 사용합니다. 키는 프로세스 환경 변수, `test/.env`, 저장소 루트 `.env` 순으로 `GMS_KEY`를 확인합니다. 아래 한 줄 형식으로 설정합니다.
+
+~~~dotenv
+GMS_KEY=발급받은_키
+~~~
+
+저장소 루트에서 아래처럼 실행합니다. 기본 모델은 `gpt-6-sol`입니다.
+
+~~~powershell
+python test/small_agent.py --batch-id d2-001
+python test/large_agent.py d2-001
+~~~
+
+- Small은 `test/docs/`의 Markdown을 기업당 한 파일로 읽고, 각 기업에 독립된 요청을 전송합니다. 기업 ID와 평가 ID는 파일명에서 `.md`를 뺀 값입니다. 일부만 시험하려면 Small 명령 끝에 기업 파일 경로를 하나 이상 지정합니다.
+- Small 결과와 실행 상태를 담은 `_batch.md`는 `test/SmallOutput/<배치 ID>/`에 저장합니다. Large는 해당 배치 목록과 `COMPLETED`로 기록된 Small 평가만 읽습니다. 최종 결과는 `test/LargeOutput/<배치 ID>.md`에 저장합니다.
+- Small은 기본적으로 D2 · T0로 실행합니다. 실명 자료는 `--variant D0 --as-of <시간대가 있는 ISO 8601 시각>`을 함께 지정합니다. 두 스크립트 모두 `--model <모델>`로 모델을 바꿀 수 있습니다.
+- 일부만 실패하면 같은 배치 ID와 같은 기업 목록으로 Small을 다시 실행할 수 있습니다. 유효한 기존 Small 결과는 재사용하고 실패·미평가 건만 재실행합니다. Large는 기존 결과를 보존하므로 프롬프트·모델·자료를 바꿔 비교할 때는 새 배치 ID를 사용합니다.
+- API 요청에는 해당 단계의 프롬프트와 지정된 입력 문서만 전송합니다. 실명 매핑표와 채점용 사후 수익률은 `test/docs/`에 넣지 않습니다.
+
 ## 폴더와 파일명
 
 | 위치 | 내용 |
