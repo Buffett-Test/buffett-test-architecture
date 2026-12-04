@@ -1,7 +1,7 @@
 """
-기업명(또는 종목코드)과 기준일을 받아 평가 입력 md(15개 요소 + 시세·가치지표)를 만듭니다. AI 요약은 하지 않습니다.
+기업명(또는 종목코드)과 기준일을 받아 평가 입력 md(15개 요소 + 시세·가치지표 + 5년 시세 추이)를 만듭니다. AI 요약은 하지 않습니다.
 
-- 필요: .env 의 DART_API_KEY, DATA_GO_KR_KEY (선택: TARGET_STOCKS, CORP_CODES)
+- 필요: .env 의 DART_API_KEY, DATA_GO_KR_KEY, KRX_API_KEY (선택: TARGET_STOCKS, CORP_CODES)
 - 실행: python make_sample.py [기업명|종목코드 ...] [--date YYYYMMDD]
         기업을 생략하면 TARGET_STOCKS, 날짜를 생략하면 가장 최근 영업일
 - 결과: docs/data/samples/{기준일}/{기업}_통합_입력.md (하위 폴더에 같은 파일이 있으면 그 자리에 덮어씀)
@@ -19,8 +19,9 @@ import time
 import zipfile
 from urllib.parse import unquote
 
+import prices
 import valuation
-from check_apis import BASE, CACHE, DART, http_get, load_corp_codes, load_env
+from check_apis import BASE, CACHE, DART, _scan_corp_xml, http_get, load_corp_codes, load_env
 from industry_count import latest_prices
 from valuation import REPRT, periodic_reports, pick_period
 
@@ -88,7 +89,7 @@ def one(s):
 
 
 def norm(name):
-    return re.sub(r"\(주\)|㈜|주식회사|\s", "", name).lower()
+    return re.sub(r"\(\*\d*\)|\(주\d*\)|\*\d*\)?|\([^()]*상장\)|㈜|주식회사|\s", "", name).lower()
 
 
 def table(head, rows):
@@ -153,6 +154,32 @@ def hits(text, pattern, cap):
     return cut([p for p in lines_of(text) if re.search(pattern, p)], cap)
 
 
+def blocks(text, pattern, before, after, need=None, limit=1):
+    """pattern 에 맞는 줄과 앞뒤 줄. need 가 있으면 앞쪽 줄에 그 말이 있을 때만."""
+    lines, got, end = lines_of(text), [], 0
+    for i, p in enumerate(lines):
+        if i < end or not re.search(pattern, p):
+            continue
+        if need and not any(re.search(need, x) for x in lines[max(0, i - before):i]):
+            continue
+        end = i + after + 1
+        got += lines[max(0, i - before):end]
+        limit -= 1
+        if not limit:
+            break
+    return got
+
+
+def holder_rows(rows):
+    """합계, 본인·최대주주로 적힌 행, 지분율이 가장 큰 행"""
+    ratio = lambda r: float(r.get("trmend_posesn_stock_qota_rt") or 0) \
+        if re.fullmatch(r"\d+(\.\d+)?", r.get("trmend_posesn_stock_qota_rt") or "") else 0.0
+    people = [r for r in rows if one(r.get("nm")) not in ("계", "-")]
+    top = max(people, key=ratio, default=None)
+    return [r for r in rows if one(r.get("nm")) == "계" or r is top
+            or (r in people and re.search(r"최대주주$|^최대주주|본인|本人", one(r.get("relate"))))]
+
+
 def document(key, rcept_no):
     f = CACHE / "doc" / f"{rcept_no}.zip"
     if not f.exists():
@@ -180,7 +207,19 @@ def periods(reports, date):
     return got
 
 
-def build(key, corp_code, code, date, rows):
+def listed_names(key, rows):
+    """상장 종목명과, 종목명에 영문이 있는 회사의 법정 명칭(예: HPSP -> 에이치피에스피)"""
+    names = {norm(x["itmsNm"]) for x in rows}
+    latin = {x["srtnCd"] for x in rows if re.search("[A-Za-z]", x["itmsNm"])}
+    found, _ = _scan_corp_xml(CACHE / "CORPCODE.xml", latin)
+    for corp_code in sorted(found.values()):
+        d = json.loads(cached_get(f"{DART}/company.json", {"crtfc_key": key, "corp_code": corp_code})[1])
+        if d.get("status") == "000":
+            names.add(norm(d["corp_name"]))
+    return names
+
+
+def build(key, corp_code, code, date, rows, history, listed):
     reports = periodic_reports(key, corp_code, date)
     year, month, filed = pick_period(reports, date)  # ponytail: 12월 결산 기업만
     got = periods(reports, date)
@@ -250,6 +289,15 @@ def build(key, corp_code, code, date, rows):
         elif month != 12 and r["sj_div"] in IS and re.search(r"^(매출액|수익\(매출액\)|영업수익|영업이익|영업손실)", n):
             extra.append(f"{n}({month-2}~{month}월 석 달) {eok(v)}, 전년 동기 {eok(num(r.get('frmtrm_q_amount')))}")
 
+    if month != 12:  # 순이익·영업활동현금흐름의 분기 단독 값
+        single = pick(q, IS, "thstrm_amount", *NI_ALL)
+        if single is not None:
+            extra.append(f"전체 순이익({month-2}~{month}월 석 달) {eok(single)}, 전년 동기 {eok(pick(q, IS, 'frmtrm_q_amount', *NI_ALL))}")
+        before = fin(year, month - 3, fs) if month > 3 else []
+        cum, last = cfo[-1], pick(before, CF, "thstrm_amount", *CFO) if before else 0
+        if None not in (cum, last):
+            extra.append(f"영업활동현금흐름({month-2}~{month}월 석 달) {eok(cum - last)}")
+
     # 구조화 API: ③⑨⑫⑮
     rp = REPRT[month]
     div = [[r["se"], r.get("stock_knd") or "-", r.get("thstrm"), r.get("frmtrm"), r.get("lwfr")]
@@ -277,12 +325,10 @@ def build(key, corp_code, code, date, rows):
                 audit.append(line)
     holders = api(key, "hyslrSttus", corp_code, year, rp)
     major = [[one(r.get("nm")), one(r.get("relate")), one(r.get("stock_knd")), r.get("bsis_posesn_stock_qota_rt"),
-              r.get("trmend_posesn_stock_qota_rt")] for r in holders
-             if "최대주주" in one(r.get("relate")) or one(r.get("nm")) == "계"]
+              r.get("trmend_posesn_stock_qota_rt")] for r in holder_rows(holders)]
     changes = [[r.get("change_on"), one(r.get("mxmm_shrholdr_nm")), r.get("qota_rt"), one(r.get("change_cause"))[:80]]
                for r in api(key, "hyslrChgSttus", corp_code, year, rp)
                if re.sub(r"\D", "", r.get("change_on") or "") >= since]
-    listed = {norm(x["itmsNm"]) for x in rows}
     stakes = [r for r in api(key, "otrCprInvstmntSttus", corp_code, holding[0], REPRT[holding[1]])
               if norm(r.get("inv_prm") or "") in listed]
     stakes.sort(key=lambda r: -(num(r.get("trmend_blce_acntbk_amount")) or 0))
@@ -297,6 +343,37 @@ def build(key, corp_code, code, date, rows):
     new_lines = [p for p in lines_of(get(now, "II", "기타 참고")) if p not in prev_lines and "|" not in p and len(p) > 30
                  and re.search(r"전망|예상|점유|감소|증가|회복|둔화|경쟁|수요", p)]
     rnd = get(now, "II", "주요계약")
+
+    notes = "연결재무제표 주석" if fs == "CFS" else "재무제표 주석"
+    note_text = get(now, "III", notes)
+    single_segment = hits(note_text, r"단일.{0,10}(보고)? ?부문", 300)
+    segment = blocks(note_text, r"부문.{0,30}(손익|재무정보|재무현황).{0,20}다음", 0, 14) \
+        or blocks(note_text, r"^\|? ?(부문 ?)?(별 ?)?영업(이익|손익|손실)", 7, 1, need=r"부문") \
+        or blocks(note_text, r"^\d+\. ?영업부문", 0, 10)
+    segment_text = cut(segment, 900, 300) if segment else "- 부문별 이익 표를 찾지 못함(없다는 뜻은 아님)"
+    if not single_segment.startswith("- "):
+        segment_text = single_segment + "\n" + segment_text
+
+    ratio_lines = blocks(rnd, r"매출액 ?(대비)? ?비율|연구개발비 ?/", 0, 2)
+
+    bond_notes = [p for p in lines_of(note_text + "\n" + get(now, "XI", "작성기준일"))
+                  if re.search(r"(전환사채|교환사채|신주인수권부사채|전환우선주).*(발행|미상환|만기|전환가|교환가)|사채의 종류|권면총액|교환가액|전환가액", p)]
+
+    audit_missing = all(r[1] == "-" for r in audit)
+    audit_text = table(["사업연도", "감사인", "의견", "강조사항", "핵심감사사항"], [] if audit_missing else audit)
+    if audit_missing:
+        audit_text = "구조화 API 값이 없어 원문 발췌\n" + cut(blocks(get(now, "V", "외부감사"), r"사업연도.*감사인", 0, 12), 1200, 400)
+    opinion = r"(내부회계|내부통제).{0,80}(효과적|취약점|적정|발견되지)|내부회계관리제도.{0,10}(감사|검토) ?의견"
+    control, control_from = blocks(get(now, "V"), opinion, 0, 5), f"{year}.{month:02d}"
+    if not control and annual in docs:
+        control, control_from = blocks(get(docs[annual], "V"), opinion, 0, 5), f"{annual[0]}.12 사업보고서"
+    concern = [p for p in lines_of(get(now, "V") + "\n" + note_text) if re.search(r"계속기업.*(불확실|의문)", p)]
+    concern_text = cut(concern, 500) if concern else "- 감사의견 장과 주석에서 '계속기업 불확실성' 문장을 찾지 못함"
+
+    holder_missing = all(r[0] in ("-", "계") for r in major)
+    holder_text = table(["성명", "관계", "주식", "기초 지분율", "기말 지분율"], major)
+    if holder_missing:
+        holder_text += "\n\n구조화 API에 성명이 없어 원문 발췌\n" + cut(blocks(get(now, "VII"), r"최대주주", 0, 8), 700)
 
     shares = [x for x in rows if x["srtnCd"][:5] == code[:5]]
     common = next(x for x in shares if x["srtnCd"] == code)
@@ -331,6 +408,9 @@ def build(key, corp_code, code, date, rows):
 ## ② 부문별 실적 {tag(cur, "II2")}
 {cut(lines_of(get(now, "II", "주요 제품")), 900, 600)}
 
+부문별 이익 (재무제표 주석)
+{segment_text}
+
 ## ③ 주주환원·자금조달 {tag(cur, "III6,III7")}
 {table(["배당 항목", "주식", "당기", "전기", "전전기"], div)}
 
@@ -342,6 +422,9 @@ def build(key, corp_code, code, date, rows):
 전환사채·신주인수권부사채·교환사채 관련 원문
 {hits(get(now, "III", "자금조달"), r"전환사채|신주인수권부|교환사채|전환우선", 600)}
 
+주석·작성기준일 이후 사항의 관련 문장
+{cut(bond_notes, 800)}
+
 ## ④ 사업 구성 {tag(cur, "II1")}
 {cut(lines_of(get(now, "II", "사업의 개요")), 900, 600)}
 
@@ -351,7 +434,8 @@ def build(key, corp_code, code, date, rows):
 {cut(lines_of(get(now, "II", "매출 및 수주")), 900, 500)}
 
 ## ⑥ 연구개발 {tag(cur, "II6")}
-{hits(rnd, r"연구개발비(용)? ?(합계|계|총)|매출액 ?(대비)? ?비율|연구개발비 ?/", 400)}
+{hits(rnd, r"연구개발비(용)? ?(합계|계|총)", 300)}
+{cut(ratio_lines, 300)}
 
 {hits(rnd, r"임상|기술이전|품목허가|승인|마일스톤|개발 완료|양산|라이선스", 1200)}
 
@@ -362,7 +446,13 @@ def build(key, corp_code, code, date, rows):
 {hits(get(ann, "IV"), r"(매출|영업이익|영업손실).*(증가|감소|기록)|전망|계획|예상", 1500)}
 
 ## ⑨ 감사의견 {tag(cur, "V")}
-{table(["사업연도", "감사인", "의견", "강조사항", "핵심감사사항"], audit)}
+{audit_text}
+
+내부회계관리제도 감사·검토 의견 ({control_from})
+{cut(control, 700)}
+
+계속기업 불확실성
+{concern_text}
 
 ## ⑩ 우발부채·소송·채무보증 {tag(cur, "XI2")}
 {cut(lines_of(get(now, "XI", "우발")), 1600, 600)}
@@ -371,10 +461,13 @@ def build(key, corp_code, code, date, rows):
 {cut(lines_of(get(hold, "XI", "제재")), 800)}
 
 ## ⑫ 지배구조 신호 {tag(cur, "VII")}
-{table(["성명", "관계", "주식", "기초 지분율", "기말 지분율"], major)}
+{holder_text}
 
 최근 3년 최대주주 변동 내역
 {table(["변동일", "최대주주", "지분율", "원인"], changes[-5:])}
+
+대주주 등과의 거래 원문 [X장]
+{cut(lines_of(get(now, "X")), 800)}
 
 ## ⑬ 공시 진행 {tag(cur, "XI1")}
 {cut(lines_of(get(now, "XI", "공시내용")), 600)}
@@ -392,6 +485,9 @@ def build(key, corp_code, code, date, rows):
 - 시가총액 {eok(cap)}억{cap_detail}
 - 최근 4분기 {label}순이익 {eok(ttm)}억
 - PER {per} / PBR {pbr} / ROE {roe}
+
+## 시세 추이 [{code}-PRICE-{date}]
+{prices.section(history, date)}
 """
     return nm, md, issues
 
@@ -405,6 +501,11 @@ def resolve(arg, rows):
 
 
 def demo():
+    assert norm("(주)에이치피에스피(*3)") == "에이치피에스피"
+    assert [r["nm"] for r in holder_rows([{"nm": "갑", "relate": "本人", "trmend_posesn_stock_qota_rt": "35.8"},
+                                          {"nm": "을", "relate": "父", "trmend_posesn_stock_qota_rt": "9.3"},
+                                          {"nm": "계", "relate": None}])] == ["갑", "계"]
+    assert blocks("가 부문\n영업이익 1\n뒤", r"^영업이익", 1, 0, need="부문") == ["가 부문", "영업이익 1"]
     assert norm("(주) SK 스퀘어") == norm("SK스퀘어㈜") == "sk스퀘어"
     got = periods([{"report_nm": "사업보고서 (2022.12)", "rcept_dt": "20230317", "rcept_no": "1"},
                    {"report_nm": "[기재정정]사업보고서 (2022.12)", "rcept_dt": "20230814", "rcept_no": "2"},
@@ -419,8 +520,9 @@ def main():
     args = ap.parse_args()
     env = load_env(BASE / ".env")
     dart_key, data_key = env.get("DART_API_KEY"), env.get("DATA_GO_KR_KEY")
-    if not dart_key or not data_key:
-        sys.exit("[중단] .env 에 DART_API_KEY 와 DATA_GO_KR_KEY 를 넣어 주세요.")
+    krx_key = env.get("KRX_API_KEY")
+    if not (dart_key and data_key and krx_key):
+        sys.exit("[중단] .env 에 DART_API_KEY, DATA_GO_KR_KEY, KRX_API_KEY 를 넣어 주세요.")
     wanted = args.stocks or [s.strip() for s in (env.get("TARGET_STOCKS") or "").split(",") if s.strip()]
     if not wanted:
         sys.exit("[중단] 기업명을 인자로 주거나 .env 의 TARGET_STOCKS 를 채워 주세요.")
@@ -429,10 +531,12 @@ def main():
     corp = load_corp_codes(dart_key, set(codes), env)
     out = SAMPLES / f"{date[:4]}-{date[4:6]}-{date[6:]}"
     out.mkdir(parents=True, exist_ok=True)
+    listed = listed_names(dart_key, rows)
+    history = prices.load(krx_key, codes, date)
     failed = []
     for code in codes:
         try:
-            name, md, issues = build(dart_key, corp[code], code, date, rows)
+            name, md, issues = build(dart_key, corp[code], code, date, rows, history[code], listed)
         except (ValueError, KeyError, OSError) as e:
             failed.append(f"{code}: {type(e).__name__} {e}")
             continue
@@ -446,4 +550,5 @@ def main():
 
 if __name__ == "__main__":
     demo()
+    prices.demo()
     main()
