@@ -1,4 +1,4 @@
-"""Run one independent GMS Small Agent request per company."""
+"""Generate and verify one Small Agent evaluation per company through GMS."""
 
 import argparse
 import hashlib
@@ -16,6 +16,8 @@ from gms import (
 DEFAULT_SMALL_MODEL = "gpt-6-luna"
 PRICE_GRADES = {"ATTRACTIVE", "MIXED", "UNATTRACTIVE", "UNASSESSABLE"}
 COMPARISON_STATES = {"COMPARABLE", "DATA_INSUFFICIENT", "JUDGMENT_DEFERRED", "MINIMUM_CONDITION_FAILED"}
+VERIFICATION_FAILURE = "검증 실패"
+REQUEST_STOP_STATUSES = {401, 403, 404, 429}
 
 
 def check_evaluation(document, company, fields):
@@ -129,21 +131,47 @@ def main():
                 "# 기업 평가 입력", metadata_lines(fields), "", "## 필수조건", "", "없음", "",
                 "## 원본 자료", "", f"- {path} — 본문 참조", "", f"### {path}", "", source,
             ])
-            result = None
+            draft = None
+            safe_to_keep_draft = True
             try:
-                result = client.complete(instructions, input_text)
-                check_evaluation(result, company, fields)
+                draft = client.complete(instructions, input_text)
+                if draft == VERIFICATION_FAILURE:
+                    safe_to_keep_draft = False
+                    raise RunError("Small 초안을 안전하게 반환할 수 없습니다.")
+                draft_block = f"# 검증 대상 Small 초안\n\n{draft}"
+                review_input = f"# 검증 입력\n\n{input_text}\n\n{draft_block}"
+                try:
+                    result = client.complete(instructions, review_input)
+                    if result == VERIFICATION_FAILURE:
+                        safe_to_keep_draft = False
+                        raise RunError("첫 검증에서 안전하게 저장할 수 있는 문서를 반환하지 못했습니다.")
+                    check_evaluation(result, company, fields)
+                except RunError as first_error:
+                    if first_error.status in REQUEST_STOP_STATUSES:
+                        raise
+                    print(f"재검증 {company} — {first_error}", flush=True)
+                    repair_input = "\n\n".join([
+                        "# 검증 입력", f"## 이전 검증 실패 사유\n\n- {first_error}",
+                        input_text, draft_block,
+                    ])
+                    result = client.complete(instructions, repair_input)
+                    if result == VERIFICATION_FAILURE:
+                        safe_to_keep_draft = False
+                        raise RunError("재검증에서도 안전하게 저장할 수 있는 문서를 반환하지 못했습니다.")
+                    check_evaluation(result, company, fields)
                 write_markdown(destination, result)
                 entries[company] = "COMPLETED"
                 print(f"완료 {company}", flush=True)
             except (RunError, OSError) as exc:
                 entries[company] = "FAILED"
                 print(f"실패 {company} — {exc}", file=sys.stderr)
-                if result:  # 형식 검사에서 떨어진 응답은 원인 확인용으로 따로 남긴다
-                    rejected = destination.with_suffix(".rejected.md")
-                    write_markdown(rejected, result)
-                    print(f"  거부된 응답: {repo_path(rejected)}", file=sys.stderr)
-                if getattr(exc, "status", None) in {401, 403, 404, 429}:
+                if draft and safe_to_keep_draft:
+                    draft_path = destination.with_suffix(".draft.md")
+                    write_markdown(draft_path, draft)
+                    print(f"  미검증 초안: {repo_path(draft_path)}", file=sys.stderr)
+                failure_path = destination.with_suffix(".failure.md")
+                write_markdown(failure_path, f"# Small 실패 — {company}\n\n- 사유: {exc}")
+                if getattr(exc, "status", None) in REQUEST_STOP_STATUSES:
                     break
             finally:
                 write_markdown(manifest, render_batch(metadata, entries))
