@@ -25,17 +25,27 @@ Python 3.10 이상과 표준 라이브러리를 사용합니다. 키는 프로�
 GMS_KEY=발급받은_키
 ~~~
 
-저장소 루트에서 아래처럼 실행합니다. 기본 모델은 `gpt-6-sol`입니다.
+저장소 루트에서 아래처럼 실행합니다. Small의 기본 모델은 `gpt-6-luna`이고, Large의 기본 모델은 `gpt-6-sol`입니다.
 
 ~~~powershell
-python test/small_agent.py --batch-id d2-001
-python test/large_agent.py d2-001
+# 필수소비재 폴더의 기업만 평가
+python test/small_agent.py "test/docs/필수소비재"
+
+# Small이 출력한 배치 폴더 경로로 Large 실행
+python test/large_agent.py "test/SmallOutput/<배치 ID>"
+
+# 기업 파일 두 개만 평가
+python test/small_agent.py "test/docs/반도체/Company-X09.md" "test/docs/유통/Company-X02.md"
+
+# 전체 기업 평가
+python test/small_agent.py --all
 ~~~
 
-- Small은 `test/docs/`의 Markdown을 기업당 한 파일로 읽고, 각 기업에 독립된 요청을 전송합니다. 기업 ID와 평가 ID는 파일명에서 `.md`를 뺀 값입니다. 일부만 시험하려면 Small 명령 끝에 기업 파일 경로를 하나 이상 지정합니다.
-- Small 결과와 실행 상태를 담은 `_batch.md`는 `test/SmallOutput/<배치 ID>/`에 저장합니다. Large는 해당 배치 목록과 `COMPLETED`로 기록된 Small 평가만 읽습니다. 최종 결과는 `test/LargeOutput/<배치 ID>.md`에 저장합니다.
+- Small은 선택한 폴더와 그 하위 폴더의 Markdown 또는 지정한 기업 파일을 읽고, 각 기업에 독립된 요청을 전송합니다. 기업 ID와 평가 ID는 파일명에서 `.md`를 뺀 값입니다. 경로나 `--all`을 지정해야 실행됩니다.
+- Small 결과와 실행 상태를 담은 `_batch.md`는 `test/SmallOutput/<배치 ID>/`에 저장합니다. Large에는 이 폴더 경로나 배치 ID를 전달합니다. Large는 해당 배치 목록과 `COMPLETED`로 기록된 Small 평가만 읽고, 최종 결과를 `test/LargeOutput/<배치 ID>.md`에 저장합니다.
+- PyCharm의 `Run → Edit Configurations`에서 작업 디렉터리를 저장소 루트로 설정합니다. Small의 `Parameters`에는 `"test/docs/필수소비재"`를, Large의 `Parameters`에는 Small이 출력한 배치 폴더 경로를 입력합니다.
 - Small은 기본적으로 D2 · T0로 실행합니다. 실명 자료는 `--variant D0 --as-of <시간대가 있는 ISO 8601 시각>`을 함께 지정합니다. 두 스크립트 모두 `--model <모델>`로 모델을 바꿀 수 있습니다.
-- 일부만 실패하면 같은 배치 ID와 같은 기업 목록으로 Small을 다시 실행할 수 있습니다. 유효한 기존 Small 결과는 재사용하고 실패·미평가 건만 재실행합니다. Large는 기존 결과를 보존하므로 프롬프트·모델·자료를 바꿔 비교할 때는 새 배치 ID를 사용합니다.
+- `--batch-id`를 생략하면 Small이 선택한 파일, 프롬프트, 모델, 평가 설정을 기준으로 배치 ID를 정합니다. 같은 입력으로 다시 실행하면 완료된 결과를 재사용하고 실패·미평가 건만 처리합니다. 같은 입력으로 새 배치를 만들려면 원하는 `--batch-id`를 지정합니다.
 - API 요청에는 해당 단계의 프롬프트와 지정된 입력 문서만 전송합니다. 실명 매핑표와 채점용 사후 수익률은 `test/docs/`에 넣지 않습니다.
 
 ## 폴더와 파일명

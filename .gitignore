@@ -5,6 +5,12 @@
 tools/api_check/results/
 tools/api_check/cache/
 
+# 에이전트 실행 결과
+/test/SmallOutput/*
+!/test/SmallOutput/.gitkeep
+/test/LargeOutput/*
+!/test/LargeOutput/.gitkeep
+
 # 원본 시세 파일 (KRX·공공데이터포털 시세는 재배포 금지)
 docs/data/samples/*_price/
 

@@ -3,6 +3,7 @@
 import argparse
 import re
 import sys
+from pathlib import Path
 
 from gms import (
     DEFAULT_MODEL, LARGE_DIR, MANIFEST_NAME, SMALL_DIR, TEST_DIR, GMSClient, RunError,
@@ -27,12 +28,17 @@ def check_report(document, metadata):
 
 def main():
     parser = argparse.ArgumentParser(description="한 배치의 Large Agent 평가를 SSAFY GMS로 실행합니다.")
-    parser.add_argument("batch_id", help="Small 평가에서 사용한 배치 ID")
+    parser.add_argument("batch", help="Small 평가의 배치 ID 또는 test/SmallOutput 아래의 배치 폴더 경로")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="GMS 모델 ID")
     args = parser.parse_args()
 
-    batch_id = file_id(args.batch_id, "배치 ID")
-    small_directory = SMALL_DIR / batch_id
+    selection = Path(args.batch)
+    if selection.name == args.batch:
+        selection = SMALL_DIR / file_id(args.batch, "배치 ID")
+    small_directory = selection.resolve()
+    if small_directory.parent != SMALL_DIR.resolve() or not small_directory.is_dir():
+        raise RunError("test/SmallOutput 아래에 있는 Small 평가 배치 폴더를 지정하세요.")
+    batch_id = file_id(small_directory.name, "배치 ID")
     batch = read_markdown(small_directory, small_directory / MANIFEST_NAME)
     metadata, entries = read_batch(batch, batch_id)
     instructions = (TEST_DIR / "Large_Agent_프롬프트.md").read_text(encoding="utf-8-sig")
