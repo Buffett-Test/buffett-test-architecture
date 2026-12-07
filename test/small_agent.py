@@ -129,6 +129,7 @@ def main():
                 "# 기업 평가 입력", metadata_lines(fields), "", "## 필수조건", "", "없음", "",
                 "## 원본 자료", "", f"- {path} — 본문 참조", "", f"### {path}", "", source,
             ])
+            result = None
             try:
                 result = client.complete(instructions, input_text)
                 check_evaluation(result, company, fields)
@@ -138,6 +139,10 @@ def main():
             except (RunError, OSError) as exc:
                 entries[company] = "FAILED"
                 print(f"실패 {company} — {exc}", file=sys.stderr)
+                if result:  # 형식 검사에서 떨어진 응답은 원인 확인용으로 따로 남긴다
+                    rejected = destination.with_suffix(".rejected.md")
+                    write_markdown(rejected, result)
+                    print(f"  거부된 응답: {repo_path(rejected)}", file=sys.stderr)
                 if getattr(exc, "status", None) in {401, 403, 404, 429}:
                     break
             finally:

@@ -11,7 +11,7 @@
 | Company-X02 | COMPLETED | test/SmallOutput/retail-luna/Company-X02.md |
 | Company-X03 | COMPLETED | test/SmallOutput/retail-luna/Company-X03.md |
 | Company-X04 | COMPLETED | test/SmallOutput/retail-luna/Company-X04.md |
-| Company-X16 | FAILED | 없음 |
+| Company-X16 | COMPLETED | test/SmallOutput/retail-luna/Company-X16.md |
 | Company-X22 | COMPLETED | test/SmallOutput/retail-luna/Company-X22.md |
 | Company-X58 | COMPLETED | test/SmallOutput/retail-luna/Company-X58.md |
 | Company-X60 | COMPLETED | test/SmallOutput/retail-luna/Company-X60.md |
