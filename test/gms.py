@@ -4,6 +4,7 @@ import json
 import os
 import re
 from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -18,8 +19,17 @@ LARGE_DIR = TEST_DIR / "LargeOutput"
 MANIFEST_NAME = "_batch.md"
 DEFAULT_MODEL = "gpt-6-sol"
 ENDPOINT = "https://gms.ssafy.io/gmsapi/api.openai.com/v1/responses"
-BATCH_HEADERS = ("기업 ID", "실행 상태", "Small 평가 문서")
+CONTRACT_VERSION = "2"
+CONTRACT_FILE = TEST_DIR / "평가_입출력_계약.md"
+BATCH_HEADERS = ("기업 ID", "기대 평가 ID", "기대 스냅샷 ID", "실행 상태", "Small 평가 문서")
 EXECUTION_STATES = {"COMPLETED", "FAILED", "NOT_EVALUATED"}
+
+
+@dataclass(frozen=True)
+class BatchEntry:
+    evaluation_id: str
+    snapshot_id: str
+    status: str = "NOT_EVALUATED"
 
 
 class RunError(Exception):
@@ -109,11 +119,13 @@ class GMSClient:
         return document
 
 
-def file_id(value, name):
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", value or "") or re.fullmatch(
+def file_id(value, name, *, allow_hangul=False):
+    alphabet = "A-Za-z0-9가-힣" if allow_hangul else "A-Za-z0-9"
+    if not re.fullmatch(fr"[{alphabet}][{alphabet}_-]{{0,79}}", value or "") or re.fullmatch(
         r"(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])", value, re.IGNORECASE
     ):
-        raise RunError(f"{name}에는 영문자, 숫자, 하이픈, 밑줄로 된 안전한 ID를 사용하세요.")
+        letters = "한글, 영문자" if allow_hangul else "영문자"
+        raise RunError(f"{name}에는 {letters}, 숫자, 하이픈, 밑줄로 된 안전한 ID를 사용하세요.")
     return value
 
 
@@ -164,10 +176,18 @@ def write_markdown(path, document):
         temp.unlink(missing_ok=True)
 
 
-def batch_metadata(batch_id, as_of, variant):
-    file_id(batch_id, "배치 ID")
+def load_instructions(prompt_name):
+    prompt = (TEST_DIR / prompt_name).read_text(encoding="utf-8-sig")
+    contract = CONTRACT_FILE.read_text(encoding="utf-8-sig")
+    return f"{prompt.rstrip()}\n\n---\n\n{contract.strip()}"
+
+
+def batch_metadata(batch_id, as_of, variant, time_mode):
+    file_id(batch_id, "배치 ID", allow_hangul=True)
     if variant not in {"D0", "D2"}:
         raise RunError("입력 변형은 D0 또는 D2여야 합니다.")
+    if time_mode not in {"STRICT", "FORMAT_ONLY"} or (variant == "D0" and time_mode != "STRICT"):
+        raise RunError("시점 모드는 STRICT 또는 D2 전용 FORMAT_ONLY여야 합니다.")
     if variant == "D2" and as_of != "T0":
         raise RunError("D2의 기준 시점은 T0여야 합니다.")
     if variant == "D0":
@@ -177,7 +197,10 @@ def batch_metadata(batch_id, as_of, variant):
             date = None
         if date is None or date.utcoffset() is None:
             raise RunError("D0 기준 시점에 시간대가 포함된 ISO 8601 시각을 지정하세요.")
-    return {"배치 ID": batch_id, "기준 시점": as_of, "입력 변형": variant}
+    return {
+        "계약 버전": CONTRACT_VERSION, "배치 ID": batch_id, "기준 시점": as_of,
+        "입력 변형": variant, "시점 모드": time_mode,
+    }
 
 
 def metadata_lines(fields):
@@ -185,7 +208,11 @@ def metadata_lines(fields):
 
 
 def read_fields(block):
-    return {key: value.strip() for key, value in re.findall(r"^- ([^:\n]+):[ \t]*([^\n]+)$", block, re.M)}
+    pairs = re.findall(r"^- ([^:\n]+):[ \t]*([^\n]+)$", block, re.M)
+    fields = {key: value.strip() for key, value in pairs}
+    if len(fields) != len(pairs):
+        raise RunError("같은 이름의 필드가 중복됩니다.")
+    return fields
 
 
 def section(document, heading):
@@ -213,46 +240,60 @@ def table_row(*values):
     return "| " + " | ".join(values) + " |"
 
 
+def table_records(block, headers):
+    rows = []
+    for line in block.strip().splitlines():
+        columns = re.split(r"(?<!\\)\|", line.strip())
+        if len(columns) != len(headers) + 2 or columns[0] or columns[-1]:
+            raise RunError("표의 열 수가 계약과 일치하지 않습니다.")
+        rows.append(tuple(cell.strip() for cell in columns[1:-1]))
+    if len(rows) < 2 or rows[0] != headers or not all(re.fullmatch(r":?-{3,}:?", cell) for cell in rows[1]):
+        raise RunError("표의 머리글 또는 구분 행이 계약과 일치하지 않습니다.")
+    return rows[2:]
+
+
 def small_output(batch_id, company_id):
     return SMALL_DIR / batch_id / (company_id + ".md")
 
 
 def render_batch(metadata, entries):
     rows = [
-        table_row(company, status, repo_path(small_output(metadata["배치 ID"], company)) if status == "COMPLETED" else "없음")
-        for company, status in entries.items()
+        table_row(
+            company, entry.evaluation_id, entry.snapshot_id, entry.status,
+            repo_path(small_output(metadata["배치 ID"], entry.evaluation_id)) if entry.status == "COMPLETED" else "없음",
+        )
+        for company, entry in entries.items()
     ]
     return "\n".join([
         "# 배치 입력", "", metadata_lines(metadata), "", "## 평가 대상", "",
-        table_row(*BATCH_HEADERS), table_row("---", "---", "---"), *rows,
+        table_row(*BATCH_HEADERS), table_row(*(["---"] * len(BATCH_HEADERS))), *rows,
     ])
 
 
 def read_batch(document, batch_id):
     check_title(document, "배치 입력")
     fields = read_fields(document.split("\n## 평가 대상", 1)[0])
-    metadata = batch_metadata(batch_id, fields.get("기준 시점"), fields.get("입력 변형"))
+    if fields.get("계약 버전") != CONTRACT_VERSION:
+        raise RunError("이 배치는 현재 평가 계약으로 생성되지 않았습니다. 새 배치에서 Small부터 실행하세요.")
+    metadata = batch_metadata(batch_id, fields.get("기준 시점"), fields.get("입력 변형"), fields.get("시점 모드"))
     check_fields(fields, metadata)
-    lines = section(document, "평가 대상").strip().splitlines()
-    if lines[:2] != [table_row(*BATCH_HEADERS), table_row("---", "---", "---")]:
-        raise RunError("배치 목록의 평가 대상 표 형식이 올바르지 않습니다.")
     entries = {}
-    seen = set()
-    for line in lines[2:]:
-        columns = line.strip().split("|")
-        if len(columns) != 5 or columns[0] or columns[-1]:
-            raise RunError("평가 대상 표에는 기업당 한 행을 적으세요.")
-        company, status, path = (cell.strip() for cell in columns[1:-1])
+    companies_seen = set()
+    evaluations_seen = set()
+    for company, evaluation_id, snapshot_id, status, path in table_records(section(document, "평가 대상"), BATCH_HEADERS):
         file_id(company, "기업 ID")
-        if company.lower() in seen:
-            raise RunError("배치 목록의 기업 ID가 중복됩니다.")
+        file_id(evaluation_id, "평가 ID")
+        file_id(snapshot_id, "스냅샷 ID")
+        if company.lower() in companies_seen or evaluation_id.lower() in evaluations_seen:
+            raise RunError("배치 목록의 기업 ID 또는 평가 ID가 중복됩니다.")
         if status not in EXECUTION_STATES:
             raise RunError("배치 목록의 실행 상태가 올바르지 않습니다.")
-        expected = repo_path(small_output(batch_id, company)) if status == "COMPLETED" else "없음"
+        expected = repo_path(small_output(batch_id, evaluation_id)) if status == "COMPLETED" else "없음"
         if path != expected:
             raise RunError("배치 목록의 Small 평가 문서 경로가 올바르지 않습니다.")
-        seen.add(company.lower())
-        entries[company] = status
+        companies_seen.add(company.lower())
+        evaluations_seen.add(evaluation_id.lower())
+        entries[company] = BatchEntry(evaluation_id, snapshot_id, status)
     if not entries:
         raise RunError("배치 목록에 평가 대상 기업이 없습니다.")
     return metadata, entries
