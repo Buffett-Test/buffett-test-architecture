@@ -209,7 +209,7 @@ def metadata_lines(fields):
 
 def read_fields(block):
     pairs = re.findall(r"^- ([^:\n]+):[ \t]*([^\n]+)$", block, re.M)
-    fields = {key: value.strip() for key, value in pairs}
+    fields = {key: value.strip().strip("`").strip() for key, value in pairs}
     if len(fields) != len(pairs):
         raise RunError("같은 이름의 필드가 중복됩니다.")
     return fields

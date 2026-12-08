@@ -238,7 +238,7 @@ def transform(md, base, alias, sector, rank):
             text = mask_amounts(text, factor)
         out.append("## " + mask_terms(mask_dates(f"{title}\n{text}", base), current))
     basis = "연결" if "재무: 연결" in head else "별도"
-    new_head = (f"# {alias} | 통합 평가 입력\n- 평가 기준일: T0\n- 재무: {basis} 기준, 최신 정기보고서 FY0 분·반기 또는 사업보고서\n"
+    new_head = (f"# {alias} | 통합 평가 입력\n- 평가 기준일: T0\n- 자료 가용 시점: 이 문서의 모든 항목은 T0 이전에 공개된 정기보고서와 T0까지의 시세 자료다\n- 재무: {basis} 기준, 최신 정기보고서 FY0 분·반기 또는 사업보고서\n"
                 "- 단위: 최근 사업연도 매출 = 100 인 상대값, —는 값 없음. ②~⑭의 서술은 익명화해 고쳐 쓴 보고서 발췌\n\n")
     return new_head + "".join(out), factor, names
 
