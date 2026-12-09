@@ -9,7 +9,7 @@
       "variant": "D0",
       "timeMode": "STRICT"
     },
-    "selectionId": "SEL-2026W51",
+    "selectionId": "SEL-2026W51-PARTIAL",
     "completion": "PARTIAL",
     "batchResult": "SELECTED",
     "normalZeroCandidates": false,
@@ -19,48 +19,48 @@
       "compared": 1,
       "selected": 1,
       "dataInsufficient": 0,
-      "judgmentDeferred": 1,
+      "judgmentDeferred": 0,
       "minimumConditionFailed": 0,
       "failed": 1,
       "notEvaluated": 0,
-      "reviewRequired": 0
+      "reviewRequired": 1
     },
-    "summaryReason": "가짜 응답",
+    "summaryReason": "한 기업이 비교와 선정을 마쳤고, 다른 기업의 근거 재검토와 실행 실패가 남았다.",
     "candidates": [
       {
-        "companyId": "000002",
-        "evaluationId": "EV-2026W51-000002",
-        "selectionReason": "가짜 응답 [000002/E01]",
-        "priceBasis": "가짜 응답",
-        "businessBasis": "가짜 응답",
-        "keyRisks": "가짜 응답",
-        "nextChecks": "가짜 응답",
-        "shareSummary": "가짜 응답"
+        "companyId": "005930",
+        "evaluationId": "EV-2026W51-005930",
+        "selectionReason": "확정 사업연도 이익 대비 12배이며 두 부문이 모두 이익을 내고 있다. [005930/E16] [005930/E02]",
+        "priceBasis": "연간 귀속 이익 35조원 기준 12배이며, 30조원까지 낮아지는 경우 14배다. [005930/E16]",
+        "businessBasis": "최근 공시에서 두 부문이 모두 영업흑자를 냈다. [005930/E02]",
+        "keyRisks": "최근 누적 귀속 이익은 전년 동기보다 감소했다. [005930/E01]",
+        "nextChecks": "다음 보고서에서 부문 이익과 귀속 이익을 확인하고 30조원 가정이 깨지면 가격 판단을 재검토한다. [005930/E01] [005930/E02]",
+        "shareSummary": "두 부문의 영업흑자가 관찰 근거이며, 최근 귀속 이익 둔화가 이어지는지 확인할 필요가 있다."
       }
     ],
     "verdicts": [
       {
-        "companyId": "000002",
-        "evaluationId": "EV-2026W51-000002",
+        "companyId": "005930",
+        "evaluationId": "EV-2026W51-005930",
         "verdict": "CANDIDATE",
-        "reason": "가짜 응답"
+        "reason": "현 가격을 지지하는 이익 근거가 있으며 불리한 가정에서도 관찰할 이유가 남는다. [005930/E16] [005930/E02]"
       }
     ],
     "notCompared": [
       {
-        "companyId": "000000",
-        "evaluationId": "EV-2026W51-000000",
-        "status": "JUDGMENT_DEFERRED",
-        "reason": "가짜 응답"
+        "companyId": "000002",
+        "evaluationId": "EV-2026W51-000002",
+        "status": "REVIEW_REQUIRED",
+        "reason": "가격 근거가 스냅샷의 출처와 필드로 연결되지 않음"
       },
       {
         "companyId": "999999",
         "evaluationId": null,
         "status": "FAILED",
-        "reason": "가짜 응답"
+        "reason": "Small 실행 실패"
       }
     ],
-    "boundary": "가짜 응답",
+    "boundary": "확인된 비교 대상은 한 곳이다. 미선정 비교 기업과의 컷오프 비교는 해당 없음.",
     "run": {
       "model": "fake",
       "promptVersion": "fake",

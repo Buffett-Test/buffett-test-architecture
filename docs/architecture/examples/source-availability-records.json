@@ -1,0 +1,32 @@
+{
+  "records": [
+    {
+      "recordRef": "records/S1/20261114000123",
+      "sourceId": "S1",
+      "versionId": "20261114000123",
+      "availableBy": "2026-11-15T00:00:00+09:00",
+      "scope": "3분기 공시 및 표의 비교 정보"
+    },
+    {
+      "recordRef": "records/S2/krx-005930-20261217-v1",
+      "sourceId": "S2",
+      "versionId": "krx-005930-20261217-v1",
+      "availableBy": "2026-12-18T08:00:00+09:00",
+      "scope": "005930의 2026-12-17 거래일 시세"
+    },
+    {
+      "recordRef": "records/S3/20260319000001",
+      "sourceId": "S3",
+      "versionId": "20260319000001",
+      "availableBy": "2026-03-20T00:00:00+09:00",
+      "scope": "FY2025 사업보고서와 비교 정보"
+    },
+    {
+      "recordRef": "records/S4/ecos-2026-11-policy-rate-v1",
+      "sourceId": "S4",
+      "versionId": "ecos-2026-11-policy-rate-v1",
+      "availableBy": "2026-12-01T10:00:00+09:00",
+      "scope": "2026년 11월 기준금리"
+    }
+  ]
+}

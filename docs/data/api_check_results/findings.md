@@ -4,23 +4,22 @@
 전체 표는 `summary.md`, raw 파일은 `results/raw/`.
 
 ## 1. API별 정상 응답 / endpoint
-`summary.md` 1절 기준. HTTP 오류·JSON 아님("확인 필요")은 **0건**이라 APIS 목록은 고치지 않았고, 가이드에서 빼야 할 API도 없었다.
-(가이드 페이지는 따로 열지 않았다. 실제 응답이 `000`으로 온 것을 endpoint 검증으로 삼았다.)
+`summary.md` 1절 기준. HTTP 오류나 JSON이 아닌 응답은 **0건**이었다. 당시 호출에서 `000`으로 데이터 응답을 확인한 항목과 `013`만 관측한 항목을 아래에 기록한다.
 
 - 정상(`000` 수신), endpoint는 코드의 값 그대로:
   stockTotqySttus, tesstkAcqsDspsSttus, alotMatter, irdsSttus, detScritsIsuAcmslt, cprndNrdmpBlce, newCaplScritsNrdmpBlce,
   cndlCaplScritsNrdmpBlce, accnutAdtorNmNdAdtOpinion, hyslrSttus, hyslrChgSttus, otrCprInvstmntSttus, fnlttSinglAcnt,
   fnlttSinglAcntAll, fnlttSinglIndx, majorstock, elestock(LG만 013), cvbdIsDecsn, bdwtIsDecsn, tsstkAqDecsn, cmpMgDecsn, company
-- 기간 내 해당 공시가 없어 6개사 전부 `013`(endpoint 자체는 `013`이 왔으므로 유효): piicDecsn, lwstLg, cmpDvDecsn, bsnSp, ctrcvsBgrq
+- 6개사 전부 `013`: piicDecsn, lwstLg, cmpDvDecsn, bsnSp, ctrcvsBgrq
   - 근거: `piicDecsn_*`, `lwstLg_*`, `cmpDvDecsn_*`, `bsnSp_*`, `ctrcvsBgrq_*` 의 `_20241125_20261125.json`
-  - 주의: `013`은 endpoint가 맞아도 오고, 데이터가 없어도 온다. "이름이 맞다"는 증거로는 약하다. 이 5개는 가이드 대조가 남아 있다.
+  - 후속 정리에서 5개 모두 개발가이드의 요청 URL·인자와 일치함을 확인했다. 실제 데이터 응답 필드는 확인하지 못했다. [데이터 소스 정리](../데이터_소스_정리.md#2-4-ds005-주요사항보고서)
 - `company`는 단일 객체 응답이라 `list`가 없어 summary에서 행 수 0으로 나온다. 정상이다 (`company_028300_-.json`).
 
 ## 2. 타법인 출자현황이 3분기보고서(11014)에서도 값을 주나
 **상태는 `000`이지만 값은 없다.** 6개사 모두 2행(`inv_prm`이 `-`인 행과 `합계` 행)이고 수치 필드가 전부 `-`다.
 - 근거: `otrCprInvstmntSttus_028300_2026_3분기.json`, `..._005930_2026_3분기.json`, `..._024110_2026_3분기.json` 외 3개
 - 같은 회사 사업보고서는 값이 있다: HLB 23행, 삼성전자 134행, 현대차 223행 (`otrCprInvstmntSttus_*_2025_사업.json`).
-- 결론: 출자현황은 사업보고서에서만 쓸 수 있다. `000`만 보고 정상으로 판정하면 안 된다.
+- 이 표본의 3분기 응답은 값이 없었다. 후속 확인에서는 **반기·사업보고서**에서 값이 나왔고 기업은행은 두 경우 모두 API 값이 없었다. [데이터 소스 정리](../데이터_소스_정리.md)
 
 ## 3. 감사의견 API의 계속기업 불확실성 필드
 **전용 필드는 없다.** 필드: rcept_no, corp_cls, corp_code, corp_name, bsns_year, adtor, adt_opinion, adt_reprt_spcmnt_matter, emphs_matter(강조사항), core_adt_matter(핵심감사사항), stlm_dt.

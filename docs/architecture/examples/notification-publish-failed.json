@@ -1,7 +1,10 @@
 {
-  "selectionId": "SEL-2026W50",
+  "selectionId": "SEL-2026W51-FULL",
   "status": "FAILED",
   "postedAt": null,
   "attempts": 1,
-  "error": {"code": "TELEGRAM_REJECTED", "message": "텔레그램이 게시 요청을 거절했습니다"}
+  "error": {
+    "code": "TELEGRAM_REJECTED",
+    "message": "텔레그램이 게시 요청을 거절했습니다"
+  }
 }

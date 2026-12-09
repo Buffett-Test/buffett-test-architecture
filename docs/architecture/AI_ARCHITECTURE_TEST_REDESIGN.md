@@ -1032,8 +1032,8 @@ VDCE의 최종 통합은 코드로 처리하고 정량 계산 호출은 제외�
 
 현재 가장 중요한 것은 VDCE를 구현하는 것도, 좋은 프롬프트를 작성하는 것도 아니다. **어떤 아키텍처를 사용하더라도 공정하게 비교할 수 있고 학습 기억으로 인한 성능 과대평가를 최대한 방지할 수 있는 실험 데이터셋을 구축하는 것**이다. 이 부분부터 확정해야 이후 실험 결과를 신뢰할 수 있다.
 
-[^f1]: [03_CORE_EVALUATION_ARCHITECTURE.md](03_CORE_EVALUATION_ARCHITECTURE.md#L622-636) (원답 파일 인용: `turn0file2`, 622–636행).
-[^f2]: [03_CORE_EVALUATION_ARCHITECTURE.md](03_CORE_EVALUATION_ARCHITECTURE.md#L131-147) (원답 파일 인용: `turn0file2`, 131–147행).
+[^f1]: 연구안 작성 당시 참조한 `03_CORE_EVALUATION_ARCHITECTURE.md` 622~636행. 현행 판단 계약은 [평가 입출력 계약 v2](../../test/평가_입출력_계약.md) 참조.
+[^f2]: 연구안 작성 당시 참조한 `03_CORE_EVALUATION_ARCHITECTURE.md` 131~147행. 현행 시점 계약은 [스냅샷 스키마](스냅샷_스키마.md) 참조.
 [^c1]: 원답 웹 인용: `turn215426search1`, `turn215426academia12`, `turn215426academia11`, `turn215426search0`, `turn215426search2`. 관련 논문 링크는 2.1절에 보존.
 [^c2]: 원답 웹 인용: `turn215426search9`. [FinCAD](https://arxiv.org/abs/2605.24564).
 [^c3]: 원답 웹 인용: `turn955958search4`, `turn955958search7`.

@@ -1,0 +1,50 @@
+{
+  "jobId": "7a1d2e90-0000-4000-8000-000000000004",
+  "status": "COMPLETED",
+  "result": {
+    "meta": {
+      "contractVersion": 2,
+      "batchId": "2026-W51",
+      "asOf": "2026-12-19T09:00:00+09:00",
+      "variant": "D0",
+      "timeMode": "STRICT"
+    },
+    "selectionId": "SEL-2026W51-ZERO",
+    "completion": "FULL",
+    "batchResult": "NO_CANDIDATES_AMONG_COMPARED",
+    "normalZeroCandidates": true,
+    "publishable": false,
+    "counts": {
+      "total": 1,
+      "compared": 1,
+      "selected": 0,
+      "dataInsufficient": 0,
+      "judgmentDeferred": 0,
+      "minimumConditionFailed": 0,
+      "failed": 0,
+      "notEvaluated": 0,
+      "reviewRequired": 0
+    },
+    "summaryReason": "한 곳을 비교했으며 현재 가격에서 관찰 적격 요건을 충족한 기업이 없다.",
+    "candidates": [],
+    "verdicts": [
+      {
+        "companyId": "005930",
+        "evaluationId": "EV-2026W51-005930-ZERO",
+        "verdict": "NOT_APPLICABLE",
+        "reason": "최근 귀속 이익 감소로 가격을 지지하는 근거가 부족하다. 다음 공시의 이익 회복을 확인한다. [005930/E01] [005930/E16]"
+      }
+    ],
+    "notCompared": [],
+    "boundary": "최근 누적 귀속 이익이 감소했다. 현 가격을 지지할 이익 회복의 근거가 확인돼야 한다. [005930/E01] [005930/E16]",
+    "run": {
+      "model": "fake",
+      "promptVersion": "fake",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    }
+  },
+  "error": null
+}

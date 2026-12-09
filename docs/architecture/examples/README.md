@@ -1,15 +1,13 @@
 # 서비스 경계 예시 JSON
 
-S01-01 "OpenAPI 경계와 예시 요청 합의"용. 계약 문서(`EvaluationEngine_API.md`, `스냅샷_스키마.md`)를 JSON 값으로 보여 주는 예시이고, 두 담당자가 같이 검토한다.
-
-- **확정** 예시는 계약 문서를 따른다. AI 워커 예시는 `buffett-test-processor`의 가짜 엔진 응답을 바탕으로 자료 마감·스냅샷 변경을 반영했다(기업 코드 `005930` 외의 코드는 가짜).
-- **제안** 예시는 아직 어느 문서에도 없는 경계라서 이번에 새로 제안한 것이다. 검토에서 바뀔 수 있다.
+S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 기록은 예시 데이터다. 스냅샷과 평가 입출력은 [스냅샷 스키마](../스냅샷_스키마.md)와 [EvaluationEngine API](../EvaluationEngine_API.md)를 따른다. 게시 API의 경로와 본문은 §3의 제안이다.
 
 ## 1. 스냅샷 (데이터 서비스 → 평가 서비스) — 확정
 
 | 파일 | 설명 |
 | --- | --- |
-| `snapshot-response.json` | `GET /v1/snapshots/{snapshotId}` 정상 응답. 자료 마감(`asOf`), 주가 거래일(`priceDate`), 생성 시각(`createdAt`)을 따로 표시한다. 17개 절과 상태 4종을 보여 주며, `E16`은 시세와 재무 출처 `S1`·`S2`를 연결한다. ID 산식은 스냅샷 스키마 참조 |
+| `snapshot-response.json` | `GET /v1/snapshots/{snapshotId}` 정상 응답. 기본 17개 절에 선택 거시 지표 `E18`을 담았다. 마감·거래일·생성 시각과 출처의 사용 버전·가용 기록을 구분한다. `fieldSources`는 재무 행과 시세·지표 필드를 실제 출처에 연결한다 |
+| `source-availability-records.json` | 예시 스냅샷의 `recordRef`로 조회한다고 가정하는 합성 확인 기록. 각 기록에 해당 출처의 버전·가용 시각·범위를 담았다 |
 | `snapshot-not-found.json` | 없는 ID. 현재 구현의 오류 본문(Spring 기본 형식) |
 
 ## 2. AI 워커 (평가 서비스 → AI 워커) — 확정
@@ -20,29 +18,33 @@ S01-01 "OpenAPI 경계와 예시 요청 합의"용. 계약 문서(`EvaluationEng
 | `small-job-running.json` | `GET /v1/jobs/{jobId}` 진행 중 |
 | `small-job-completed.json` | 완료. `result`는 Small 응답. `C1`(차입금 ≤ 자기자본 10%)은 `E01`의 차입금 20조 ÷ 자기자본 400조 = 5%라 `MET`. `references`가 두 값의 출처와 필드를 가리킨다 |
 | `small-job-failed.json` | 실패(`OUTPUT_INVALID`). 자동 재시도 없음 |
-| `large-request.json` → `large-accepted.json` | `POST /v1/batch-selections`. 완료 1·판단 보류 1·실패 1 |
-| `large-job-completed.json` | 완료. 후보 1곳, `completion: PARTIAL`(실패 1건 때문) → `publishable: false`. **게시 차단 검증용**: 평가 서비스가 이 결과로 게시 요청을 보내면 안 된다 |
+| `large-request.json` → `large-accepted.json` → `large-job-completed.json` | `SEL-2026W51-PARTIAL`. 승인 조건 C1을 전달한다. 비교 1·재검토 1·실패 1로 후보 한 곳이 있어도 `PARTIAL`이며 게시 요청을 만들지 않는다 |
+| `large-request-full.json` → `large-job-completed-full.json` | `SEL-2026W51-FULL`. Small 완료 응답을 그대로 사용한다. Large가 검증된 가격·사업·하방 근거에 기대 한 곳을 선정하고 `publishable: true`를 반환한다 |
+| `large-request-zero.json` → `large-job-completed-zero.json` | `SEL-2026W51-ZERO`. 한 곳을 정상 비교했으나 적격 기업이 없다. `FULL`·`normalZeroCandidates: true`·`publishable: false`다 |
 | `large-job-failed.json` | 실패(`INPUT_INVALID`) |
+
+세 선정 사례는 시연 기준일의 같은 스냅샷을 활용한 대안 시나리오다. 각 시나리오를 독립 실행하며, 실제 한 주에는 현재 선정 결과 한 건만 게시 기준으로 사용한다.
 
 ## 3. 게시 요청 (평가 서비스 → 알림 서비스) — 제안
 
-`시스템구조.md` 3절 흐름의 "게시 요청 (결과 참조 + 토큰 링크)"을 JSON으로 옮긴 안이다.
+[시스템 구조 §4-1](../시스템구조.md#4-1-매주-평가와-알림)의 게시 요청을 JSON으로 옮긴 안이다.
 
 | 파일 | 설명 |
 | --- | --- |
-| `notification-publish-request.json` | `POST /v1/publications`. 후보가 있고 `FULL`·`publishable: true`인 주(`SEL-2026W50`, 배치 본문 예시는 없음). W51 Large 예시와는 연결되지 않는다 |
-| `notification-publish-no-candidates.json` | 정상 후보 0개(`normalZeroCandidates: true`)인 주의 한 줄 공지(`NO_CANDIDATES`, 링크 없음) |
-| `notification-publish-accepted.json` | `202` 응답 |
-| `notification-publish-status.json` | `GET /v1/publications/{selectionId}` 게시 완료 |
-| `notification-publish-failed.json` | 텔레그램이 요청을 거절해 게시 실패가 확인된 경우 |
+| `report-issued.json` | `SEL-2026W51-FULL`의 리포트 발급 기록. 평가 서비스 내부 상태를 보여 준다 |
+| `notification-publish-request.json` | `POST /v1/publications`. `SEL-2026W51-FULL`과 같은 리포트 URL로 게시를 요청한다 |
+| `notification-publish-no-candidates.json` | `SEL-2026W51-ZERO` 결과를 한 줄 공지(`NO_CANDIDATES`, 링크 없음)로 요청한다 |
+| `notification-publish-accepted.json` | `SEL-2026W51-FULL`의 `202` 응답 |
+| `notification-publish-status.json` | `GET /v1/publications/{selectionId}`. `SEL-2026W51-FULL` 게시 성공 |
+| `notification-publish-failed.json` | 같은 요청의 대안 응답. 텔레그램이 요청을 거절해 게시 실패가 확인된 경우 |
 
 제안의 근거와 검토할 점:
 
 - 중복 방지는 별도 키 없이 `selectionId`로 한다(결정 기록 14절 "ID 이름"). 같은 `selectionId`로 다시 요청하면 새로 게시하지 않고 기존 상태를 돌려준다.
 - 예시는 결과 참조 `selectionId`, 게시 종류 `kind`, 리포트 링크 `reportUrl`을 전달한다. 알림 서비스가 요약에 필요한 결과를 평가 서비스에서 읽는 경로는 미정이다.
 - 평가 실패 주는 게시 요청을 보내지 않는다(관리자에게만 알림).
-- 월요일 09:00 KST에 `publishable: true`이면 후보 요약과 링크를, `normalZeroCandidates: true`이면 “이번 주 신규 관찰 후보 없음”을 링크 없이 게시한다. 미완료·부분 완료·실패·비교 불가인 배치는 게시하지 않는다.
+- 월요일 09:00 KST에 검증·저장된 현재 선정 결과로 배치당 한 번 게시 요청을 확정한다. `publishable: true`이면 후보 요약과 링크를, `normalZeroCandidates: true`이면 “이번 주 신규 관찰 후보 없음”을 링크 없이 게시한다. 미완료·부분 완료·실패·비교 불가인 배치는 게시를 보류하고, 정시 이후 복구분은 내부에 기록한다.
 - 텔레그램 응답 유실 시 게시 상태는 `UNKNOWN`이다. 관리자가 채널을 확인할 때까지 재게시를 보류한다.
 - 고지 문구는 알림 서비스가 메시지 맨 끝에 붙인다(결정 기록 14절 "텔레그램 고지"). 요청에는 넣지 않는다.
-- M1 통합 검증은 같은 `selectionId`로 `FULL` 선정 결과부터 리포트 발급과 게시까지 잇는 사례, 정상 후보 0개 공지, `PARTIAL` 게시 차단을 포함한다. 위 W50 게시 예시는 단일 경계 예시다.
+- M1에서 검증하는 연결은 `FULL` 선정 → 같은 `selectionId`의 리포트 발급·게시, 정상 후보 0개 → 링크 없는 공지, `PARTIAL` → 게시 요청 없음이다.
 - 미정: 알림 서비스의 결과 조회 경로와 오류 코드 전체 목록.

@@ -16,8 +16,9 @@
 | `docs/architecture/AI_ARCHITECTURE_TEST_REDESIGN.md` | VDCE 실험의 배경·데이터셋·모델 선정 근거 |
 | `docs/data/데이터_소스_정리.md` | 사용하는 API, 실제 호출로 확인한 결과, 가공 규칙 |
 | `docs/data/정기보고서_요소_정리.md` | 정기보고서에서 평가에 넣는 15개 요소 |
-| `docs/data/samples/` | AI 실험용 샘플 입력: 2023-12-05 기준 반도체·제약바이오 20개 (`tools/api_check/make_sample.py`로 생성). 원본 시세는 git에 올리지 않고 `*_price/`에 로컬 보관. AI 입력은 마스킹본 `*_masked/` |
-| `test/` | AI 팀원의 Small·Large Agent 프롬프트와 실험 실행 안내. 평가 절차·상태·출력 형식·선정 상한(0~3개)은 여기를 따르고, 입력 데이터 형식은 서비스 쪽 샘플을 따름 |
+| `docs/architecture/EvaluationEngine_API.md`, `docs/architecture/스냅샷_스키마.md` | 운영 JSON 계약, 작업 복구, 게시용 근거 검증 |
+| `docs/data/samples/` | 2023-12-05 기준 실험 표본 40개. 반도체·제약바이오·필수소비재·유통 각 10개. 원본 시세는 `*_price/`에 로컬 보관하고 AI 실험에는 `*_masked/`를 사용 |
+| `test/` | Small·Large Agent 프롬프트와 Markdown 실험 실행 안내. 평가 계약 v2는 판정·상태의 의미와 선정 상한(0~3개)의 기준 |
 | `docs/data/api_check_results/` | OpenDART API 실제 호출 결과 (2026-11-25) |
 | `docs/법적가이드라인.md` | 운영 범위와 법적 주의 사항 |
 | `tools/api_check/` | OpenDART API 확인 스크립트 |
@@ -45,9 +46,9 @@
 
 ## AI 경계
 
-**우선순위: 시스템 전체 구조·서비스 경계는 `시스템구조.md`, AI 내부 구조와 입출력 계약은 팀원 문서(VDCE, AI 재설계)를 따른다.**
+**기준 문서**는 시스템 구조에 `시스템구조.md`, 판정·상태에 평가 계약 v2, 운영 JSON에 `EvaluationEngine_API.md`와 `스냅샷_스키마.md`를 적용한다. VDCE와 AI 재설계는 연구 배경이다.
 
-AI 부분은 다른 팀원이 설계했다(계층형 다중 에이전트: 기업별 Small Agent → 배치 Large Agent, 실험 단계). 비AI 코드는 아래 인터페이스로만 연결하고, 초기에는 가짜 구현으로 전체 흐름을 먼저 완성한다. AI 구조는 실험으로 바뀔 수 있으므로 `EvaluationEngine` 뒤에서 교체 가능해야 한다. 판정은 AI 안에서 내리고, 서비스는 실행·저장·출력 유효성 검사·게시·알림만 맡는다.
+기업별 Small Agent와 배치 Large Agent로 평가한다. 아래 인터페이스로 연결하고 초기에는 가짜 구현으로 전체 흐름을 검증한다. 판정은 AI가 맡고, 서비스는 실행·저장·출력 유효성 검사·게시·알림을 담당한다.
 
 | 인터페이스 | 위치 | 역할 |
 | --- | --- | --- |
