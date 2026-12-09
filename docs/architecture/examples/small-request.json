@@ -8,10 +8,10 @@
   },
   "companyId": "005930",
   "evaluationId": "EV-2026W51-005930",
-  "snapshotId": "SN-c499989ebb25eb0e",
+  "snapshotId": "SN-3ed86e2318912303",
   "snapshot": {
     "schemaVersion": 1,
-    "snapshotId": "SN-c499989ebb25eb0e",
+    "snapshotId": "SN-3ed86e2318912303",
     "companyId": "005930",
     "asOf": "2026-12-17T18:00:00+09:00",
     "createdAt": "2026-12-17T18:05:12+09:00",
@@ -59,7 +59,7 @@
             "cff": -5000000000000,
             "capex": 25000000000000,
             "cash": 90000000000000,
-            "borrowings": null
+            "borrowings": 20000000000000
           }
         ]
       },
@@ -222,6 +222,7 @@
       "valuation": {
         "evidenceId": "E16",
         "sourceIds": [
+          "S1",
           "S2"
         ],
         "presence": "PRESENT",
