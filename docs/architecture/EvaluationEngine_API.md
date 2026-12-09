@@ -2,19 +2,20 @@
 
 평가 서비스(Spring)가 AI 워커(Python)를 부르는 REST 경계. 요청·응답과 LLM 출력은 모두 JSON이다 (결정 기록 14절). 필드의 뜻과 판정 규칙은 팀원 계약 v2(`test/평가_입출력_계약.md`)를 그대로 따르고, 이 문서는 그것을 JSON으로 옮긴 형태만 정한다.
 
-상태: 2026-12-08 확정. 스냅샷 내부 구조도 `스냅샷_스키마.md`에서 확정.
+상태: 2026-12-09 운영 합의 반영. 스냅샷 내부 구조는 `스냅샷_스키마.md`를 따른다.
 
 ## 1. 공통
 
 - JSON 필드 이름은 camelCase 영문, 상태 값은 계약 v2의 영문 enum 그대로.
 - 긴 작업이므로 접수 `202` + 상태 조회.
 - 공통 메타데이터 `meta`는 Small·Large 요청과 응답에 똑같이 들어간다.
+- `meta.asOf`는 배치의 자료 마감 시각이다. 가격 거래일과 스냅샷 생성 시각은 스냅샷의 `priceDate`, `createdAt`에 둔다.
 
 ```json
 "meta": {
   "contractVersion": 2,
-  "batchId": "2026-W50",
-  "asOf": "2026-12-11T18:00:00+09:00",
+  "batchId": "2026-W51",
+  "asOf": "2026-12-19T09:00:00+09:00",
   "variant": "D0",
   "timeMode": "STRICT"
 }
@@ -27,8 +28,8 @@
 | GET | `/v1/jobs/{jobId}` | `{"jobId", "status": "QUEUED|RUNNING|COMPLETED|FAILED", "result", "error"}` |
 
 - 중복 방지: Small은 `evaluationId`, Large는 `selectionId`가 같으면 새 작업을 만들지 않고 기존 `jobId`를 돌려준다.
-- 실패한 작업은 자동 재시도하지 않는다(크레딧). 서비스가 `FAILED`로 기록하고 관리자가 새 ID로 다시 실행한다.
-- `error`: `{"code": "LLM_UNAVAILABLE|OUTPUT_INVALID|VERIFICATION_FAILED|INPUT_INVALID", "message"}`.
+- 워커는 접수 ID·`jobId` 매핑과 작업 상태를 DB에 저장한다. 재시작 시 모델 호출을 시작하지 않은 작업을 이어서 처리한다. 호출 시작 후 결과를 잃은 작업은 `FAILED`로 기록하고 자동 재호출하지 않는다. 관리자가 새 평가 ID로 다시 실행할 때도 해당 배치 기업의 `snapshotId`를 유지한다.
+- `error`: `{"code": "LLM_UNAVAILABLE|OUTPUT_INVALID|VERIFICATION_FAILED|INPUT_INVALID|LLM_RESULT_LOST", "message"}`. `LLM_RESULT_LOST`는 호출 시작 후 결과를 복구할 수 없는 경우다.
 
 ## 2. Small 평가
 
@@ -46,6 +47,7 @@
 ```
 
 - `snapshot`: 데이터 서비스의 평가 입력 스냅샷 JSON을 평가 서비스가 그대로 넣는다. 내부 구조는 `스냅샷_스키마.md`를 따른다.
+- 첫 Small 접수에 사용한 스냅샷을 배치 대상 기록에 고정하고, `meta.asOf`와 `snapshot.asOf`가 일치하는지 검증한다.
 - `conditions`: 승인된 필수조건 `[{"conditionId", "target", "criterion", "requiredEvidence"}]`. 없으면 빈 배열.
 
 ### 응답 (`result`)
@@ -92,7 +94,8 @@
     "conditionChecks": [{"conditionId", "result": "MET|VIOLATED|INSUFFICIENT|CONFLICT", "evidenceIds"}]
   },
   "evidence": [
-    {"id": "E01", "source": "스냅샷 내 위치", "availability": "가용 시점 근거", "periodUnit": "FY2025 · 억원", "excerpt": "원문 발췌"}
+    {"id": "E01", "source": "스냅샷 내 위치", "availability": "가용 시점 근거", "periodUnit": "FY2025 · 억원", "excerpt": "원문 발췌",
+     "references": [{"sourceId": "S1", "path": "/sections/coreFinancials/rows/0/borrowings"}]}
   ],
   "run": {"model": "gpt-6-luna", "promptVersion": "...", "usage": {"inputTokens": 0, "outputTokens": 0}}
 }
@@ -100,6 +103,7 @@
 
 - `metrics`는 다섯 개가 각각 한 번. 산출 불가는 `value: null`, `valueType: NOT_AVAILABLE`.
 - 본문 서술 안의 근거 인용은 `[E01]` 형식 유지.
+- 게시 판단에 쓰이는 근거의 `references`는 해당 `sourceId`와 스냅샷 본문 내 JSON Pointer를 지정한다. 여러 값으로 계산한 근거는 계산에 쓰인 필드를 모두 지정한다.
 
 ## 3. Large 선정
 
@@ -150,7 +154,9 @@
 | 위치 | 검사 |
 | --- | --- |
 | AI 워커 | JSON 스키마 일치(필수 필드, enum, 지표 5개). 어긋나면 내부 재검증 1회 후 `OUTPUT_INVALID` |
-| 평가 서비스 | 요청과 응답의 ID·`meta` 일치, 근거 ID 연결(본문 인용이 `evidence`에 있는지), Large 집계 합계와 후보 0~3개, `publishable` 재계산 |
+| 평가 서비스 | 요청과 응답의 ID·`meta` 일치. 인용 ID를 스냅샷 출처와 행·필드까지 연결하고, 게시 판단에 쓰이는 핵심 수치와 발췌를 대조한다. 값·기간·단위와 확인 가능한 산식을 검사하고 가용 시점과 버전을 확인한다. Large 집계와 후보 0~3개를 확인하고 `publishable`·`normalZeroCandidates`를 재계산한다. |
+
+핵심 자료가 부족하면 `DATA_INSUFFICIENT`, 유효한 배치에서 기업별 문서의 핵심 근거나 연결을 확인할 수 없으면 `REVIEW_REQUIRED`로 처리한다. 게시 조건은 평가 계약 v2 5절을 따른다.
 
 ## 5. 가짜 구현 (M1)
 

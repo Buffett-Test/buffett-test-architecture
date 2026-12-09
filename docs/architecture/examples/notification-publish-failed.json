@@ -2,6 +2,6 @@
   "selectionId": "SEL-2026W50",
   "status": "FAILED",
   "postedAt": null,
-  "attempts": 3,
-  "error": {"code": "TELEGRAM_UNAVAILABLE", "message": "텔레그램 API가 3회 연속 응답하지 않았습니다"}
+  "attempts": 1,
+  "error": {"code": "TELEGRAM_REJECTED", "message": "텔레그램이 게시 요청을 거절했습니다"}
 }

@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
-  "snapshotId": "SN-3ed86e2318912303",
+  "snapshotId": "SN-7b48ebf30311cd68",
   "companyId": "005930",
-  "asOf": "2026-12-17T18:00:00+09:00",
-  "createdAt": "2026-12-17T18:05:12+09:00",
+  "asOf": "2026-12-19T09:00:00+09:00",
+  "priceDate": "2026-12-17",
+  "createdAt": "2026-12-19T09:05:12+09:00",
   "basis": {
     "consolidation": "CONSOLIDATED",
     "currency": "KRW",

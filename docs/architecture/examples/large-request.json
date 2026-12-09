@@ -2,7 +2,7 @@
   "meta": {
     "contractVersion": 2,
     "batchId": "2026-W51",
-    "asOf": "2026-12-17T18:00:00+09:00",
+    "asOf": "2026-12-19T09:00:00+09:00",
     "variant": "D0",
     "timeMode": "STRICT"
   },
@@ -17,7 +17,7 @@
         "meta": {
           "contractVersion": 2,
           "batchId": "2026-W51",
-          "asOf": "2026-12-17T18:00:00+09:00",
+          "asOf": "2026-12-19T09:00:00+09:00",
           "variant": "D0",
           "timeMode": "STRICT"
         },
@@ -127,7 +127,7 @@
         "meta": {
           "contractVersion": 2,
           "batchId": "2026-W51",
-          "asOf": "2026-12-17T18:00:00+09:00",
+          "asOf": "2026-12-19T09:00:00+09:00",
           "variant": "D0",
           "timeMode": "STRICT"
         },

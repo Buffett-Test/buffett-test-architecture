@@ -5,13 +5,13 @@
     "meta": {
       "contractVersion": 2,
       "batchId": "2026-W51",
-      "asOf": "2026-12-17T18:00:00+09:00",
+      "asOf": "2026-12-19T09:00:00+09:00",
       "variant": "D0",
       "timeMode": "STRICT"
     },
     "companyId": "005930",
     "evaluationId": "EV-2026W51-005930",
-    "snapshotId": "SN-3ed86e2318912303",
+    "snapshotId": "SN-7b48ebf30311cd68",
     "valuation": {
       "priceAttractiveness": "MIXED",
       "method": "가짜 구현",
@@ -98,10 +98,14 @@
     "evidence": [
       {
         "id": "E01",
-        "source": "가짜",
-        "availability": "가짜",
-        "periodUnit": "가짜",
-        "excerpt": "가짜"
+        "source": "S1 분기보고서의 핵심 재무",
+        "availability": "공시일 2026-11-14",
+        "periodUnit": "2026Q3 · 원",
+        "excerpt": "차입금 20000000000000, 자본총계 400000000000000",
+        "references": [
+          {"sourceId": "S1", "path": "/sections/coreFinancials/rows/0/borrowings"},
+          {"sourceId": "S1", "path": "/sections/coreFinancials/rows/0/totalEquity"}
+        ]
       }
     ],
     "run": {
