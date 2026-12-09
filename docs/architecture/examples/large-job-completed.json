@@ -13,7 +13,7 @@
     "completion": "PARTIAL",
     "batchResult": "SELECTED",
     "normalZeroCandidates": false,
-    "publishable": true,
+    "publishable": false,
     "counts": {
       "total": 3,
       "compared": 1,
