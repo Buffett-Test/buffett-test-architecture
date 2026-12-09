@@ -1,8 +1,8 @@
-# EvaluationEngine API 스펙 (초안)
+# EvaluationEngine API 스펙
 
 평가 서비스(Spring)가 AI 워커(Python)를 부르는 REST 경계. 요청·응답과 LLM 출력은 모두 JSON이다 (결정 기록 14절). 필드의 뜻과 판정 규칙은 팀원 계약 v2(`test/평가_입출력_계약.md`)를 그대로 따르고, 이 문서는 그것을 JSON으로 옮긴 형태만 정한다.
 
-상태: 2026-12-08 확정(스냅샷 내부 구조만 미정).
+상태: 2026-12-08 확정. 스냅샷 내부 구조도 `스냅샷_스키마.md`에서 확정.
 
 ## 1. 공통
 
@@ -45,7 +45,7 @@
 }
 ```
 
-- `snapshot`: 데이터 서비스의 평가 입력 스냅샷 JSON을 평가 서비스가 그대로 넣는다. 내부 구조는 스냅샷 스키마에서 정한다(미정).
+- `snapshot`: 데이터 서비스의 평가 입력 스냅샷 JSON을 평가 서비스가 그대로 넣는다. 내부 구조는 `스냅샷_스키마.md`를 따른다.
 - `conditions`: 승인된 필수조건 `[{"conditionId", "target", "criterion", "requiredEvidence"}]`. 없으면 빈 배열.
 
 ### 응답 (`result`)
