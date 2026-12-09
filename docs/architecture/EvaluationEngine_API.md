@@ -14,7 +14,7 @@
 "meta": {
   "contractVersion": 2,
   "batchId": "2026-W50",
-  "asOf": "2026-12-11T18:00:00+09:00",
+  "asOf": "2026-12-10T18:00:00+09:00",
   "variant": "D0",
   "timeMode": "STRICT"
 }
