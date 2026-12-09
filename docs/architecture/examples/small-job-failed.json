@@ -1,0 +1,9 @@
+{
+  "jobId": "5f0c1c42-0000-4000-8000-000000000002",
+  "status": "FAILED",
+  "result": null,
+  "error": {
+    "code": "OUTPUT_INVALID",
+    "message": "metrics에 PER 지표가 없습니다 (내부 재검증 1회 후에도 동일)"
+  }
+}

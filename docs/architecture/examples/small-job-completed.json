@@ -1,0 +1,117 @@
+{
+  "jobId": "5f0c1c42-0000-4000-8000-000000000001",
+  "status": "COMPLETED",
+  "result": {
+    "meta": {
+      "contractVersion": 2,
+      "batchId": "2026-W51",
+      "asOf": "2026-12-17T18:00:00+09:00",
+      "variant": "D0",
+      "timeMode": "STRICT"
+    },
+    "companyId": "005930",
+    "evaluationId": "EV-2026W51-005930",
+    "snapshotId": "SN-c499989ebb25eb0e",
+    "valuation": {
+      "priceAttractiveness": "MIXED",
+      "method": "가짜 구현",
+      "priceRationale": "가짜 응답 [E01]",
+      "assumptionImpact": "가짜 응답",
+      "valueRange": null
+    },
+    "metrics": [
+      {
+        "name": "PER",
+        "value": null,
+        "period": null,
+        "unit": null,
+        "scope": null,
+        "valueType": "NOT_AVAILABLE",
+        "method": "가짜 구현",
+        "evidenceIds": []
+      },
+      {
+        "name": "PBR",
+        "value": null,
+        "period": null,
+        "unit": null,
+        "scope": null,
+        "valueType": "NOT_AVAILABLE",
+        "method": "가짜 구현",
+        "evidenceIds": []
+      },
+      {
+        "name": "ROE",
+        "value": null,
+        "period": null,
+        "unit": null,
+        "scope": null,
+        "valueType": "NOT_AVAILABLE",
+        "method": "가짜 구현",
+        "evidenceIds": []
+      },
+      {
+        "name": "FCF_YIELD",
+        "value": null,
+        "period": null,
+        "unit": null,
+        "scope": null,
+        "valueType": "NOT_AVAILABLE",
+        "method": "가짜 구현",
+        "evidenceIds": []
+      },
+      {
+        "name": "NET_DEBT_TO_EBITDA",
+        "value": null,
+        "period": null,
+        "unit": null,
+        "scope": null,
+        "valueType": "NOT_AVAILABLE",
+        "method": "가짜 구현",
+        "evidenceIds": []
+      }
+    ],
+    "thesis": {
+      "businessAndEarnings": "가짜 응답 [E01]",
+      "financesAndCashFlow": "가짜 응답",
+      "hypothesis": "가짜 응답",
+      "counterEvidence": "가짜 응답",
+      "nextChecks": "가짜 응답",
+      "withdrawalConditions": "가짜 응답",
+      "conditionalOutlook": null
+    },
+    "comparability": {
+      "status": "COMPARABLE",
+      "timeStatus": "VERIFIED",
+      "reason": "가짜 응답",
+      "keyUncertainty": "가짜 응답",
+      "conditionChecks": [
+        {
+          "conditionId": "C1",
+          "result": "MET",
+          "evidenceIds": [
+            "E01"
+          ]
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "id": "E01",
+        "source": "가짜",
+        "availability": "가짜",
+        "periodUnit": "가짜",
+        "excerpt": "가짜"
+      }
+    ],
+    "run": {
+      "model": "fake",
+      "promptVersion": "fake",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,276 @@
+{
+  "meta": {
+    "contractVersion": 2,
+    "batchId": "2026-W51",
+    "asOf": "2026-12-17T18:00:00+09:00",
+    "variant": "D0",
+    "timeMode": "STRICT"
+  },
+  "companyId": "005930",
+  "evaluationId": "EV-2026W51-005930",
+  "snapshotId": "SN-c499989ebb25eb0e",
+  "snapshot": {
+    "schemaVersion": 1,
+    "snapshotId": "SN-c499989ebb25eb0e",
+    "companyId": "005930",
+    "asOf": "2026-12-17T18:00:00+09:00",
+    "createdAt": "2026-12-17T18:05:12+09:00",
+    "basis": {
+      "consolidation": "CONSOLIDATED",
+      "currency": "KRW",
+      "amountUnit": "WON"
+    },
+    "sources": [
+      {
+        "sourceId": "S1",
+        "kind": "DART_REPORT",
+        "reportType": "Q3",
+        "rceptNo": "20261114000123",
+        "periodEnd": "2026-09-30",
+        "publishedAt": "2026-11-14"
+      },
+      {
+        "sourceId": "S2",
+        "kind": "KRX_PRICE",
+        "publishedAt": "2026-12-17"
+      }
+    ],
+    "sections": {
+      "coreFinancials": {
+        "evidenceId": "E01",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "rows": [
+          {
+            "period": "2026Q3",
+            "periodType": "CUMULATIVE",
+            "revenue": 200000000000000,
+            "operatingIncome": 30000000000000,
+            "netIncome": 25000000000000,
+            "netIncomeControlling": 24000000000000,
+            "totalAssets": 500000000000000,
+            "totalLiabilities": 100000000000000,
+            "totalEquity": 400000000000000,
+            "equityControlling": 390000000000000,
+            "cfo": 50000000000000,
+            "cfi": -30000000000000,
+            "cff": -5000000000000,
+            "capex": 25000000000000,
+            "cash": 90000000000000,
+            "borrowings": null
+          }
+        ]
+      },
+      "segments": {
+        "evidenceId": "E02",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "rows": [
+          {
+            "period": "2026Q3",
+            "name": "부문 가",
+            "revenue": 120000000000000,
+            "operatingIncome": 20000000000000,
+            "share": 0.6
+          },
+          {
+            "period": "2026Q3",
+            "name": "부문 나",
+            "revenue": 80000000000000,
+            "operatingIncome": 10000000000000,
+            "share": 0.4
+          }
+        ]
+      },
+      "shareholderReturns": {
+        "evidenceId": "E03",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "dividends": [
+          {
+            "period": "2025",
+            "perShare": 1444,
+            "total": 9800000000000
+          }
+        ],
+        "capitalChanges": [],
+        "convertibles": [],
+        "bondsOutstanding": 0
+      },
+      "businessOverview": {
+        "evidenceId": "E04",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "summary": "고정 예시의 가짜 사업 요약."
+      },
+      "operatingTrends": {
+        "evidenceId": "E05",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "summary": "고정 예시의 가짜 영업 동향.",
+        "kpis": [
+          {
+            "name": "가동률",
+            "value": 0.82,
+            "unit": "비율",
+            "period": "2026Q3"
+          }
+        ]
+      },
+      "rnd": {
+        "evidenceId": "E06",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "expense": 22000000000000,
+        "ratioToRevenue": 0.11,
+        "summary": "고정 예시의 가짜 연구개발 요약."
+      },
+      "industryChanges": {
+        "evidenceId": "E07",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "summary": "직전 보고서와 달라진 부분 없음(가짜)."
+      },
+      "mdna": {
+        "evidenceId": "E08",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "NONE"
+      },
+      "audit": {
+        "evidenceId": "E09",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "opinion": "적정",
+        "emphasis": null,
+        "keyAuditMatters": [],
+        "goingConcern": false,
+        "internalControlOpinion": "적정"
+      },
+      "contingencies": {
+        "evidenceId": "E10",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "items": [],
+        "others": {
+          "count": 0,
+          "total": 0
+        }
+      },
+      "sanctions": {
+        "evidenceId": "E11",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "NOT_FOUND"
+      },
+      "governance": {
+        "evidenceId": "E12",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "largestHolder": {
+          "name": "최대주주(가짜)",
+          "ratio": 0.2
+        },
+        "changes": [],
+        "relatedTransactions": []
+      },
+      "disclosures": {
+        "evidenceId": "E13",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "summary": "진행 중인 주요 공시 없음(가짜)."
+      },
+      "subsequentEvents": {
+        "evidenceId": "E14",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "PRESENT",
+        "summary": "작성기준일 이후 특이 사항 없음(가짜)."
+      },
+      "listedHoldings": {
+        "evidenceId": "E15",
+        "sourceIds": [
+          "S1"
+        ],
+        "presence": "NOT_APPLICABLE"
+      },
+      "valuation": {
+        "evidenceId": "E16",
+        "sourceIds": [
+          "S2"
+        ],
+        "presence": "PRESENT",
+        "close": 70000,
+        "marketCap": 420000000000000,
+        "turnover": 1500000000000,
+        "ttmNetIncomeControlling": 32000000000000,
+        "per": 13.1,
+        "pbr": 1.08,
+        "roe": 0.082,
+        "sector": "가짜 업종",
+        "sectorRank": 3,
+        "formulas": {
+          "per": "시가총액 / 최근 4분기 지배주주 순이익"
+        }
+      },
+      "priceHistory": {
+        "evidenceId": "E17",
+        "sourceIds": [
+          "S2"
+        ],
+        "presence": "PRESENT",
+        "returns": {
+          "m1": 0.012,
+          "m3": 0.045,
+          "m6": -0.02,
+          "y1": 0.11,
+          "y3": 0.25,
+          "y5": 0.4
+        },
+        "volatility": {
+          "y1": 0.22,
+          "y5": 0.28
+        },
+        "fromHigh5y": -0.15,
+        "fromLow5y": 0.6,
+        "relativeVolume": 1.1,
+        "adjustments": []
+      }
+    }
+  },
+  "conditions": [
+    {
+      "conditionId": "C1",
+      "target": "부채",
+      "criterion": "차입금이 자기자본의 10% 이하",
+      "requiredEvidence": [
+        "E01"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "jobId": "7a1d2e90-0000-4000-8000-000000000002",
+  "status": "FAILED",
+  "result": null,
+  "error": {
+    "code": "INPUT_INVALID",
+    "message": "entries가 비어 있습니다"
+  }
+}

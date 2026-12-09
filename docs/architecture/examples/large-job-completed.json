@@ -1,0 +1,74 @@
+{
+  "jobId": "7a1d2e90-0000-4000-8000-000000000001",
+  "status": "COMPLETED",
+  "result": {
+    "meta": {
+      "contractVersion": 2,
+      "batchId": "2026-W51",
+      "asOf": "2026-12-17T18:00:00+09:00",
+      "variant": "D0",
+      "timeMode": "STRICT"
+    },
+    "selectionId": "SEL-2026W51",
+    "completion": "PARTIAL",
+    "batchResult": "SELECTED",
+    "normalZeroCandidates": false,
+    "publishable": true,
+    "counts": {
+      "total": 3,
+      "compared": 1,
+      "selected": 1,
+      "dataInsufficient": 0,
+      "judgmentDeferred": 1,
+      "minimumConditionFailed": 0,
+      "failed": 1,
+      "notEvaluated": 0,
+      "reviewRequired": 0
+    },
+    "summaryReason": "가짜 응답",
+    "candidates": [
+      {
+        "companyId": "000002",
+        "evaluationId": "EV-2026W51-000002",
+        "selectionReason": "가짜 응답 [000002/E01]",
+        "priceBasis": "가짜 응답",
+        "businessBasis": "가짜 응답",
+        "keyRisks": "가짜 응답",
+        "nextChecks": "가짜 응답",
+        "shareSummary": "가짜 응답"
+      }
+    ],
+    "verdicts": [
+      {
+        "companyId": "000002",
+        "evaluationId": "EV-2026W51-000002",
+        "verdict": "CANDIDATE",
+        "reason": "가짜 응답"
+      }
+    ],
+    "notCompared": [
+      {
+        "companyId": "000000",
+        "evaluationId": "EV-2026W51-000000",
+        "status": "JUDGMENT_DEFERRED",
+        "reason": "가짜 응답"
+      },
+      {
+        "companyId": "999999",
+        "evaluationId": null,
+        "status": "FAILED",
+        "reason": "가짜 응답"
+      }
+    ],
+    "boundary": "가짜 응답",
+    "run": {
+      "model": "fake",
+      "promptVersion": "fake",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,239 @@
+{
+  "meta": {
+    "contractVersion": 2,
+    "batchId": "2026-W51",
+    "asOf": "2026-12-17T18:00:00+09:00",
+    "variant": "D0",
+    "timeMode": "STRICT"
+  },
+  "selectionId": "SEL-2026W51",
+  "entries": [
+    {
+      "companyId": "000002",
+      "expectedEvaluationId": "EV-2026W51-000002",
+      "expectedSnapshotId": "SN-000002",
+      "runStatus": "COMPLETED",
+      "evaluation": {
+        "meta": {
+          "contractVersion": 2,
+          "batchId": "2026-W51",
+          "asOf": "2026-12-17T18:00:00+09:00",
+          "variant": "D0",
+          "timeMode": "STRICT"
+        },
+        "companyId": "000002",
+        "evaluationId": "EV-2026W51-000002",
+        "snapshotId": "SN-000002",
+        "valuation": {
+          "priceAttractiveness": "MIXED",
+          "method": "가짜 구현",
+          "priceRationale": "가짜 응답 [E01]",
+          "assumptionImpact": "가짜 응답",
+          "valueRange": null
+        },
+        "metrics": [
+          {
+            "name": "PER",
+            "value": null,
+            "period": null,
+            "unit": null,
+            "scope": null,
+            "valueType": "NOT_AVAILABLE",
+            "method": "가짜 구현",
+            "evidenceIds": []
+          },
+          {
+            "name": "PBR",
+            "value": null,
+            "period": null,
+            "unit": null,
+            "scope": null,
+            "valueType": "NOT_AVAILABLE",
+            "method": "가짜 구현",
+            "evidenceIds": []
+          },
+          {
+            "name": "ROE",
+            "value": null,
+            "period": null,
+            "unit": null,
+            "scope": null,
+            "valueType": "NOT_AVAILABLE",
+            "method": "가짜 구현",
+            "evidenceIds": []
+          },
+          {
+            "name": "FCF_YIELD",
+            "value": null,
+            "period": null,
+            "unit": null,
+            "scope": null,
+            "valueType": "NOT_AVAILABLE",
+            "method": "가짜 구현",
+            "evidenceIds": []
+          },
+          {
+            "name": "NET_DEBT_TO_EBITDA",
+            "value": null,
+            "period": null,
+            "unit": null,
+            "scope": null,
+            "valueType": "NOT_AVAILABLE",
+            "method": "가짜 구현",
+            "evidenceIds": []
+          }
+        ],
+        "thesis": {
+          "businessAndEarnings": "가짜 응답 [E01]",
+          "financesAndCashFlow": "가짜 응답",
+          "hypothesis": "가짜 응답",
+          "counterEvidence": "가짜 응답",
+          "nextChecks": "가짜 응답",
+          "withdrawalConditions": "가짜 응답",
+          "conditionalOutlook": null
+        },
+        "comparability": {
+          "status": "COMPARABLE",
+          "timeStatus": "VERIFIED",
+          "reason": "가짜 응답",
+          "keyUncertainty": "가짜 응답",
+          "conditionChecks": []
+        },
+        "evidence": [
+          {
+            "id": "E01",
+            "source": "가짜",
+            "availability": "가짜",
+            "periodUnit": "가짜",
+            "excerpt": "가짜"
+          }
+        ],
+        "run": {
+          "model": "fake",
+          "promptVersion": "fake",
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      }
+    },
+    {
+      "companyId": "000000",
+      "expectedEvaluationId": "EV-2026W51-000000",
+      "expectedSnapshotId": "SN-000000",
+      "runStatus": "COMPLETED",
+      "evaluation": {
+        "meta": {
+          "contractVersion": 2,
+          "batchId": "2026-W51",
+          "asOf": "2026-12-17T18:00:00+09:00",
+          "variant": "D0",
+          "timeMode": "STRICT"
+        },
+        "companyId": "000000",
+        "evaluationId": "EV-2026W51-000000",
+        "snapshotId": "SN-000000",
+        "valuation": {
+          "priceAttractiveness": "UNASSESSABLE",
+          "method": "가짜 구현",
+          "priceRationale": "가짜 응답 [E01]",
+          "assumptionImpact": "가짜 응답",
+          "valueRange": null
+        },
+        "metrics": [
+          {
+            "name": "PER",
+            "value": null,
+            "period": null,
+            "unit": null,
+            "scope": null,
+            "valueType": "NOT_AVAILABLE",
+            "method": "가짜 구현",
+            "evidenceIds": []
+          },
+          {
+            "name": "PBR",
+            "value": null,
+            "period": null,
+            "unit": null,
+            "scope": null,
+            "valueType": "NOT_AVAILABLE",
+            "method": "가짜 구현",
+            "evidenceIds": []
+          },
+          {
+            "name": "ROE",
+            "value": null,
+            "period": null,
+            "unit": null,
+            "scope": null,
+            "valueType": "NOT_AVAILABLE",
+            "method": "가짜 구현",
+            "evidenceIds": []
+          },
+          {
+            "name": "FCF_YIELD",
+            "value": null,
+            "period": null,
+            "unit": null,
+            "scope": null,
+            "valueType": "NOT_AVAILABLE",
+            "method": "가짜 구현",
+            "evidenceIds": []
+          },
+          {
+            "name": "NET_DEBT_TO_EBITDA",
+            "value": null,
+            "period": null,
+            "unit": null,
+            "scope": null,
+            "valueType": "NOT_AVAILABLE",
+            "method": "가짜 구현",
+            "evidenceIds": []
+          }
+        ],
+        "thesis": {
+          "businessAndEarnings": "가짜 응답 [E01]",
+          "financesAndCashFlow": "가짜 응답",
+          "hypothesis": "가짜 응답",
+          "counterEvidence": "가짜 응답",
+          "nextChecks": "가짜 응답",
+          "withdrawalConditions": "가짜 응답",
+          "conditionalOutlook": null
+        },
+        "comparability": {
+          "status": "JUDGMENT_DEFERRED",
+          "timeStatus": "VERIFIED",
+          "reason": "가짜 응답",
+          "keyUncertainty": "가짜 응답",
+          "conditionChecks": []
+        },
+        "evidence": [
+          {
+            "id": "E01",
+            "source": "가짜",
+            "availability": "가짜",
+            "periodUnit": "가짜",
+            "excerpt": "가짜"
+          }
+        ],
+        "run": {
+          "model": "fake",
+          "promptVersion": "fake",
+          "usage": {
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        }
+      }
+    },
+    {
+      "companyId": "999999",
+      "expectedEvaluationId": "EV-2026W51-999999",
+      "expectedSnapshotId": "SN-999999",
+      "runStatus": "FAILED",
+      "evaluation": null
+    }
+  ]
+}
