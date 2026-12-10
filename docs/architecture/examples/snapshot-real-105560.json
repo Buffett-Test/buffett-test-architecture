@@ -1,0 +1,1123 @@
+{
+  "asOf": "2026-12-05T09:00:00+09:00",
+  "basis": {
+    "currency": "KRW",
+    "amountUnit": "WON",
+    "consolidation": "CONSOLIDATED"
+  },
+  "issues": [],
+  "sources": [
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116002225",
+      "kind": "DART_REPORT",
+      "rceptNo": "20261116002225",
+      "sourceId": "S1",
+      "periodEnd": "2026-09-30",
+      "versionId": "20261116002225",
+      "reportType": "Q3",
+      "publishedAt": "2026-11-16",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20261116002225",
+        "availableBy": "2026-11-17T00:00:00+09:00"
+      }
+    },
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260619000667",
+      "kind": "DART_REPORT",
+      "rceptNo": "20260619000667",
+      "sourceId": "S2",
+      "periodEnd": "2025-12-31",
+      "versionId": "20260619000667",
+      "reportType": "FY",
+      "publishedAt": "2026-06-19",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20260619000667",
+        "availableBy": "2026-06-20T00:00:00+09:00"
+      }
+    },
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814004200",
+      "kind": "DART_REPORT",
+      "rceptNo": "20260814004200",
+      "sourceId": "S3",
+      "periodEnd": "2026-06-30",
+      "versionId": "20260814004200",
+      "reportType": "H1",
+      "publishedAt": "2026-08-14",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20260814004200",
+        "availableBy": "2026-08-15T00:00:00+09:00"
+      }
+    },
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240326000894",
+      "kind": "DART_REPORT",
+      "rceptNo": "20240326000894",
+      "sourceId": "S4",
+      "periodEnd": "2023-12-31",
+      "versionId": "20240326000894",
+      "reportType": "FY",
+      "publishedAt": "2024-03-26",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20240326000894",
+        "availableBy": "2024-03-27T00:00:00+09:00"
+      }
+    },
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515002888",
+      "kind": "DART_REPORT",
+      "rceptNo": "20260515002888",
+      "sourceId": "S5",
+      "periodEnd": "2026-03-31",
+      "versionId": "20260515002888",
+      "reportType": "Q1",
+      "publishedAt": "2026-05-15",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20260515002888",
+        "availableBy": "2026-05-16T00:00:00+09:00"
+      }
+    },
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114003011",
+      "kind": "DART_REPORT",
+      "rceptNo": "20251114003011",
+      "sourceId": "S6",
+      "periodEnd": "2025-09-30",
+      "versionId": "20251114003011",
+      "reportType": "Q3",
+      "publishedAt": "2025-11-14",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20251114003011",
+        "availableBy": "2025-11-15T00:00:00+09:00"
+      }
+    },
+    {
+      "kind": "KRX_PRICE",
+      "sourceId": "S7",
+      "versionId": "krx-105560-20261203",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/krx/20261203/105560",
+        "availableBy": "2026-12-04T08:00:00+09:00"
+      },
+      "observationDate": "2026-12-03"
+    },
+    {
+      "kind": "ECOS",
+      "sourceId": "S8",
+      "versionId": "ecos-722Y001-1e742a7c173c7e99",
+      "availability": {
+        "method": "ARCHIVED_RESPONSE",
+        "recordRef": "records/ecos/722Y001/M/202509/202612/0101000",
+        "availableBy": "2026-12-10T10:28:25+09:00"
+      }
+    },
+    {
+      "kind": "ECOS",
+      "sourceId": "S9",
+      "versionId": "ecos-817Y002-bd45aaa9bb2c91d4",
+      "availability": {
+        "method": "ARCHIVED_RESPONSE",
+        "recordRef": "records/ecos/817Y002/D/20261105/20261205/010200000",
+        "availableBy": "2026-12-10T10:28:26+09:00"
+      }
+    },
+    {
+      "kind": "ECOS",
+      "sourceId": "S10",
+      "versionId": "ecos-731Y001-3c3a95af4d18ad16",
+      "availability": {
+        "method": "ARCHIVED_RESPONSE",
+        "recordRef": "records/ecos/731Y001/D/20261105/20261205/0000001",
+        "availableBy": "2026-12-10T10:28:26+09:00"
+      }
+    },
+    {
+      "kind": "ECOS",
+      "sourceId": "S11",
+      "versionId": "ecos-901Y009-34cebb292e460442",
+      "availability": {
+        "method": "ARCHIVED_RESPONSE",
+        "recordRef": "records/ecos/901Y009/M/202509/202612/0",
+        "availableBy": "2026-12-10T10:28:26+09:00"
+      }
+    },
+    {
+      "kind": "ECOS",
+      "sourceId": "S12",
+      "versionId": "ecos-200Y102-3a5c0b0cd5241e92",
+      "availability": {
+        "method": "ARCHIVED_RESPONSE",
+        "recordRef": "records/ecos/200Y102/Q/2024Q1/2026Q4/10111",
+        "availableBy": "2026-12-10T10:28:26+09:00"
+      }
+    }
+  ],
+  "sections": {
+    "rnd": {
+      "summary": null,
+      "presence": "NOT_FOUND",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E06"
+    },
+    "mdna": {
+      "summary": "당사가 동 사업보고서에서 미래에 발생할 것으로 예상ㆍ예측한 활동, 사건 또는 현상은 당해 공시서류 작성시점의 사건 및 재무성과에 대하여 회사의 견해를 반영한 것입니다.\n결론적으로, 동 사업보고서상에 회사가 예상한 결과 또는 사항이 실현되거나 회사가 당초에 예상한 영향이 발생한다는 확신을 제공할 수 없습니다.\n자산건전성 부분에서는 지속적인 자산클린화 추진 노력 영향으로 연결기준 고정이하여신비율은 0.99%(전년대비 0.08%p 하락) 시현하였으며, 우량자산 비중 확대를 통한 포트폴리오 개선 및 잠재부실여신 감소와 사후관리 강화 등 자산건전성 개선을 위한 노력을 지속 추진할 계획입니다.\n지금까지 다져온 견고한 기반을 바탕으로 2026년에는 새로운 환경과 트렌드에 부합하는 사업방식으로 '전환’하고, 성장 잠재력이 높은 고객군과 신규 시장으로 사업 경계를 '확장’하는 전략을 통해 중장기 도약을 추진할 계획이며, 앞으로도 지속적으로 혁신하고 사회적 책임을 다하며 고객과 함께 성장하는 금융을 실현해 나갈 것입니다.\n총영업이익은 이자이익과 비이자이익의 균형잡힌 개선으로 전년대비 917십억원 증가한 17조 945십억원을 달성하였습니다.\n이에 총영업이익은 전년대비 917십억원 증가한 17조 945십억원을 달성하였습니다.\n2026년에는 글로벌 지정학적 리스크 확대 外 고환율·고물가장기화, 내수부진 등 대내외 불확실성 지속으로 업계 전반적으로 성장성 및 수익성 둔화가 불가피할 것으로 예상되나 국민의 가장 신뢰받는 평생금융파트너로서 실수요를 지원하고 내실있는 질적성장을 통해 지속가능한 이익기반을 확보해나가고자 합니다.\n2025년도 KB증권의 연결기준 영업이익은 전년 대비 1,308억원 증가한 9,116억원, 법인세차감전순이익은 1,583억원 증가한 9,069억원, 당기순이익은 6,739억원을 기록하였습니다.\nKB캐피탈의 지배기업주주지분 당기순이익은 자산 성장을 통한 영업이익 증대, 건전성 개선 노력을 통한 충당금전입액 감소로 전년 대비 13십억원 증가한 235십억원을 달성하였습니다.\n향후에도 규제환경 변화에 대응한 선제적 자본관리와 자본활용 계획 등을 종합적으로 감안하여 자본적정성 비율을 관리해나갈 계획입니다.\n해외사업장으로부터 수취하거나 해외사업장에 지급할 화폐성항목 중에서 예측할 수 있는 미래에 결제할 계획이 없고 결제될 가능성이 낮은 항목은 그 해외사업장에 대한순투자의 일부로 보아 연결재무제표에서 외환차이를 기타포괄손익으로 인식하고 관련 순투자의 처분 시점에 당기손익으로 재분류합니다.\n- 연체 90일 이상- 법적절차 착수- 은행연합회 신용관리대상 정보등록- 기업 신용등급 C, D업체- 대환대출- 채권재조정 등1) 미래전망정보의 반영연결실체는 신용위험의 유의적 증가 여부 판단 및 기대신용손실 측정 시 미래전망정보를 반영하고 있습니다.",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S2"
+      ],
+      "evidenceId": "E08",
+      "reportPeriodEnd": "2025-12-31"
+    },
+    "audit": {
+      "auditor": "삼일회계법인",
+      "opinion": "적정",
+      "emphasis": null,
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S2"
+      ],
+      "evidenceId": "E09",
+      "goingConcern": false,
+      "keyAuditMatters": [],
+      "internalControlOpinion": "(2) 공시대상기간중 회계감사인이 내부회계관리제도에 대하여 의견표명을 한 경우 그 의견, 중대한 취약점이 있다고 지적한 경우 그 내용 및 개선대책\n- 해당사항 없음\n(3) 경영진의 내부회계관리제도 효과성 평가 결과\n사업연도 | 구분 | 운영실태 보고서보고일자 | 평가 결론 | 중요한취약점 | 시정조치계획 등 |\n제18기(당기) | 내부회계관리제도 |\n2026.03.05(감사위원회)2026.03.05(이사회)2026.03.26(주주총회 예정) | 중요성의 관점에서 효과적으로 설계되어 운영되고 있다고 판단 | 해당사항 없음 | 해당사항 없음 |"
+    },
+    "segments": {
+      "summary": null,
+      "presence": "NOT_FOUND",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E02"
+    },
+    "sanctions": {
+      "summary": "- 분기보고서 작성 시 기재를 생략하오니, 관련 내용은 2026년 반기보고서를 참고하시기 바랍니다.",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E11"
+    },
+    "valuation": {
+      "close": null,
+      "sector": null,
+      "presence": "PRESENT",
+      "marketCap": null,
+      "sourceIds": [
+        "S2",
+        "S4",
+        "S1",
+        "S3",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "evidenceId": "E16",
+      "sectorRank": null,
+      "listedShares": null,
+      "turnoverRate": null,
+      "annualMetrics": [
+        {
+          "name": "PER",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "value": null,
+          "period": "FY2025",
+          "formula": "시가총액 ÷ FY2025 순이익",
+          "periodType": "FY",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "PBR",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "value": null,
+          "period": "FY2025",
+          "formula": "시가총액 ÷ FY2025 기말 자본",
+          "periodType": "FY",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROE",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.099766,
+          "period": "FY2025",
+          "formula": "순이익 ÷ 기초·기말 평균 자본",
+          "periodType": "FY"
+        },
+        {
+          "name": "ROIC",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2025",
+          "reason": "영업이익·투하자본 값 없음 또는 투하자본 0 이하",
+          "formula": "영업이익 × (1 − 유효세율 0.286251) ÷ (자본총계 + 차입금 − 현금)",
+          "periodType": "FY"
+        },
+        {
+          "name": "FCF_YIELD",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2025",
+          "formula": "(영업현금흐름 − 유형자산 취득) ÷ 시가총액",
+          "periodType": "FY",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "NET_DEBT_TO_EBITDA",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2025",
+          "reason": "순차입금 값 없음",
+          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
+          "periodType": "FY"
+        },
+        {
+          "name": "EV_TO_EBITDA",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2025",
+          "reason": "순차입금 값 없음",
+          "formula": "(시가총액 + 순차입금) ÷ (영업이익 + 감가상각비·상각비)",
+          "periodType": "FY"
+        }
+      ],
+      "tradingVolume": null,
+      "screeningMetrics": [
+        {
+          "name": "PER",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "value": null,
+          "period": "2025Q4~2026Q3",
+          "formula": "시가총액 ÷ 최근 4분기 순이익",
+          "periodType": "TTM",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "PBR",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "value": null,
+          "period": "2026Q3",
+          "formula": "시가총액 ÷ 2026Q3 기말 자본",
+          "periodType": "QUARTER",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROE",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.104663,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 순이익 ÷ 2026Q3 기말 자본",
+          "periodType": "TTM"
+        },
+        {
+          "name": "OPERATING_INCOME",
+          "unit": "KRW",
+          "scope": "연결",
+          "value": 9564125000000,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 영업이익",
+          "periodType": "TTM"
+        },
+        {
+          "name": "NET_INCOME_TO_OPERATING_INCOME",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.664451,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 순이익 ÷ 영업이익(크게 웃돌면 일회성 의심)",
+          "periodType": "TTM"
+        },
+        {
+          "name": "TOTAL_EQUITY",
+          "unit": "KRW",
+          "scope": "연결",
+          "value": 62497278000000,
+          "period": "2026Q3",
+          "formula": "2026Q3 기말 자본총계",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "DEBT_RATIO",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": 12.623639,
+          "period": "2026Q3",
+          "formula": "부채총계 ÷ 자본총계",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "DEBT_RATIO_CHANGE",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": 0.506375,
+          "period": "2026Q3",
+          "formula": "부채비율 − FY2025 기말 부채비율",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "INTEREST_COVERAGE",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2025",
+          "reason": "이자 지급 없음 또는 값 없음",
+          "formula": "영업이익 ÷ 현금흐름표 이자의 지급",
+          "periodType": "FY"
+        },
+        {
+          "name": "NET_DEBT_TO_EBITDA",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2025",
+          "reason": "순차입금 값 없음",
+          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
+          "periodType": "FY"
+        },
+        {
+          "name": "ANNUAL_YEARS",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "formula": "연간 재무가 있는 사업연도 수(최대 5)",
+          "periodType": "FY"
+        },
+        {
+          "name": "PER_NORMALIZED_5Y",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "formula": "시가총액 ÷ 5개 연도 평균 순이익",
+          "periodType": "FY_AVG",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROIC_5Y_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "reason": "ROIC 값 없음",
+          "formula": "5개 연도 ROIC 평균",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "OPERATING_MARGIN_5Y_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "reason": "매출·영업이익 값 없음",
+          "formula": "5개 연도 영업이익률 평균",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "OPERATING_MARGIN_RANGE_5Y",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "reason": "두 해 이상 값 필요",
+          "formula": "5개 연도 영업이익률 최고 − 최저",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "OPERATING_MARGIN_PERCENTILE_5Y",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": null,
+          "period": "2025Q4~2026Q3",
+          "reason": "영업이익률 값 없음",
+          "formula": "최근 4분기 영업이익률 이하인 연간 영업이익률의 비율(5개 연도)",
+          "periodType": "TTM"
+        },
+        {
+          "name": "ROE_5Y_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.087816,
+          "period": "FY2021~FY2025",
+          "formula": "5개 연도 순이익 ÷ 기말 자본 평균",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "ROE_RANGE_5Y",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.020173,
+          "period": "FY2021~FY2025",
+          "formula": "5개 연도 ROE 최고 − 최저",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "OPERATING_PROFIT_YEARS_5Y",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "formula": "영업이익 흑자 연수(5개 연도)",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "NET_INCOME_POSITIVE_YEARS_5Y",
+          "unit": "COUNT",
+          "scope": "연결 지배주주",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "formula": "순이익 흑자 연수(5개 연도)",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "FCF_POSITIVE_YEARS_5Y",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 4,
+          "period": "FY2021~FY2025",
+          "formula": "영업현금흐름 − 유형자산 취득 흑자 연수(5개 연도)",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "CFO_TO_NET_INCOME_5Y",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.626974,
+          "period": "FY2021~FY2025",
+          "formula": "5개 연도 영업현금흐름 합 ÷ 순이익 합",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "CFO_NEGATIVE_LAST2",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 0,
+          "period": "FY2025",
+          "formula": "최근 2개 사업연도 중 영업현금흐름 적자 연수",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "OPERATING_MARGIN_CHANGE_YOY",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": null,
+          "period": "2026Q3",
+          "reason": "분기 단독 값 없음",
+          "formula": "분기 영업이익률 − 전년 동기 영업이익률",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "REVENUE_GROWTH_YOY",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": null,
+          "period": "2026Q3",
+          "reason": "분기 단독 값 없음",
+          "formula": "분기 매출 ÷ 전년 동기 매출 − 1",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "IMPROVED_QUARTERS_4Q",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 4,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 중 영업이익이 전년 동기보다 늘어난 분기 수",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "DECLINED_QUARTERS_4Q",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 0,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 중 영업이익이 전년 동기보다 줄어든 분기 수",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "PROFITABLE_QUARTERS_4Q",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 4,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 중 영업이익 흑자 분기 수",
+          "periodType": "QUARTER"
+        }
+      ]
+    },
+    "governance": {
+      "changes": [
+        {
+          "date": "2023-12-31",
+          "cause": null,
+          "ratio": 0.083,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2024-02-29",
+          "cause": null,
+          "ratio": 0.0835,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2024-03-31",
+          "cause": null,
+          "ratio": 0.0823,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2024-06-30",
+          "cause": null,
+          "ratio": 0.0826,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2024-09-30",
+          "cause": null,
+          "ratio": 0.0821,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2024-12-31",
+          "cause": null,
+          "ratio": 0.0841,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2025-03-31",
+          "cause": null,
+          "ratio": 0.0837,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2025-06-30",
+          "cause": null,
+          "ratio": 0.084,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2025-08-31",
+          "cause": null,
+          "ratio": 0.0835,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2025-09-30",
+          "cause": null,
+          "ratio": 0.0828,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2025-11-14",
+          "cause": null,
+          "ratio": 0.0856,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2025-12-31",
+          "cause": null,
+          "ratio": 0.0868,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2026-01-29",
+          "cause": null,
+          "ratio": 0.0894,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2026-02-27",
+          "cause": null,
+          "ratio": 0.0895,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2026-03-31",
+          "cause": null,
+          "ratio": 0.0899,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2026-05-08",
+          "cause": null,
+          "ratio": 0.0897,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2026-06-13",
+          "cause": null,
+          "ratio": 0.0933,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2026-06-30",
+          "cause": null,
+          "ratio": 0.0923,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2026-08-07",
+          "cause": null,
+          "ratio": 0.092,
+          "holder": "국민연금공단"
+        },
+        {
+          "date": "2026-09-30",
+          "cause": null,
+          "ratio": 0.0918,
+          "holder": "국민연금공단"
+        }
+      ],
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E12",
+      "largestHolder": {
+        "name": "국민연금공단",
+        "ratio": 0.0918,
+        "ratioWithRelated": null
+      },
+      "relatedTransactions": "가. 대주주에 대한 신용공여현황\n- 해당사항 없음\n나. 대주주와의 자산 양수도\n다.\n대주주와의 영업거래\n라. 대주주에 대한 주식기준보상 거래\n마. 대주주 이외의 이해관계자와의 거래\n(1) KB증권 발행 신종자본증권 인수\n- 인수(발행일) : 2022.3.31 |\n성명(법인명) | 관계 | 종류 | 인수금액 | 발행목적 | 발행금리 | 만기일 |\nKB증권 | 계열회사 | 제1회 사모원화신종자본증권 | 2,000억원 | 자본확충 | 4.300% | 2052.3.31(연장가능) |\n- 인수(발행일) : 2022.9.30 |\nKB증권 | 계열회사 | 제3회 사모원화신종자본증권 | 2,300억원 | 자본확충 | 5.500% | 2052.9.30(연장가능) |\n- 인수(발행일) : 2023.5.8 |\nKB증권 | 계열회사 | 제4회 사모원화신종자본증권 | 1,000억원 | 자본확충 | 5.350% | 2053.5.8(연장가능) |\n(2) KB캐피탈 발행 신종자본증권 인수\n- 인수(발행일) : 2015.3.27 |\nKB캐피탈 | 계열회사 | 제299회 사모원화채권형신종자본증권 | 500억원 | 자본확충 | 7.840% | 2045.3.27(연장가능) |\n- 인수(발행일) : 2015.9.24 |\nKB캐피탈 | 계열회사 | 제320회 사모원화채권형신종자본증권 | 500억원 | 자본확충 | 7.412% | 2045.9.24(연장가능) |\n- 인수(발행일) : 2016.11.28 |\nKB캐피탈 | 계열회사 | 제367회 사모원화채권형신종자본증권 | 500억원 | 자본확충 | 6.952% | 2046.11.28(연장가능) |\n- 인수(발행일) : 2017.4.27 |"
+    },
+    "disclosures": {
+      "summary": "신고일자 | 제목 | 신고내용 | 신고사항의 진행사항 |\n2026.7.20 | 주식소각 정정공시 | 자기주식 취득 완료에 따른 정정 |\n2026년 4월 24일부터 7월 14일까지 (최종결제일은 7월 16일) 자기주식 취득을 완료하였으며, 취득 완료한 자기주식을 2026년 12월 23일 전량 소각할 예정임 |\n2026.7.23 | 주요사항보고서(자기주식취득 신탁계약 체결 결정) | 자기주식 취득 신탁계약체결 결정(2026.7.23 이사회) |\n2026년 7월 24일부터 12월 16일까지 자기주식 취득을 완료할 예정이며, 향후 주가 변동에 따라 실제 취득수량과 취득금액은 변동 가능 |\n2026.7.23 | 주식 소각 결정 | 주식 소각 결정(2026.7.23 이사회) |\n자기주식 취득완료 후 취득한 주식을 전량 소각할 예정이며, 향후 주가 변동에 따라 실제 소각 주식수와 소각금액은 변동 가능 |",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E13"
+    },
+    "priceHistory": {
+      "returns": {
+        "m1": null,
+        "m3": null,
+        "m6": null,
+        "y1": null,
+        "y3": null,
+        "y5": null
+      },
+      "presence": "PRESENT",
+      "firstDate": "2021-11-23",
+      "fromLow5y": null,
+      "sourceIds": [
+        "S7"
+      ],
+      "evidenceId": "E17",
+      "fromHigh5y": null,
+      "volatility": {
+        "y1": null,
+        "y5": null
+      },
+      "adjustments": [],
+      "relativeVolume": null,
+      "zeroVolumeDays5": null
+    },
+    "contingencies": {
+      "summary": "가. 중요한 소송사건\n[지배회사에 관한 사항]\n[KB금융지주]\n(1) 부가가치세경정거부처분취소 (대법원 2026두31934)\n구분\n내용\n소 제기일\n| - 2022. 2. 3. |\n소송 당사자\n- 원고: KB금융지주- 피고: ○○○세무서장\n소송의 내용\n- 지주회사는 2014~2019년도 기납부 부가가치세 관련 사업이 매입세액 공제가 가능한 비과세사업임을 주장하며 조세심판 청구하였으나 2021. 11. 10. 재조사 결정되었고, 이에 부가가치세경정거부처분 취소 청구하는 소를 제기함- 2024. 12. 6. 1심 법원 패소 판결에 지주회사는 불복하여 항소- 2026. 7. 9. 2심 법원 지주회사 일부승소 판결에 지주회사 및 과세관청이 각 패소부분 불복하여 3심 진행 중 |\n소송가액\n| - 8,740백만원 |\n진행상황\n| - 3심 진행 중 |\n향후 소송일정 및대응방안\n| - 3심 결과에 따라 대응 예정 |\n향후 소송결과에 따라 회사에 미치는 영향\n| - 지주회사가 원고인 소송으로 패소시 재무적 영향 없음 |\n[주요 종속회사에 관한 사항]\n[KB국민은행]\n(1) 환매대금반환청구 (U.S. BANKRUPTCY COURT, SOUTHERN DISTRICT OF NEW YORK, 12-1194)\n구 분\n내 용\n소제기일\n- 2012.03.22.\n- 원고: Bernard L.Madoff Investment Securities LLC.청산인 lrving H.Picard\n- 피고: 은행\n- 은행은 ○○자산운용과 ○○투자신탁으로부터 수탁한 자산을 페어필드펀드에 투자하고 페어필드는 버나드 매도프가 관리하는 버나드 매도프투자증권에 재투자 (폰지사기 관련 손실발생으로 버나드매도프 투자증권 청산절차 진행)\n- 버나드매도프투자증권의 파산관재인이 당행을 상대로 페어필드를 통해 은행이 지급받은\n환매금액의 반환을 구하는 본 소송 제기\n- 미화 USD 42,010,303 (원화환산 약 57,067 백만원) 주)\n| - 피고가 신청한 소각하신청이 최종 기각되어 본안절차 진행 중 |\n향후 소송일정\n및 대응방안\n- 관련소송(U.S. BANKRUPTCY COURT, SOUTHERN DISTRICT OF NEW YORK, 10-3777)이 2026.10.05. 승소 취지로 종결 |\n향후 소송결과에 따라\n회사에 미치는 영향\n| - 승소가능성 상당하여 은행에 미치는 재무적 영향 크지 않음 |\n주) 보고서 작성기준일(2026.09.30.) 1회차 매매기준율 기준(USD 1,358.40원)\n(2) 장기임차권수용 민사 소송\n(U.S. DISTRICT COURT FOR THE DISTRICT OF COLUMBIA, 1:22-cv-01043)\n- 2022.04.14.\n- 원고 : Amtrak\n- 피고 : 은행 등\n- 은행은 ○○자산운용으로부터 수탁한 자산을 미국 워싱턴 D.C에 소재한 기차역 (Union Station) 일부의 장기임차권(이하 '이 사건 부동산')을 직, 간접적으로 담보로 하고 있는 대출채권에 투자",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E10"
+    },
+    "coreFinancials": {
+      "rows": [
+        {
+          "cff": 1595903000000,
+          "cfi": -7610565000000,
+          "cfo": 19328306000000,
+          "cash": null,
+          "capex": 392808000000,
+          "period": "2026Q3",
+          "revenue": null,
+          "netIncome": 5691566000000,
+          "borrowings": 152315921000000,
+          "periodType": "CUMULATIVE",
+          "totalAssets": 851440351000000,
+          "totalEquity": 62497278000000,
+          "operatingIncome": 7807403000000,
+          "totalLiabilities": 788943073000000,
+          "equityControlling": 60717512000000,
+          "netIncomeControlling": 5643467000000
+        },
+        {
+          "cff": -2727461000000,
+          "cfi": -3260874000000,
+          "cfo": 13332057000000,
+          "cash": null,
+          "capex": 291622000000,
+          "period": "2026Q3",
+          "revenue": null,
+          "netIncome": 1764589000000,
+          "borrowings": null,
+          "periodType": "QUARTER",
+          "totalAssets": null,
+          "totalEquity": null,
+          "operatingIncome": 2367289000000,
+          "totalLiabilities": null,
+          "equityControlling": null,
+          "netIncomeControlling": 1758877000000
+        },
+        {
+          "cff": 912890000000,
+          "cfi": -1303203000000,
+          "cfo": -3200628000000,
+          "cash": null,
+          "capex": 219349000000,
+          "period": "2025Q3",
+          "revenue": null,
+          "netIncome": 5101930000000,
+          "borrowings": null,
+          "periodType": "CUMULATIVE",
+          "totalAssets": null,
+          "totalEquity": null,
+          "operatingIncome": 6760989000000,
+          "totalLiabilities": null,
+          "equityControlling": null,
+          "netIncomeControlling": 5121733000000
+        },
+        {
+          "cff": 5797923000000,
+          "cfi": -5537899000000,
+          "cfo": 4226378000000,
+          "cash": null,
+          "capex": 333440000000,
+          "period": "FY2025",
+          "revenue": null,
+          "netIncome": 5840715000000,
+          "borrowings": 150777666000000,
+          "periodType": "FY",
+          "totalAssets": 797923033000000,
+          "totalEquity": 60829989000000,
+          "operatingIncome": 8517711000000,
+          "totalLiabilities": 737093044000000,
+          "equityControlling": 59048211000000,
+          "netIncomeControlling": 5833162000000
+        },
+        {
+          "cff": -1983837000000,
+          "cfi": -3825055000000,
+          "cfo": 4020186000000,
+          "cash": null,
+          "capex": 337178000000,
+          "period": "FY2024",
+          "revenue": null,
+          "netIncome": 5028606000000,
+          "borrowings": 144248269000000,
+          "periodType": "FY",
+          "totalAssets": 757845532000000,
+          "totalEquity": 59815181000000,
+          "operatingIncome": 8045261000000,
+          "totalLiabilities": 698030351000000,
+          "equityControlling": 57888952000000,
+          "netIncomeControlling": 5078221000000
+        }
+      ],
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "evidenceId": "E01"
+    },
+    "listedHoldings": {
+      "items": [],
+      "presence": "NONE",
+      "sourceIds": [
+        "S3"
+      ],
+      "evidenceId": "E15",
+      "marketValueToMarketCap": null
+    },
+    "industryChanges": {
+      "summary": "그럼에도 불구하고 AI 인프라 투자 등에 힘입어 세계 경제는 양호한 성장 흐름을 보일 것으로 예상됩니다.\n최근 IMF(10.13일)는 세계경제 성장률을 2026년 3.1%(+0.1%p, 7월 전망치 대비)와 2027년 3.4%(유지, 7월 전망치 대비)로 제시했습니다.\nAI투자가 실제 수요에 기반하는 것으로 평가(한국은행, 2026.10.27일)되는 점을 고려하면, 2026년과 2027년에는 잠재성장률(2% 초반)수준의 성장세가 이어질 가능성이 높아 보입니다.\n국방비 지출 증가와 역내 인프라 투자 등이 유로존의 성장 요인으로 작용하면서 금년 3분기 유로존 GDP성장률(전기비)은 0.4%(속보치)로 시장 예상치(0.2%)를 상회했습니다.\n다만, 高에너지 가격이 지속되면서 실질구매력 감소와 소비자심리 악화를 야기해 향후 유로존의 성장 경로는 불확실한 면이 있습니다.\n2026년 3분기 중국 GDP성장률(전년동기 대비)은 4.5%로 예상치(4.4%)를 상회했으며, 이는 수출 호조세와 산업생산 증가세 등에서 기인했습니다.\n향후 중국경제는 수출(반도체·전기차·배터리 등)호조세가 이어지고, 6대 인프라 투자(수자원·전력·컴퓨팅·차세대통신망·도시지하관·물류, 총 405조 원 규모)등에 힘입어 4% 대의 성장세를 이어갈 것으로 예상됩니다.\n이밖에, 중국의 국가부채 비율이 상승세(2026년 약 104% → 2030년 약 120%, IMF 전망치)를 보일 것으로 예상되는데, 이는 중국 정부의 추가 경기 부양 여력이 제약될 가능성을 시사합니다.\n2026년 1~3분기 한국경제는 중동 전쟁에 따른 원유수입 감소와 유가 상승에도 불구하고, 반도체 수출 호조와 설비투자 증가, 高유가 지원책 등에 힘입어 누적 3.6%(전년 동기 대비)성장했습니다.",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1",
+        "S3"
+      ],
+      "evidenceId": "E07"
+    },
+    "macroIndicators": {
+      "items": [
+        {
+          "name": "기준금리",
+          "unit": "RATIO",
+          "value": 0.0325,
+          "period": "2026-11"
+        },
+        {
+          "name": "국고채 3년 금리",
+          "unit": "RATIO",
+          "value": 0.03741,
+          "period": "2026-12-04"
+        },
+        {
+          "name": "원/달러 환율",
+          "unit": "KRW_PER_USD",
+          "value": 1321,
+          "period": "2026-12-04"
+        },
+        {
+          "name": "소비자물가 상승률(전년 동월 대비)",
+          "unit": "RATIO",
+          "value": 0.027304,
+          "period": "2026-11"
+        },
+        {
+          "name": "GDP 성장률(실질, 계절조정 전기비)",
+          "unit": "RATIO",
+          "value": 0.011,
+          "period": "2026Q3"
+        }
+      ],
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "evidenceId": "E18"
+    },
+    "operatingTrends": {
+      "summary": null,
+      "presence": "NOT_FOUND",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E05"
+    },
+    "businessOverview": {
+      "summary": "가. 사업의 내용(요약)\n당사는 금융업을 영위하는 회사 등에 대한 지배ㆍ경영관리, 종속회사에 대한 자금지원 등을 주요 사업목적으로 하는 순수 지주회사로서, 금융의 새로운 패러다임을 제시하고 시장을 선도하는 리딩금융그룹이 되기 위해 집중하고 있습니다.\nKB금융그룹은 은행업, 금융투자업, 보험업, 여신전문업 등 금융의 전 영역을 아우르는 안정적인 포트폴리오를 보유하고 있으며, 국내 최대 고객 기반을 바탕으로 그룹 내 계열사 간 시너지 창출을 통해 업계 최고 수준의 이익 성장을 시현하고 있습니다.\nKB금융그룹은 2026년 새로운 환경과 트렌드에 부합하는 사업방식으로 '전환'하고, 성장 잠재력이 높은 고객군과 신규 시장으로 사업 경계를 '확장'하는 전략을 통해 중장기 도약을 추진 중이며, 앞으로도 지속적으로 혁신하고 사회적 책임을 다하며 고객과 함께 성장하는 금융을 실현해 나갈 것입니다.\n또한, KB금융그룹은 견고한 실적을 바탕으로 국내 금융산업의 리더로서 입지를 공고히 하고 있습니다.\n은행과 비은행 부문의 균형 잡힌 성장, 비용 효율화, 자본 적정성 강화, ESG 경영 등 전방위적인 경영성과를 이루며 중장기 성장 기반을 착실히 다져갈 것입니다.\n2026년 3분기 KB금융그룹은 대내외 불확실성 확대에 따른 금융시장 변동성이 큰 어려운 시장환경에도 불구하고 가계·기업대출의 양호한 성장으로 이자이익이 견조하게 증가하고, 비이자이익이 전년동기 대비 큰 폭으로 증가하면서 업계 최고 수준의 당기순이익을 시현하였습니다.\n자본비율의 경우 금융시장 변동성 확대, 대규모 주주환원 등 하락 요인에도 불구하고 RoRWA 중심의 자본관리를 통해 견조한 자본비율을 유지하고 있습니다.\n그 결과, KB금융그룹의 2026년 9월말 총자산은 전년말대비 6.7% 증가한 851조원입니다.",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E04"
+    },
+    "subsequentEvents": {
+      "summary": "가. 작성기준일 이후 발생한 주요사항\n[지배회사에 관한 사항][KB금융지주]\n(1) 2026년 3분기 분기배당 결정\n- 2026.10.29. 이사회 결의로 2026년 3분기 분기배당을 결정함 |\n- 주당배당금 : 1,167원 |\n- 배당기준일 : 2026.11.12. |\n[주요 종속회사에 관한 사항]\n[KB국민은행]\n- 2026년 11월 6일 홍콩 H지수 ELS 관련 검사결과 조치로 금융위원회로부터 총 1,736억 원의 과징금/과태료를 부과받았습니다.\n- 2026년 11월 11일 공정거래위원회 전원회의 결과에 따라 국고채 입찰 담합행위에 대한 조치로 과징금 약 39억원을 부과 예정임을 통보받았습니다.\n- 2026년 11월 4일 은행의 인도네시아 소재 자회사인 PT Bank KB Indonesia Tbk.가 보유 하고 있는 PT KB Bukopin Finance에 대한 지분 99.24% 중 85.00%를 JB우리캐피탈 주식 회사로 매각완료함에 따라 연결실체는 PT KB Bukopin Finance에 대한 지배력을 상실하 게 됩니다.\n- 인도네시아 금융감독청(OJK)이 2026년 8월 5일 승인한 금융지주회사 설립계획에 따라 KB데이타시스템이 보유한 PT KB Data Systems Indonesia의 발행주식 35,663주(지분율 95.1%) 중 1주를 제외한 35,662주를 국민은행으로 이전하였습니다.",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E14"
+    },
+    "shareholderReturns": {
+      "presence": "PRESENT",
+      "dividends": [
+        {
+          "total": 1215164000000,
+          "yield": 0.023,
+          "period": "2026Q3",
+          "perShare": 3465,
+          "periodType": "CUMULATIVE",
+          "payoutRatio": 0.215
+        },
+        {
+          "total": 1577774000000,
+          "yield": 0.032,
+          "period": "2025",
+          "perShare": 4367,
+          "periodType": "FY",
+          "payoutRatio": 0.27
+        },
+        {
+          "total": 1198257000000,
+          "yield": 0.035,
+          "period": "2024",
+          "perShare": 3174,
+          "periodType": "FY",
+          "payoutRatio": 0.236
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E03",
+      "convertibles": "나. 전환사채 등 발행현황",
+      "capitalChanges": [
+        {
+          "date": "2026-05-15",
+          "type": null,
+          "shares": 18162721,
+          "faceValue": 5000,
+          "stockKind": "보통주",
+          "pricePerShare": null
+        },
+        {
+          "date": "2026-01-15",
+          "type": null,
+          "shares": 8611648,
+          "faceValue": 5000,
+          "stockKind": "보통주",
+          "pricePerShare": null
+        },
+        {
+          "date": "2025-05-15",
+          "type": null,
+          "shares": 12066320,
+          "faceValue": 5000,
+          "stockKind": "보통주",
+          "pricePerShare": null
+        },
+        {
+          "date": "2024-08-14",
+          "type": null,
+          "shares": 9982649,
+          "faceValue": 5000,
+          "stockKind": "보통주",
+          "pricePerShare": null
+        }
+      ],
+      "bondsOutstanding": 5815000000000
+    }
+  },
+  "companyId": "105560",
+  "createdAt": "2026-12-10T15:29:29+09:00",
+  "priceDate": "2026-12-03",
+  "snapshotId": "SN-546d6a2cec0e7e0f",
+  "fieldSources": {
+    "/sections/rnd": [
+      "S1"
+    ],
+    "/sections/mdna": [
+      "S2"
+    ],
+    "/sections/audit": [
+      "S2"
+    ],
+    "/sections/segments": [
+      "S1"
+    ],
+    "/sections/sanctions": [
+      "S1"
+    ],
+    "/sections/governance": [
+      "S1"
+    ],
+    "/sections/disclosures": [
+      "S1"
+    ],
+    "/sections/priceHistory": [
+      "S7"
+    ],
+    "/sections/contingencies": [
+      "S1"
+    ],
+    "/sections/listedHoldings": [
+      "S3"
+    ],
+    "/sections/industryChanges": [
+      "S1",
+      "S3"
+    ],
+    "/sections/operatingTrends": [
+      "S1"
+    ],
+    "/sections/valuation/close": [
+      "S7"
+    ],
+    "/sections/businessOverview": [
+      "S1"
+    ],
+    "/sections/subsequentEvents": [
+      "S1"
+    ],
+    "/sections/shareholderReturns": [
+      "S1"
+    ],
+    "/sections/valuation/marketCap": [
+      "S7"
+    ],
+    "/sections/coreFinancials/rows/0": [
+      "S1"
+    ],
+    "/sections/coreFinancials/rows/1": [
+      "S1",
+      "S3"
+    ],
+    "/sections/coreFinancials/rows/2": [
+      "S1"
+    ],
+    "/sections/coreFinancials/rows/3": [
+      "S2"
+    ],
+    "/sections/coreFinancials/rows/4": [
+      "S2"
+    ],
+    "/sections/valuation/listedShares": [
+      "S7"
+    ],
+    "/sections/valuation/turnoverRate": [
+      "S7"
+    ],
+    "/sections/macroIndicators/items/0": [
+      "S8"
+    ],
+    "/sections/macroIndicators/items/1": [
+      "S9"
+    ],
+    "/sections/macroIndicators/items/2": [
+      "S10"
+    ],
+    "/sections/macroIndicators/items/3": [
+      "S11"
+    ],
+    "/sections/macroIndicators/items/4": [
+      "S12"
+    ],
+    "/sections/valuation/annualMetrics": [
+      "S2",
+      "S4",
+      "S1",
+      "S3",
+      "S5",
+      "S6",
+      "S7"
+    ],
+    "/sections/valuation/tradingVolume": [
+      "S7"
+    ],
+    "/sections/valuation/screeningMetrics": [
+      "S2",
+      "S4",
+      "S1",
+      "S3",
+      "S5",
+      "S6",
+      "S7"
+    ],
+    "/sections/audit/internalControlOpinion": [
+      "S2"
+    ],
+    "/sections/governance/relatedTransactions": [
+      "S1"
+    ],
+    "/sections/shareholderReturns/convertibles": [
+      "S1"
+    ]
+  },
+  "schemaVersion": 2
+}

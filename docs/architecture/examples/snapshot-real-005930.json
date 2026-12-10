@@ -1,0 +1,1165 @@
+{
+  "asOf": "2026-12-05T09:00:00+09:00",
+  "basis": {
+    "currency": "KRW",
+    "amountUnit": "WON",
+    "consolidation": "CONSOLIDATED"
+  },
+  "issues": [],
+  "sources": [
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001482",
+      "kind": "DART_REPORT",
+      "rceptNo": "20261116001482",
+      "sourceId": "S1",
+      "periodEnd": "2026-09-30",
+      "versionId": "20261116001482",
+      "reportType": "Q3",
+      "publishedAt": "2026-11-16",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20261116001482",
+        "availableBy": "2026-11-17T00:00:00+09:00"
+      }
+    },
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820",
+      "kind": "DART_REPORT",
+      "rceptNo": "20260310002820",
+      "sourceId": "S2",
+      "periodEnd": "2025-12-31",
+      "versionId": "20260310002820",
+      "reportType": "FY",
+      "publishedAt": "2026-03-10",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20260310002820",
+        "availableBy": "2026-03-11T00:00:00+09:00"
+      }
+    },
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003699",
+      "kind": "DART_REPORT",
+      "rceptNo": "20260814003699",
+      "sourceId": "S3",
+      "periodEnd": "2026-06-30",
+      "versionId": "20260814003699",
+      "reportType": "H1",
+      "publishedAt": "2026-08-14",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20260814003699",
+        "availableBy": "2026-08-15T00:00:00+09:00"
+      }
+    },
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230307000542",
+      "kind": "DART_REPORT",
+      "rceptNo": "20230307000542",
+      "sourceId": "S4",
+      "periodEnd": "2022-12-31",
+      "versionId": "20230307000542",
+      "reportType": "FY",
+      "publishedAt": "2023-03-07",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20230307000542",
+        "availableBy": "2023-03-08T00:00:00+09:00"
+      }
+    },
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515002181",
+      "kind": "DART_REPORT",
+      "rceptNo": "20260515002181",
+      "sourceId": "S5",
+      "periodEnd": "2026-03-31",
+      "versionId": "20260515002181",
+      "reportType": "Q1",
+      "publishedAt": "2026-05-15",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20260515002181",
+        "availableBy": "2026-05-16T00:00:00+09:00"
+      }
+    },
+    {
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251114002447",
+      "kind": "DART_REPORT",
+      "rceptNo": "20251114002447",
+      "sourceId": "S6",
+      "periodEnd": "2025-09-30",
+      "versionId": "20251114002447",
+      "reportType": "Q3",
+      "publishedAt": "2025-11-14",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/dart/20251114002447",
+        "availableBy": "2025-11-15T00:00:00+09:00"
+      }
+    },
+    {
+      "kind": "KRX_PRICE",
+      "sourceId": "S7",
+      "versionId": "krx-005930-20261203",
+      "availability": {
+        "method": "SOURCE_RECORD",
+        "recordRef": "records/krx/20261203/005930",
+        "availableBy": "2026-12-04T08:00:00+09:00"
+      },
+      "observationDate": "2026-12-03"
+    },
+    {
+      "kind": "ECOS",
+      "sourceId": "S8",
+      "versionId": "ecos-722Y001-1e742a7c173c7e99",
+      "availability": {
+        "method": "ARCHIVED_RESPONSE",
+        "recordRef": "records/ecos/722Y001/M/202509/202612/0101000",
+        "availableBy": "2026-12-10T10:28:25+09:00"
+      }
+    },
+    {
+      "kind": "ECOS",
+      "sourceId": "S9",
+      "versionId": "ecos-817Y002-bd45aaa9bb2c91d4",
+      "availability": {
+        "method": "ARCHIVED_RESPONSE",
+        "recordRef": "records/ecos/817Y002/D/20261105/20261205/010200000",
+        "availableBy": "2026-12-10T10:28:26+09:00"
+      }
+    },
+    {
+      "kind": "ECOS",
+      "sourceId": "S10",
+      "versionId": "ecos-731Y001-3c3a95af4d18ad16",
+      "availability": {
+        "method": "ARCHIVED_RESPONSE",
+        "recordRef": "records/ecos/731Y001/D/20261105/20261205/0000001",
+        "availableBy": "2026-12-10T10:28:26+09:00"
+      }
+    },
+    {
+      "kind": "ECOS",
+      "sourceId": "S11",
+      "versionId": "ecos-901Y009-34cebb292e460442",
+      "availability": {
+        "method": "ARCHIVED_RESPONSE",
+        "recordRef": "records/ecos/901Y009/M/202509/202612/0",
+        "availableBy": "2026-12-10T10:28:26+09:00"
+      }
+    },
+    {
+      "kind": "ECOS",
+      "sourceId": "S12",
+      "versionId": "ecos-200Y102-3a5c0b0cd5241e92",
+      "availability": {
+        "method": "ARCHIVED_RESPONSE",
+        "recordRef": "records/ecos/200Y102/Q/2024Q1/2026Q4/10111",
+        "availableBy": "2026-12-10T10:28:26+09:00"
+      }
+    }
+  ],
+  "sections": {
+    "rnd": {
+      "summary": "연구개발비용 총계 | 41,798,443 | 37,754,815 | 35,021,531 |\n연구개발비용 계 | 41,786,741 | 37,740,392 | 34,998,142 |\n[연구개발비용 총계÷당기매출액×100]\n연구개발비 / 매출액 비율\n| 8.3% | 11.3% | 11.6% |\n목적 및 내용 | 상호 특허 라이선스 계약 체결을 통한 사업 자유도 확보 |\n기타 주요내용 | 영구 라이선스 계약 (향후 10년간 출원될 특허까지 포함) |\n유럽 32개국(EEA) 대상으로 Play Store, YouTube 등 구글 앱 사용에 대한라이선스 계약 |\n목적 및 내용 | 상호 특허 라이선스ㆍ부제소를 통한 사업 자유도 확보 |\n목적 및 내용 | 상호 특허 라이선스 체결을 통한 소송 등의 특허 분쟁 리스크 해소 |\nㆍ최선단 공정 1c D램(10나노급 6세대) 및 4나노 베이스 다이 적용한 세계 최초 업계 최고 성능의 HBM4 양산 출하ㆍ단일 스택 기준 초당 3.6TB(테라바이트)에 달하는 업계 최초 HBM4E 12단 샘플 출하 |\n서버 SSD | ㆍAI 인프라에 최적화된 기업용 SSD PM1763 양산 |",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E06"
+    },
+    "mdna": {
+      "summary": "이는 과거가 아닌 미래의 사건과 관계된 것으로 회사의 향후 예상되는 경영현황 및 재무실적을 의미하고, 표현상으로는 '예상', '전망', '계획', '기대' 등과 같은 단어를 포함합니다.\n이러한 상황에서 당사는 2025년 연결기준 매출 334조원, 영업이익 44조원, 별도기준 매출 238조원, 영업이익 24조원을 기록하였습니다.\n특히 AI 기술이 산업 전반에 깊숙이 자리 잡으면서 기업 간의 경쟁은 더욱 치열해질 것으로 예상되며, 이러한 변화는 당사에게 있어 성장의 기회이면서 극복해야 할 과제가 될 것입니다.\n제57기 당사 매출액은 전년 대비 32조 7,350억원(10.9%) 증가한 333조 6,059억원을기록하였으며, 영업이익은 전년 대비 10조 8,751억원(33.2%) 증가한 43조 6,011억원을 기록하였습니다.\n수익성 지표 측면에서는 ROE가 전년 대비 1.8%p 증가 10.8%, 매출액순이익률이 전년 대비 2.1%p 증가한 13.6%로, 지속적으로 견실한 재무구조를 유지할 수 있도록 노력하고 있습니다.\nDX 부문의 제57기 매출은 187조 9,673억원으로 전년 대비 13조 0,797억원(7.5%) 증가하였으며, 영업이익은 12조 8,527억원으로 전년 대비 4,128억원(3.3%) 증가하였습니다.\n이러한 혁신과 안정적인 공급망 운영을 바탕으로 글로벌 TV 시장에서는 2006년부터 2025년까지 20년 연속 세계 1위를 유지할 것으로 전망됩니다.\n2026년에도 시장과 고객 연구를 강화해 혁신 제품을 출시하며 시장을 선도할 계획입니다.\n2026년에도 시장과 고객에 대한 연구를 강화하고 혁신 제품을 출시하여 시장을 선도할 계획입니다.\nDS 부문의 제57기 매출은 130조 1,282억원으로 전년 대비 19조 0,622억원(17.2%)증가하였으며, 영업이익은 24조 8,581억원으로 전년 대비 9조 7,636억원 증가하였습니다.\n2026년에도 AI 수요 강세는 지속될 것으로 전망됩니다.\n특히, 고성능 HBM4 시장 본격화와 더불어, AI Inference향 KV SSD인 PCIe Gen6 SSD 제품 도입으로 고성능 TLC의 수요 확대가 예상됩니다.\nDRAM의 경우 경쟁력을 갖춘 HBM4를 시장에 적기 공급 확대하여 고객 수요에 적극적으로 대응할 계획입니다.\nNAND의 경우 고용량 서버 SSD 중심 수요 확대에 집중 대응하면서, PCIe Gen6 서버 시장의 확산에 맞춰 V9 고성능 제품 기반으로 시장을 주도해 나갈 계획입니다.\nFoundry 사업은 Advanced 노드의 매출 성장과 Mature 노드의 가격 경쟁 지속이 동시에 예상되며, 시장 변화에 맞춰 사업의 전 영역에서 대책을 준비하여 경쟁력 강화를 추진하고 있습니다.\nSDC의 제57기 매출은 29조 8,417억원으로 전년 대비 6,838억원(5.9%) 증가하였으며, 영업이익은 4조 1,163억원으로 전년 대비 3,829억원(10.3%) 증가하였습니다.",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S2"
+      ],
+      "evidenceId": "E08",
+      "reportPeriodEnd": "2025-12-31"
+    },
+    "audit": {
+      "auditor": "삼정회계법인",
+      "opinion": "적정",
+      "emphasis": null,
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S2",
+        "S1"
+      ],
+      "evidenceId": "E09",
+      "goingConcern": false,
+      "keyAuditMatters": [
+        "건설중인자산의 감가상각개시시점 평가",
+        "재화의 판매장려활동에 대한 매출차감의 정확성과 완전성"
+      ],
+      "internalControlOpinion": "※ 회계감사인의 내부회계관리제도 감사의견은 '27.2월에 보고 예정입니다.\n(사업보고서에 기재 예정) |\n[감사용역 체결 현황] |  |\n(단위 : 백만원, 시간) |\n사업연도 | 감사인 | 내 용 | 감사계약내역 | 실제수행내역 |\n보수 | 시간 | 보수 | 시간 |"
+    },
+    "segments": {
+      "summary": "가. 주요 제품 매출\n당사는 TV, 냉장고, 세탁기, 에어컨, 스마트폰 등 완제품과 DRAM, NAND Flash, 모바일AP 등 반도체 부품 및 스마트폰용 OLED 패널 등을 생산ㆍ판매하고 있습니다.\n또한, Harman에서는 디지털 콕핏(Digital Cockpit), 카오디오 등 전장제품과 포터블/사운드바 스피커 등 컨슈머 오디오 제품 등을 개발, 생산, 판매하고 있습니다.\n2026년 3분기 매출은 DX 부문이 152조 7,316억원(30.5%), DS 부문이 356조 3,358억원(71.2%)이며, SDC가 22조 1,759억원(4.4%), Harman은 12조 7,224억원(2.5%)입니다.\n(단위 : 억원, %) |\n부 문 | 주요 제품 | 매출액 | 비중 |\nDX 부문 |\nTV, 모니터, 냉장고, 세탁기, 에어컨,스마트폰, 네트워크시스템, PC 등 | 1,527,316 | 30.5% |\nDS 부문 | DRAM, NAND Flash, 모바일AP 등 | 3,563,358 | 71.2% |\nSDC | 스마트폰용 OLED패널 등 | 221,759 | 4.4% |\nHarman | 디지털 콕핏, 카오디오, 포터블 스피커 등 | 127,224 | 2.5% |\n기타 | 부문간 내부거래 제거 등 | △433,396 | △8.7% |\n총 계 | 5,006,261 | 100.0% |\n※ 각 부문별 매출액은 부문 등 간 내부거래를 포함하고 있습니다.\n|  [△는 부(-)의 값임] |\n※ 세부 제품별 매출은 '4. 매출 및 수주상황' 항목을 참고하시기 바랍니다.\n나. 주요 제품 등의 가격 변동 현황\n2026년 3분기 TV의 평균 판매가격은 전년 연간 평균 대비 약 3% 하락하였으며, 스마트폰은 전년 연간 평균 대비 약 13% 상승하였습니다.",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E02"
+    },
+    "sanctions": {
+      "summary": "제재 등과 관련된 사항은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.\n(반기ㆍ사업보고서에 기재 예정)",
+      "presence": "NOT_APPLICABLE",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E11"
+    },
+    "valuation": {
+      "close": null,
+      "sector": null,
+      "presence": "PRESENT",
+      "marketCap": null,
+      "sourceIds": [
+        "S2",
+        "S4",
+        "S1",
+        "S3",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "evidenceId": "E16",
+      "sectorRank": null,
+      "listedShares": null,
+      "turnoverRate": null,
+      "annualMetrics": [
+        {
+          "name": "PER",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "value": null,
+          "period": "FY2025",
+          "formula": "시가총액 ÷ FY2025 순이익",
+          "periodType": "FY",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "PBR",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "value": null,
+          "period": "FY2025",
+          "formula": "시가총액 ÷ FY2025 기말 자본",
+          "periodType": "FY",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROE",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.108483,
+          "period": "FY2025",
+          "formula": "순이익 ÷ 기초·기말 평균 자본",
+          "periodType": "FY"
+        },
+        {
+          "name": "ROIC",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": 0.098672,
+          "period": "FY2025",
+          "formula": "영업이익 × (1 − 유효세율 0.086389) ÷ (자본총계 + 차입금 − 현금)",
+          "periodType": "FY"
+        },
+        {
+          "name": "FCF_YIELD",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2025",
+          "formula": "(영업현금흐름 − 유형자산 취득) ÷ 시가총액",
+          "periodType": "FY",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "NET_DEBT_TO_EBITDA",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2025",
+          "reason": "구조화 현금흐름표에 감가상각비 행 없음(주석에만 있는 회사)",
+          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
+          "periodType": "FY"
+        },
+        {
+          "name": "EV_TO_EBITDA",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2025",
+          "reason": "구조화 현금흐름표에 감가상각비 행 없음(주석에만 있는 회사)",
+          "formula": "(시가총액 + 순차입금) ÷ (영업이익 + 감가상각비·상각비)",
+          "periodType": "FY"
+        }
+      ],
+      "tradingVolume": null,
+      "screeningMetrics": [
+        {
+          "name": "PER",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "value": null,
+          "period": "2025Q4~2026Q3",
+          "formula": "시가총액 ÷ 최근 4분기 순이익",
+          "periodType": "TTM",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "PBR",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "value": null,
+          "period": "2026Q3",
+          "formula": "시가총액 ÷ 2026Q3 기말 자본",
+          "periodType": "QUARTER",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROE",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.351595,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 순이익 ÷ 2026Q3 기말 자본",
+          "periodType": "TTM"
+        },
+        {
+          "name": "OPERATING_INCOME",
+          "unit": "KRW",
+          "scope": "연결",
+          "value": 274239351000000,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 영업이익",
+          "periodType": "TTM"
+        },
+        {
+          "name": "NET_INCOME_TO_OPERATING_INCOME",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.776223,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 순이익 ÷ 영업이익(크게 웃돌면 일회성 의심)",
+          "periodType": "TTM"
+        },
+        {
+          "name": "TOTAL_EQUITY",
+          "unit": "KRW",
+          "scope": "연결",
+          "value": 614111577000000,
+          "period": "2026Q3",
+          "formula": "2026Q3 기말 자본총계",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "DEBT_RATIO",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": 0.28941,
+          "period": "2026Q3",
+          "formula": "부채총계 ÷ 자본총계",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "DEBT_RATIO_CHANGE",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": -0.009961,
+          "period": "2026Q3",
+          "formula": "부채비율 − FY2025 기말 부채비율",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "INTEREST_COVERAGE",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "value": 92.821517,
+          "period": "FY2025",
+          "formula": "영업이익 ÷ 현금흐름표 이자의 지급",
+          "periodType": "FY"
+        },
+        {
+          "name": "NET_DEBT_TO_EBITDA",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "value": null,
+          "period": "FY2025",
+          "reason": "구조화 현금흐름표에 감가상각비 행 없음(주석에만 있는 회사)",
+          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
+          "periodType": "FY"
+        },
+        {
+          "name": "ANNUAL_YEARS",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "formula": "연간 재무가 있는 사업연도 수(최대 5)",
+          "periodType": "FY"
+        },
+        {
+          "name": "PER_NORMALIZED_5Y",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "formula": "시가총액 ÷ 5개 연도 평균 순이익",
+          "periodType": "FY_AVG",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROIC_5Y_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": 0.095023,
+          "period": "FY2021~FY2025",
+          "formula": "5개 연도 ROIC 평균",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "OPERATING_MARGIN_5Y_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": 0.118603,
+          "period": "FY2021~FY2025",
+          "formula": "5개 연도 영업이익률 평균",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "OPERATING_MARGIN_RANGE_5Y",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": 0.159306,
+          "period": "FY2021~FY2025",
+          "formula": "5개 연도 영업이익률 최고 − 최저",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "OPERATING_MARGIN_PERCENTILE_5Y",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": 1,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 영업이익률 이하인 연간 영업이익률의 비율(5개 연도)",
+          "periodType": "TTM"
+        },
+        {
+          "name": "ROE_5Y_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.10443,
+          "period": "FY2021~FY2025",
+          "formula": "5개 연도 순이익 ÷ 기말 자본 평균",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "ROE_RANGE_5Y",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 0.117578,
+          "period": "FY2021~FY2025",
+          "formula": "5개 연도 ROE 최고 − 최저",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "OPERATING_PROFIT_YEARS_5Y",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "formula": "영업이익 흑자 연수(5개 연도)",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "NET_INCOME_POSITIVE_YEARS_5Y",
+          "unit": "COUNT",
+          "scope": "연결 지배주주",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "formula": "순이익 흑자 연수(5개 연도)",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "FCF_POSITIVE_YEARS_5Y",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 4,
+          "period": "FY2021~FY2025",
+          "formula": "영업현금흐름 − 유형자산 취득 흑자 연수(5개 연도)",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "CFO_TO_NET_INCOME_5Y",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "value": 1.769564,
+          "period": "FY2021~FY2025",
+          "formula": "5개 연도 영업현금흐름 합 ÷ 순이익 합",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "CFO_NEGATIVE_LAST2",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 0,
+          "period": "FY2025",
+          "formula": "최근 2개 사업연도 중 영업현금흐름 적자 연수",
+          "periodType": "FY_AVG"
+        },
+        {
+          "name": "OPERATING_MARGIN_CHANGE_YOY",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": 0.408898,
+          "period": "2026Q3",
+          "formula": "분기 영업이익률 − 전년 동기 영업이익률",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "REVENUE_GROWTH_YOY",
+          "unit": "RATIO",
+          "scope": "연결",
+          "value": 1.268757,
+          "period": "2026Q3",
+          "formula": "분기 매출 ÷ 전년 동기 매출 − 1",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "IMPROVED_QUARTERS_4Q",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 4,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 중 영업이익이 전년 동기보다 늘어난 분기 수",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "DECLINED_QUARTERS_4Q",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 0,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 중 영업이익이 전년 동기보다 줄어든 분기 수",
+          "periodType": "QUARTER"
+        },
+        {
+          "name": "PROFITABLE_QUARTERS_4Q",
+          "unit": "COUNT",
+          "scope": "연결",
+          "value": 4,
+          "period": "2025Q4~2026Q3",
+          "formula": "최근 4분기 중 영업이익 흑자 분기 수",
+          "periodType": "QUARTER"
+        }
+      ]
+    },
+    "governance": {
+      "changes": [],
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1",
+        "S3"
+      ],
+      "evidenceId": "E12",
+      "largestHolder": {
+        "name": "삼성생명보험㈜",
+        "ratio": 0.0851,
+        "ratioWithRelated": 0.1969
+      },
+      "relatedTransactions": "1. 대주주 등에 대한 신용공여 등\n당사는 2026년 3분기말 현재 Samsung Electronics America, Inc. (SEA) 등 해외종속법인의 유연한 자금조달을 위하여 통합채무보증을 제공하고 있습니다.\n(단위 : 천US$, %) |\n법인명(채무자) | 관계 | 채권자 | 내용 | 목적 | 보증시작일 | 보증종료일 | 채무보증한도 | 채무금액 | 이자율 |\n기초 | 기말 | 기초 | 증감 | 기말 |\nSEA | 계열회사 | BOA 외 | 지급보증 | 운영자금 | 2025-11-09 | 2027-06-13 | 1,278,000 | 3,575,000 | - | - | - | - |\nSEM | 계열회사 | BBVA 외 | 지급보증 | 운영자금 | 2025-11-09 | 2027-08-19 | 715,000 | 580,000 | - | - | - | 　- |\nSAMCOL | 계열회사 | Citibank 외 | 지급보증 | 운영자금 | 2025-11-09 | 2027-06-13 | 180,000 | 111,000 | - | - | - | 　- |\nSEDA | 계열회사 | BRADESCO 외 | 지급보증 | 운영자금 | 2025-11-09 | 2027-09-30 | 329,000 | 1,071,000 | - | - | - | 　- |\nSECH | 계열회사 | Citibank 외 | 지급보증 | 운영자금 | 2025-12-17 | 2027-06-13 | 64,000 | 50,000 | - | - | - | 　- |"
+    },
+    "disclosures": {
+      "summary": "가. 공시내용 진행 및 변경사항\n(단위 : 백만 달러) |\n신고일자 | 계약내역 | 계약금액 | 변동가능성 |\n2025.07.26 |\n- 계약명: 반도체 위탁생산 공급계약\n- 계약상대방: Tesla, Inc.\n- 계약기간 : 2025.7월~2033.12월\n| 16,544 |\n- 계약기간, 계약금액 등은 고객사 수요 및 사업 경과에 따라 변동될 수 있음- 기 공시사항에 변동사항 발생시 별도 공시 예정임\n※ 당사의 제품가격, 생산능력, 납품상황 등 영업비밀에 해당하는 정보의 누설 우려가 있는 항목 (수량, 금액, 기납품액, 수주잔고)의 기재는 생략하였습니다.",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E13"
+    },
+    "priceHistory": {
+      "returns": {
+        "m1": null,
+        "m3": null,
+        "m6": null,
+        "y1": null,
+        "y3": null,
+        "y5": null
+      },
+      "presence": "PRESENT",
+      "firstDate": "2021-11-23",
+      "fromLow5y": null,
+      "sourceIds": [
+        "S7"
+      ],
+      "evidenceId": "E17",
+      "fromHigh5y": null,
+      "volatility": {
+        "y1": null,
+        "y5": null
+      },
+      "adjustments": [],
+      "relativeVolume": null,
+      "zeroVolumeDays5": null
+    },
+    "contingencies": {
+      "summary": "가. 중요한 소송사건 등\n당사는 다수의 회사 등과 정상적인 영업과정에서 발생한 소송, 분쟁 및 규제기관의 조사 등을 진행 중에 있습니다.\n이에 따른 자원의 유출금액 및 시기는 불확실하며 당사의 경영진은 이러한 소송 등의 결과가 당사의 재무상태에 중요한 영향을 미치지 않을 것으로 판단하고 있습니다.\n당사(삼성전자㈜, 삼성디스플레이㈜ 등)는 분할된 삼성디스플레이㈜ 등의 분할 전 채무에 관하여 연대하여 변제할 책임이 있습니다.\n그 밖의 우발부채 및 약정사항에 대해서는 'III. 재무에 관한 사항'의 '3. 연결재무제표주석' 및 '5. 재무제표 주석'을 참조하시기 바랍니다.\n나. 채무보증내역\n(단위 : 천US$, %) |\n법인명(채무자) | 관계 | 채권자 | 내용 | 목적 | 보증시작일 | 보증종료일 | 채무보증한도 | 채무금액 | 이자율 |\n기초 | 기말 | 기초 | 증감 | 기말 |\nSEA | 계열회사 | BOA 외 | 지급보증 | 운영자금 | 2025-11-09 | 2027-06-13 | 1,278,000 | 3,575,000 | - | - | - | - |\nSEM | 계열회사 | BBVA 외 | 지급보증 | 운영자금 | 2025-11-09 | 2027-08-19 | 715,000 | 580,000 | - | - | - | 　- |\nSAMCOL | 계열회사 | Citibank 외 | 지급보증 | 운영자금 | 2025-11-09 | 2027-06-13 | 180,000 | 111,000 | - | - | - | 　- |\nSEDA | 계열회사 | BRADESCO 외 | 지급보증 | 운영자금 | 2025-11-09 | 2027-09-30 | 329,000 | 1,071,000 | - | - | - | 　- |\nSECH | 계열회사 | Citibank 외 | 지급보증 | 운영자금 | 2025-12-17 | 2027-06-13 | 64,000 | 50,000 | - | - | - | 　- |\nSEPR | 계열회사 | BBVA 외 | 지급보증 | 운영자금 | 2025-12-17 | 2027-06-13 | 150,000 | 127,000 |  - | - | - | 　- |\nSSA | 계열회사 | SCB 외 | 지급보증 | 운영자금 | 2025-11-09 | 2027-06-13 | 286,000 | 122,000 |  - | - |  - | 　- |\nSEMAG | 계열회사 | Citibank 외 | 지급보증 | 운영자금 | 2025-12-17 | 2026-12-16 | 46,000 | 16,000 |  - | - |  - | 　- |\nSETK | 계열회사 | BNP 외 | 지급보증 | 운영자금 | 2025-11-09 | 2027-06-13 | 947,000 | 887,000 |  11,639 | 128,114 |  139,753 | 36.78% |\nSETK-P | 계열회사 | BNP 외 | 지급보증 | 운영자금 | 2025-11-09 | 2026-12-16 | 70,000 | 70,000 |  - | - |  - | - |\nSECE | 계열회사 | Citibank | 지급보증 | 운영자금 | 2025-12-17 | 2026-12-16 | 114,000 | 15,000 | - | - |  - | 　- |",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E10"
+    },
+    "coreFinancials": {
+      "rows": [
+        {
+          "cff": -47336733000000,
+          "cfi": -159519712000000,
+          "cfo": 243942116000000,
+          "cash": 90800375000000,
+          "capex": 58153127000000,
+          "period": "2026Q3",
+          "revenue": 500626123000000,
+          "netIncome": 193985871000000,
+          "borrowings": 17191233000000,
+          "periodType": "CUMULATIVE",
+          "totalAssets": 791841881000000,
+          "totalEquity": 614111577000000,
+          "operatingIncome": 254165691000000,
+          "totalLiabilities": 177730304000000,
+          "equityControlling": 605443984000000,
+          "netIncomeControlling": 193578792000000
+        },
+        {
+          "cff": -23996137000000,
+          "cfi": -68669706000000,
+          "cfo": 98586924000000,
+          "cash": null,
+          "capex": 26918309000000,
+          "period": "2026Q3",
+          "revenue": 195253209000000,
+          "netIncome": 75136138000000,
+          "borrowings": null,
+          "periodType": "QUARTER",
+          "totalAssets": null,
+          "totalEquity": null,
+          "operatingIncome": 107440482000000,
+          "totalLiabilities": null,
+          "equityControlling": null,
+          "netIncomeControlling": 75208134000000
+        },
+        {
+          "cff": -18936143000000,
+          "cfi": -37521178000000,
+          "cfo": 56515496000000,
+          "cash": null,
+          "capex": 37640726000000,
+          "period": "2025Q3",
+          "revenue": 239768567000000,
+          "netIncome": 25565060000000,
+          "borrowings": null,
+          "periodType": "CUMULATIVE",
+          "totalAssets": null,
+          "totalEquity": null,
+          "operatingIncome": 23527391000000,
+          "totalLiabilities": null,
+          "equityControlling": null,
+          "netIncomeControlling": 24968902000000
+        },
+        {
+          "cff": -13478040000000,
+          "cfi": -68512206000000,
+          "cfo": 85315148000000,
+          "cash": 57856378000000,
+          "capex": 47522179000000,
+          "period": "FY2025",
+          "revenue": 333605938000000,
+          "netIncome": 45206805000000,
+          "borrowings": 25239139000000,
+          "periodType": "FY",
+          "totalAssets": 566942110000000,
+          "totalEquity": 436320337000000,
+          "operatingIncome": 43601051000000,
+          "totalLiabilities": 130621773000000,
+          "equityControlling": 424313255000000,
+          "netIncomeControlling": 44260956000000
+        },
+        {
+          "cff": -7797243000000,
+          "cfi": -85381702000000,
+          "cfo": 72982621000000,
+          "cash": 53705579000000,
+          "capex": 51406355000000,
+          "period": "FY2024",
+          "revenue": 300870903000000,
+          "netIncome": 34451351000000,
+          "borrowings": 19330184000000,
+          "periodType": "FY",
+          "totalAssets": 514531948000000,
+          "totalEquity": 402192070000000,
+          "operatingIncome": 32725961000000,
+          "totalLiabilities": 112339878000000,
+          "equityControlling": 391687603000000,
+          "netIncomeControlling": 33621363000000
+        }
+      ],
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "evidenceId": "E01"
+    },
+    "listedHoldings": {
+      "items": [
+        {
+          "name": "삼성중공업㈜",
+          "shares": 134027000,
+          "purpose": "경영참여",
+          "bookValue": 3122835000000,
+          "ownership": 0.152,
+          "stockCode": "010140",
+          "marketValue": null,
+          "sharesReported": 134027000
+        },
+        {
+          "name": "삼성SDI㈜",
+          "shares": 15664000,
+          "purpose": "경영참여",
+          "bookValue": 1614404000000,
+          "ownership": 0.194,
+          "stockCode": "006400",
+          "marketValue": null,
+          "sharesReported": 15664000
+        },
+        {
+          "name": "삼성바이오로직스㈜",
+          "shares": 14450000,
+          "purpose": "경영참여",
+          "bookValue": 1410104000000,
+          "ownership": 0.312,
+          "stockCode": "207940",
+          "marketValue": null,
+          "sharesReported": 14450000
+        },
+        {
+          "name": "㈜레인보우로보틱스",
+          "shares": 6790000,
+          "purpose": "경영참여",
+          "bookValue": 1300731000000,
+          "ownership": 0.35,
+          "stockCode": "277810",
+          "marketValue": null,
+          "sharesReported": 6790000
+        },
+        {
+          "name": "삼성에스디에스㈜",
+          "shares": 17472000,
+          "purpose": "경영참여",
+          "bookValue": 560827000000,
+          "ownership": 0.226,
+          "stockCode": "018260",
+          "marketValue": null,
+          "sharesReported": 17472000
+        },
+        {
+          "name": "㈜제일기획",
+          "shares": 29038000,
+          "purpose": "경영참여",
+          "bookValue": 491599000000,
+          "ownership": 0.252,
+          "stockCode": "030000",
+          "marketValue": null,
+          "sharesReported": 29038000
+        },
+        {
+          "name": "삼성전기㈜",
+          "shares": 17693000,
+          "purpose": "경영참여",
+          "bookValue": 445244000000,
+          "ownership": 0.237,
+          "stockCode": "009150",
+          "marketValue": null,
+          "sharesReported": 17693000
+        },
+        {
+          "name": "삼성에피스홀딩스㈜",
+          "shares": 7767000,
+          "purpose": "경영참여",
+          "bookValue": 185788000000,
+          "ownership": 0.312,
+          "stockCode": "0126Z0",
+          "marketValue": null,
+          "sharesReported": 7767000
+        },
+        {
+          "name": "솔브레인㈜",
+          "shares": 437000,
+          "purpose": "경영참여",
+          "bookValue": 159847000000,
+          "ownership": 0.056,
+          "stockCode": "357780",
+          "marketValue": null,
+          "sharesReported": 437000
+        },
+        {
+          "name": "㈜동진쎄미켐",
+          "shares": 2468000,
+          "purpose": "경영참여",
+          "bookValue": 143878000000,
+          "ownership": 0.048,
+          "stockCode": "005290",
+          "marketValue": null,
+          "sharesReported": 2468000
+        },
+        {
+          "name": "㈜와이씨",
+          "shares": 9602000,
+          "purpose": "경영참여",
+          "bookValue": 126262000000,
+          "ownership": 0.117,
+          "stockCode": "232140",
+          "marketValue": null,
+          "sharesReported": 9602000
+        },
+        {
+          "name": "㈜케이씨텍",
+          "shares": 1022000,
+          "purpose": "경영참여",
+          "bookValue": 117657000000,
+          "ownership": 0.052,
+          "stockCode": "281820",
+          "marketValue": null,
+          "sharesReported": 1022000
+        },
+        {
+          "name": "㈜에스앤에스텍",
+          "shares": 1716000,
+          "purpose": "경영참여",
+          "bookValue": 95417000000,
+          "ownership": 0.08,
+          "stockCode": "101490",
+          "marketValue": null,
+          "sharesReported": 1716000
+        },
+        {
+          "name": "㈜호텔신라",
+          "shares": 2005000,
+          "purpose": "경영참여",
+          "bookValue": 94522000000,
+          "ownership": 0.051,
+          "stockCode": "008770",
+          "marketValue": null,
+          "sharesReported": 2005000
+        },
+        {
+          "name": "㈜에프에스티",
+          "shares": 1553000,
+          "purpose": "경영참여",
+          "bookValue": 40782000000,
+          "ownership": 0.072,
+          "stockCode": "036810",
+          "marketValue": null,
+          "sharesReported": 1553000
+        },
+        {
+          "name": "㈜원익홀딩스",
+          "shares": 1759000,
+          "purpose": "경영참여",
+          "bookValue": 36855000000,
+          "ownership": 0.023,
+          "stockCode": "030530",
+          "marketValue": null,
+          "sharesReported": 1759000
+        },
+        {
+          "name": "㈜뉴파워프라즈마",
+          "shares": 2141000,
+          "purpose": "경영참여",
+          "bookValue": 17449000000,
+          "ownership": 0.049,
+          "stockCode": "144960",
+          "marketValue": null,
+          "sharesReported": 2141000
+        },
+        {
+          "name": "㈜엘오티베큠",
+          "shares": 1268000,
+          "purpose": "경영참여",
+          "bookValue": 13653000000,
+          "ownership": 0.071,
+          "stockCode": "083310",
+          "marketValue": null,
+          "sharesReported": 1268000
+        },
+        {
+          "name": "㈜디엔에프",
+          "shares": 810000,
+          "purpose": "경영참여",
+          "bookValue": 12419000000,
+          "ownership": 0.07,
+          "stockCode": "092070",
+          "marketValue": null,
+          "sharesReported": 810000
+        },
+        {
+          "name": "㈜아이마켓코리아",
+          "shares": 647000,
+          "purpose": "경영참여",
+          "bookValue": 4712000000,
+          "ownership": 0.019,
+          "stockCode": "122900",
+          "marketValue": null,
+          "sharesReported": 647000
+        }
+      ],
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S3"
+      ],
+      "evidenceId": "E15",
+      "marketValueToMarketCap": null
+    },
+    "industryChanges": {
+      "summary": "TV 시장의 2026년 예상 출하량은 2.1억대로 최근 3년간 유사한 수준인 가운데 75인치이상 초대형 제품은 2030년까지 연평균 7% 이상 성장할 전망입니다 (출처: Omdia 2026.09).\n다만 2026년은 9.2억대로 소폭 감소할 전망이나, 전체 스마트폰 시장 내 5G 비중은 지속적으로 확대되는 추세입니다.\n스마트폰 시장은 2007년 이후 큰 폭으로 성장하여 2026년 전체 휴대폰 판매량 중 스마트폰의 비중은 87% 수준, 피처폰의 비중은 일부 신흥 시장에서의 수요로 인해 13% 수준입니다 (출처: TechInsights 2026.09). 스마트폰 시장이 성숙함에 따라 고성능 AP, 고화질 Display, 폴더블 폼팩터, 멀티카메라, 센서, 방수ㆍ방진, 생체 인식 등과 같은 하드웨어뿐만 아니라 플랫폼 기반의 Application, UX, Game, Media, DigitalWallet, AI, 보안 등 전반적인 소프트웨어 기반 경험 경\n(국내외 시장여건 등)1) TV산업2026년 TV 시장 수요는 중동 전쟁 등 글로벌 경기 불확실성이 확대되면서 전년과 동등 수준인 2.1억대를 기록할 것으로 전망됩니다(출처: Omdia 2026.09).\n※ 시장점유율은 외부조사기관인 Omdia의 세계시장점유율 자료(금액 기준)를 활용하였으며, 2026년 3분기 시장점유율은 당사 추정치입니다.\n2026년은 주요 부품 가격 상승 부담으로 시장 규모가 11.0억대 수준으로 감소할 전망이나, AI 기능 개선, 폴더블 시장 확대 등으로 프리미엄 수요는 유지될 것으로 전망됩니다.",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1",
+        "S3"
+      ],
+      "evidenceId": "E07"
+    },
+    "macroIndicators": {
+      "items": [
+        {
+          "name": "기준금리",
+          "unit": "RATIO",
+          "value": 0.0325,
+          "period": "2026-11"
+        },
+        {
+          "name": "국고채 3년 금리",
+          "unit": "RATIO",
+          "value": 0.03741,
+          "period": "2026-12-04"
+        },
+        {
+          "name": "원/달러 환율",
+          "unit": "KRW_PER_USD",
+          "value": 1321,
+          "period": "2026-12-04"
+        },
+        {
+          "name": "소비자물가 상승률(전년 동월 대비)",
+          "unit": "RATIO",
+          "value": 0.027304,
+          "period": "2026-11"
+        },
+        {
+          "name": "GDP 성장률(실질, 계절조정 전기비)",
+          "unit": "RATIO",
+          "value": 0.011,
+          "period": "2026Q3"
+        }
+      ],
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "evidenceId": "E18"
+    },
+    "operatingTrends": {
+      "summary": "나. 주요 원재료 가격 변동 추이\nDX 부문의 주요 원재료인 모바일AP 솔루션 가격은 전년 연간평균 대비 약 8% 상승하였고, Camera Module 가격은 전년 연간평균과 유사한 수준이며, TVㆍ모니터용 디스플레이 패널 가격은 약 4% 하락하였습니다.\n모바일용 메모리 가격은 약 263% 상승, DS 부문의 주요 원재료 중 반도체 Wafer 가격은 전년 연간평균 대비 약 9% 하락하였으며, SDC의 FPCA 가격은 약 6% 상승, 강화유리용 Cover Glass 가격은 약 24% 상승하였습니다.\nHarman의 원재료 중 SOC(System-On-Chip) 가격은 전년 연간평균 대비 약 6% 상승하였으며, 통신 모듈은 약 44% 상승하였습니다.\n※ 원재료 가격은 부문 등 간의 내부거래 등을 포함하고 있습니다.\n생산능력, 생산실적, 가동률\nDX 부문의 주요 품목별 생산능력은 '평균 라인 수'×'시간당 평균 생산실적'×'일 평균 가동시간'×'표준 가동일수'로 산출하였으며, DS 부문의 메모리 생산능력은 1Gb환산 기준으로 환산생산실적(패키지OUT 기준)을 가동률로 나눠서 생산능력을 산출하고 있습니다.\n(가동률)\n당사 DX 부문의 2026년(제58기) 3분기 가동률은 생산능력 대비 생산실적으로 산출하였으며, TV, 모니터 등은 81.1%, 스마트폰 등은 83.5%입니다.\n생산능력 대수 | 실제 생산 대수 | 가동률 |\n가. 매출실적\n2026년(제58기) 3분기 매출은 500조 6,261억원으로 전년 동기 대비 108.8% 증가하였습니다.\n부문별로는 전년 동기 대비 DX 부문이 6.3% 증가, DS 부문이 313.8% 증가, SDC는 9% 증가하였으며, Harman은 13.6% 증가하였습니다.\n(단위 : 억원) |\n부 문 | 매출유형 | 품 목 | 제58기 3분기 | 제57기 | 제56기 |\nDX 부문 | 제ㆍ상품,용역 및기타매출 | TV, 모니터,냉장고, 세탁기,에어컨, 스마트폰,네트워크시스템,PC 등 |  1,527,316 | 1,879,673 | 1,748,877 |\nDS 부문 | 제ㆍ상품,용역 및기타매출 | DRAM,NAND Flash,모바일AP 등 |  3,563,358 | 1,301,282 | 1,110,660 |\nSDC | 제ㆍ상품,용역 및기타매출 | 스마트폰용 OLED 패널 등 |  221,759 | 298,417 | 291,578 |\nHarman | 제ㆍ상품,용역 및기타매출 | 디지털 콕핏, 카오디오, 포터블 스피커 등 |  127,224 | 157,833 | 142,749 |\n기 타 | 부문간 내부거래 제거 등 | △433,396 | △301,146 | △285,155 |\n합 계 |  5,006,261 | 3,336,059 | 3,008,709 |\n※ 각 부문별 매출실적은 부문 등 간 내부거래를 포함하고 있습니다.\n| [△는 부(-)의 값임] |\n(1) 주요 제품별 매출실적\n구 분 | 제58기 3분기 | 제57기 | 제56기 |\nTV, 모니터 등 | 226,758 | 308,609 | 309,316 |\n스마트폰 등 | 1,070,844 | 1,264,744 | 1,144,249 |\n메모리 | 3,363,141 | 1,040,812 | 844,630 |",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E05"
+    },
+    "businessOverview": {
+      "summary": "당사는 본사를 거점으로 한국과 DX 부문 산하 해외 9개 지역총괄 및 DS 부문 산하 해외 5개 지역총괄의 생산ㆍ판매법인, SDC 및 Harman 산하 종속기업 등 305개의 종속기업으로 구성된 글로벌 전자 기업입니다.\n사업별로 보면, Set 사업은 DX(Device eXperience) 부문이 TV를 비롯하여 모니터, 냉장고, 세탁기, 에어컨, 스마트폰, 네트워크시스템, PC 등을 생산ㆍ판매하며, 부품 사업은 DS(Device Solutions) 부문에서 DRAM, NAND Flash, 모바일AP 등의 제품을 생산ㆍ판매하고, SDC가 스마트폰용 OLED 패널 등을 생산ㆍ판매하고 있습니다.\n또한, Harman에서는 디지털 콕핏(Digital Cockpit), 카오디오 등 전장제품과 포터블/사운드바 스피커 등 컨슈머오디오 제품 등을 개발, 생산, 판매하고 있습니다.\n☞ 부문별 사업에 관한 자세한 사항은 '7. 기타 참고사항'의 '다.\n사업부문별 현황'과 '라. 사업부문별 요약 재무 현황' 항목을 참고하시기 바랍니다.\n지역별로 보면, 국내에서는 DX 부문 및 DS 부문 등을 총괄하는 본사와 37개의 종속기업이 사업을 운영하고 있습니다.\n본사는 수원, 구미, 광주, 기흥, 화성, 평택사업장 등으로 구성되어 있으며, 국내 종속기업은 디스플레이 패널을 생산하는 삼성디스플레이㈜와 국내 대리점 판매를 전담하는 삼성전자판매㈜, 제품 수리 서비스를 담당하는 삼성전자서비스㈜, 제품 운송을 담당하는 삼성전자로지텍㈜ 등으로 구성되어 있습니다.\n해외(미주, 유럽ㆍCIS, 중동ㆍ아프리카, 아시아 등지)에서는 생산, 판매, 연구활동 등을 담당하는 268개의 비상장 종속기업이 운영되고 있습니다.",
+      "presence": "PRESENT",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E04"
+    },
+    "subsequentEvents": {
+      "summary": "작성기준일 이후 발생한 주요사항 등 기타사항은 기업공시서식 작성기준에 따라 분기보고서에 기재하지 않습니다.\n(반기ㆍ사업보고서에 기재 예정)",
+      "presence": "NOT_APPLICABLE",
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E14"
+    },
+    "shareholderReturns": {
+      "presence": "PRESENT",
+      "dividends": [
+        {
+          "total": 34912235000000,
+          "yield": 0.019,
+          "period": "2026Q3",
+          "perShare": 5347,
+          "periodType": "CUMULATIVE",
+          "payoutRatio": 0.18
+        },
+        {
+          "total": 11107906000000,
+          "yield": 0.015,
+          "period": "2025",
+          "perShare": 1668,
+          "periodType": "FY",
+          "payoutRatio": 0.251
+        },
+        {
+          "total": 9810767000000,
+          "yield": 0.027,
+          "period": "2024",
+          "perShare": 1446,
+          "periodType": "FY",
+          "payoutRatio": 0.292
+        }
+      ],
+      "sourceIds": [
+        "S1"
+      ],
+      "evidenceId": "E03",
+      "convertibles": null,
+      "capitalChanges": [],
+      "bondsOutstanding": 13584000000
+    }
+  },
+  "companyId": "005930",
+  "createdAt": "2026-12-10T15:29:09+09:00",
+  "priceDate": "2026-12-03",
+  "snapshotId": "SN-dec8bf785b3f824c",
+  "fieldSources": {
+    "/sections/rnd": [
+      "S1"
+    ],
+    "/sections/mdna": [
+      "S2"
+    ],
+    "/sections/audit": [
+      "S2"
+    ],
+    "/sections/segments": [
+      "S1"
+    ],
+    "/sections/sanctions": [
+      "S1"
+    ],
+    "/sections/governance": [
+      "S1",
+      "S3"
+    ],
+    "/sections/disclosures": [
+      "S1"
+    ],
+    "/sections/priceHistory": [
+      "S7"
+    ],
+    "/sections/contingencies": [
+      "S1"
+    ],
+    "/sections/listedHoldings": [
+      "S3"
+    ],
+    "/sections/industryChanges": [
+      "S1",
+      "S3"
+    ],
+    "/sections/operatingTrends": [
+      "S1"
+    ],
+    "/sections/valuation/close": [
+      "S7"
+    ],
+    "/sections/businessOverview": [
+      "S1"
+    ],
+    "/sections/subsequentEvents": [
+      "S1"
+    ],
+    "/sections/shareholderReturns": [
+      "S1"
+    ],
+    "/sections/valuation/marketCap": [
+      "S7"
+    ],
+    "/sections/coreFinancials/rows/0": [
+      "S1"
+    ],
+    "/sections/coreFinancials/rows/1": [
+      "S1",
+      "S3"
+    ],
+    "/sections/coreFinancials/rows/2": [
+      "S1"
+    ],
+    "/sections/coreFinancials/rows/3": [
+      "S2"
+    ],
+    "/sections/coreFinancials/rows/4": [
+      "S2"
+    ],
+    "/sections/valuation/listedShares": [
+      "S7"
+    ],
+    "/sections/valuation/turnoverRate": [
+      "S7"
+    ],
+    "/sections/macroIndicators/items/0": [
+      "S8"
+    ],
+    "/sections/macroIndicators/items/1": [
+      "S9"
+    ],
+    "/sections/macroIndicators/items/2": [
+      "S10"
+    ],
+    "/sections/macroIndicators/items/3": [
+      "S11"
+    ],
+    "/sections/macroIndicators/items/4": [
+      "S12"
+    ],
+    "/sections/valuation/annualMetrics": [
+      "S2",
+      "S4",
+      "S1",
+      "S3",
+      "S5",
+      "S6",
+      "S7"
+    ],
+    "/sections/valuation/tradingVolume": [
+      "S7"
+    ],
+    "/sections/valuation/screeningMetrics": [
+      "S2",
+      "S4",
+      "S1",
+      "S3",
+      "S5",
+      "S6",
+      "S7"
+    ],
+    "/sections/audit/internalControlOpinion": [
+      "S1"
+    ],
+    "/sections/governance/relatedTransactions": [
+      "S1"
+    ]
+  },
+  "schemaVersion": 2
+}

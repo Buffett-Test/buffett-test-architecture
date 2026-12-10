@@ -10,6 +10,33 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 | `source-availability-records.json` | 예시 스냅샷의 `recordRef`로 조회한다고 가정하는 합성 확인 기록. 각 기록에 해당 출처의 버전·가용 시각·범위를 담았다 |
 | `snapshot-not-found.json` | 없는 ID. 현재 구현의 오류 본문(Spring 기본 형식) |
 
+## 1-1. 실제 스냅샷 (A03-04 인계)
+
+테스트 DB에서 `POST /v1/snapshots`로 만든 실제 응답이다. 요청은 `{"companyIds":["005930","105560"],"asOf":"2026-12-05T09:00:00+09:00","priceDate":"2026-12-03"}`.
+
+| 파일 | 설명 |
+| --- | --- |
+| `snapshot-real-005930.json` | 삼성전자. 3분기보고서 기준이라 ⑪ 제재·⑭ 작성기준일 이후가 `NOT_APPLICABLE`(보고서가 "기재하지 않습니다"라고 적은 안내 문장을 `summary`에 그대로 둠) |
+| `snapshot-real-105560.json` | KB금융. 금융업이라 ② 부문·⑤ 영업 동향·⑥ 연구개발이 `NOT_FOUND`(찾지 못함, 없다는 뜻은 아님), ⑮ 상장 보유지분이 `NONE` |
+
+공개 저장소라 KRX 시세에서 나온 값은 `null`로 가렸다(재배포 금지, `.gitignore` 참고). `valuation`의 `close`·`marketCap`·`tradingVolume`·`listedShares`·`turnoverRate`, 산식에 시가총액이 들어간 지표(`reason`에 가림 표시), `priceHistory`의 수익률·변동성·고저 대비·거래량 값이다. 값을 바꿨으므로 **이 두 파일은 본문을 다시 해시해도 `snapshotId`와 맞지 않는다.** 해시 확인은 합성 예시 `snapshot-response.json`으로 한다.
+
+결측 예시:
+
+- 지표 값이 없으면 `value: null`과 `reason`. 예: 삼성전자 `NET_DEBT_TO_EBITDA`는 "구조화 현금흐름표에 감가상각비 행 없음", KB금융 `INTEREST_COVERAGE`는 "이자 지급 없음 또는 값 없음"
+- ② 부문·⑤ KPI·⑥ 비용·⑩⑪ 항목 같은 구조화 값은 실제 요약(이슈 Q05) 전까지 비어 있고, 서술 절은 원문 발췌가 `summary`에 들어 있다(결정 기록 18절)
+- ECOS 출처의 `availableBy`가 `2026-12-10T10:28:25+09:00`으로 `asOf`보다 뒤다(지난 마감으로 만든 테스트라서). `STRICT`에서는 가용성을 확인할 수 없는 자료로 판정해야 하는 예다
+
+근거 경로에서 출처 찾기(EvaluationEngine API 2절): `meta.asOf`가 `snapshot.asOf`와 같은지 확인하고, `evidence[].references[].path`와 같거나 그 상위인 `fieldSources` 키 중 가장 긴 것을 고른다. 그 `sourceId`로 `sources[]`의 `versionId`·`availability`를 본다. 아래는 `snapshot-real-005930.json`에서 실제로 찾은 결과다.
+
+| 근거 경로 | 고른 `fieldSources` 키 | 출처 |
+| --- | --- | --- |
+| `/sections/coreFinancials/rows/0/revenue` | `/sections/coreFinancials/rows/0` | `S1` DART 3분기보고서 `20261116001482`, `availableBy` 2026-11-17T00:00+09:00, `SOURCE_RECORD` |
+| `/sections/governance/largestHolder/name` | `/sections/governance` | `S1`·`S3`(최근 보고서 표가 비면 직전 보고서, 결정 기록 16절) |
+| `/sections/mdna/summary` | `/sections/mdna` | `S2` 2025 사업보고서 `20260310002820` |
+| `/sections/macroIndicators/items/0/value` | `/sections/macroIndicators/items/0` | `S8` ECOS, `ARCHIVED_RESPONSE`, `availableBy`가 `asOf` 뒤 |
+| `/sections/valuation/annualMetrics/0/value` | `/sections/valuation/annualMetrics` | `S1`~`S7` 전체. 지표 목록은 항목별이 아니라 목록 단위로 연결되어 있어, 지표 하나의 출처는 `formula`·`period`로 좁혀야 한다 |
+
 ## 2. AI 워커 (평가 서비스 → AI 워커) — 확정
 
 | 파일 | 설명 |
