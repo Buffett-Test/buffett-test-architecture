@@ -55,7 +55,7 @@
 | `NewsCollector` | 데이터 서비스 | 매일 주요 뉴스 수집 |
 | `ReportSummarizer` | 데이터 서비스 | 정기보고서 서술 요소 요약 |
 | `EvaluationEngine` (구 `DebateEngine`) | 평가 서비스 | 기업별 평가(Small Agent) + 배치 최종 선정(Large Agent). 독립 검증은 기본 범위 밖 |
-| `CompanyLabeler` (협의 중) | 데이터 서비스 | 종목 라벨링. 별도로 둘지 `ReportSummarizer`에 포함할지 미정 |
+| `CompanyLabeler` (초안) | 데이터 서비스 | 종목 라벨링. `docs/architecture/CompanyLabeler_API.md` 초안, 팀원 B와 합의 전 |
 
 ## 데이터 핵심
 
