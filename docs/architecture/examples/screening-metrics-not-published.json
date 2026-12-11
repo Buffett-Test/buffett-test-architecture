@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-12-11T00:53:31.560Z",
+  "status": 409,
+  "error": "Conflict",
+  "message": "KRX 시세가 아직 공개 전이거나 열흘 안에 거래일 없음: 20261217",
+  "path": "/v1/screening-metrics"
+}
