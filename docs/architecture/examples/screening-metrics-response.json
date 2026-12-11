@@ -203,7 +203,7 @@
           "periodType": "FY_AVG",
           "unit": "COUNT",
           "scope": "연결",
-          "formula": "영업현금흐름 − 유형자산 취득 흑자 연수(5개 연도)"
+          "formula": "영업현금흐름 − 유형·무형자산 취득 흑자 연수(5개 연도)"
         },
         {
           "name": "CFO_TO_NET_INCOME_5Y",
@@ -477,7 +477,7 @@
           "periodType": "FY_AVG",
           "unit": "COUNT",
           "scope": "연결",
-          "formula": "영업현금흐름 − 유형자산 취득 흑자 연수(5개 연도)"
+          "formula": "영업현금흐름 − 유형·무형자산 취득 흑자 연수(5개 연도)"
         },
         {
           "name": "CFO_TO_NET_INCOME_5Y",
@@ -749,7 +749,7 @@
           "periodType": "FY_AVG",
           "unit": "COUNT",
           "scope": "연결",
-          "formula": "영업현금흐름 − 유형자산 취득 흑자 연수(5개 연도)"
+          "formula": "영업현금흐름 − 유형·무형자산 취득 흑자 연수(5개 연도)"
         },
         {
           "name": "CFO_TO_NET_INCOME_5Y",

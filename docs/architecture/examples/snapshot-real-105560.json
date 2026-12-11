@@ -270,7 +270,7 @@
           "scope": "연결",
           "value": null,
           "period": "FY2025",
-          "formula": "(영업현금흐름 − 유형자산 취득) ÷ 시가총액",
+          "formula": "(영업현금흐름 − 유형·무형자산 취득) ÷ 시가총액",
           "periodType": "FY",
           "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
         },
@@ -492,7 +492,7 @@
           "scope": "연결",
           "value": 4,
           "period": "FY2021~FY2025",
-          "formula": "영업현금흐름 − 유형자산 취득 흑자 연수(5개 연도)",
+          "formula": "영업현금흐름 − 유형·무형자산 취득 흑자 연수(5개 연도)",
           "periodType": "FY_AVG"
         },
         {
