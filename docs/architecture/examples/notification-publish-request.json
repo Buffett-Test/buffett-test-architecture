@@ -1,5 +1,25 @@
 {
   "selectionId": "SEL-2026W51-FULL",
   "kind": "CANDIDATES",
-  "reportUrl": "https://example.invalid/r/Zk3m9QxT7vB2nLwD4sHc8aPeR1uYfJ6g"
+  "reportUrl": "https://example.invalid/r/Zk3m9QxT7vB2nLwD4sHc8aPeR1uYfJ6g",
+  "asOf": "2026-12-19T09:00:00+09:00",
+  "candidates": [
+    {
+      "companyId": "005930",
+      "name": "삼성전자",
+      "summary": "두 부문의 영업흑자가 관찰 근거이며, 최근 귀속 이익 둔화가 이어지는지 확인할 필요가 있다.",
+      "keyEvidence": [
+        {
+          "id": "E16",
+          "excerpt": "시가총액 420조원, FY2025 귀속 순이익 35조원",
+          "periodUnit": "2026-12-17 시가총액·FY2025 귀속 순이익 / 원"
+        },
+        {
+          "id": "E02",
+          "excerpt": "부문 가 영업이익 20조원, 부문 나 영업이익 10조원",
+          "periodUnit": "2026Q3 누적 / 원"
+        }
+      ]
+    }
+  ]
 }
