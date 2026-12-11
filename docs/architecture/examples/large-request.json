@@ -87,16 +87,6 @@
             "valueType": "NOT_AVAILABLE",
             "method": "확정 사업연도 영업자산의 현금 취득액이 없음",
             "evidenceIds": []
-          },
-          {
-            "name": "NET_DEBT_TO_EBITDA",
-            "value": null,
-            "period": null,
-            "unit": null,
-            "scope": null,
-            "valueType": "NOT_AVAILABLE",
-            "method": "같은 범위의 연간 감가상각·상각과 기말 리스부채가 없음",
-            "evidenceIds": []
           }
         ],
         "thesis": {

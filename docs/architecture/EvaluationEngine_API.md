@@ -69,7 +69,7 @@
   },
   "metrics": [
     {
-      "name": "PER|PBR|ROE|FCF_YIELD|NET_DEBT_TO_EBITDA",
+      "name": "PER|PBR|ROE|FCF_YIELD",
       "value": 12.34,
       "period": "FY2025",
       "unit": "배|%",
@@ -103,7 +103,7 @@
 }
 ```
 
-- `metrics`는 공통 지표 다섯 개를 각각 한 번 반환한다. 단위가 `%`이면 백분율 값(예를 들어 8.2%는 `8.2`), `배`이면 배수를 쓴다. 스냅샷의 소수 비율을 그대로 복사하지 않는다. 산출 불가는 `value: null`, `valueType: NOT_AVAILABLE`과 사유로 나타낸다.
+- `metrics`는 공통 지표 네 개를 각각 한 번 반환한다. 단위가 `%`이면 백분율 값(예를 들어 8.2%는 `8.2`), `배`이면 배수를 쓴다. 스냅샷의 소수 비율을 그대로 복사하지 않는다. 산출 불가는 `value: null`, `valueType: NOT_AVAILABLE`과 사유로 나타낸다.
 - 본문 서술 안의 근거 인용은 `[E01]` 형식 유지.
 - 게시 판단에 쓰이는 근거의 `references`는 해당 `sourceId`와 스냅샷 본문 내 JSON Pointer를 지정한다. 평가 서비스가 스냅샷의 `fieldSources` 연결과 사용 버전·가용 기록을 대조한다. 여러 값으로 계산한 근거는 계산에 쓰인 필드를 모두 지정한다.
 
