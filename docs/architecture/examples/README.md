@@ -23,7 +23,7 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 
 결측 예시:
 
-- 지표 값이 없으면 `value: null`과 `reason`. 예: 삼성전자 `NET_DEBT_TO_EBITDA`는 "구조화 현금흐름표에 감가상각비 행 없음", KB금융 `INTEREST_COVERAGE`는 "이자 지급 없음 또는 값 없음"
+- 지표 값이 없으면 `value: null`과 `reason`. 예: KB금융 `INTEREST_COVERAGE`는 "이자 지급 없음 또는 값 없음"
 - ② 부문·⑤ KPI·⑥ 비용·⑩⑪ 항목 같은 구조화 값은 실제 요약(이슈 Q05) 전까지 비어 있고, 서술 절은 원문 발췌가 `summary`에 들어 있다(결정 기록 18절)
 - ECOS 출처의 `availableBy`가 `2026-12-10T10:28:25+09:00`으로 `asOf`보다 뒤다(지난 마감으로 만든 테스트라서). `STRICT`에서는 가용성을 확인할 수 없는 자료로 판정해야 하는 예다
 
@@ -51,11 +51,11 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 
 | 기업 | 유형 | 볼 것 |
 | --- | --- | --- |
-| `000660` SK하이닉스 | `CYCLICAL`(2612 반도체) | 정상. `NET_DEBT_TO_EBITDA`만 결측(감가상각비 행 없음) |
+| `000660` SK하이닉스 | `CYCLICAL`(2612 반도체) | 정상 |
 | `105560` KB금융 | `BANK_INSURANCE`(64992 은행 중심 금융지주) | 금융업이라 매출·영업이익 기반 지표(`ROIC_5Y_AVG`, `OPERATING_MARGIN_*`, `REVENUE_GROWTH_YOY`, `INTEREST_COVERAGE`)가 `null`과 `reason`. 금융기업 기준에서는 이 지표를 쓰지 않는 쪽으로 처리 |
 | `028300` HLB | `GENERAL` | 적자라 `PER`이 `null`(`reason`에 적자 금액), 5개 연도 평균 순이익 적자로 `PER_NORMALIZED_5Y`도 `null` |
 
-- 결측은 항상 `value: null`과 `reason`이고 지표 목록에서 빠지지 않는다(28개 고정)
+- 결측은 항상 `value: null`과 `reason`이고 지표 목록에서 빠지지 않는다(27개 고정. 순부채/EBITDA는 결정 기록 27절로 제외)
 - 수집 실패는 `failed[]`에 `{companyId, name, reason}`. 지금 예는 정기보고서를 아직 받지 않은 기업(`수집 전`). 토요일 주간 수집 뒤에는 줄어든다
 - 요청 전체가 실패하는 경우는 `priceDate` 시세가 공개 전일 때(409)뿐이다. 기업 하나의 오류는 그 기업만 `failed`로 간다
 

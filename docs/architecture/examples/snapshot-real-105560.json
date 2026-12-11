@@ -273,26 +273,6 @@
           "formula": "(영업현금흐름 − 유형·무형자산 취득) ÷ 시가총액",
           "periodType": "FY",
           "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
-        },
-        {
-          "name": "NET_DEBT_TO_EBITDA",
-          "unit": "MULTIPLE",
-          "scope": "연결",
-          "value": null,
-          "period": "FY2025",
-          "reason": "순차입금 값 없음",
-          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
-          "periodType": "FY"
-        },
-        {
-          "name": "EV_TO_EBITDA",
-          "unit": "MULTIPLE",
-          "scope": "연결",
-          "value": null,
-          "period": "FY2025",
-          "reason": "순차입금 값 없음",
-          "formula": "(시가총액 + 순차입금) ÷ (영업이익 + 감가상각비·상각비)",
-          "periodType": "FY"
         }
       ],
       "tradingVolume": null,
@@ -379,16 +359,6 @@
           "period": "FY2025",
           "reason": "이자 지급 없음 또는 값 없음",
           "formula": "영업이익 ÷ 현금흐름표 이자의 지급",
-          "periodType": "FY"
-        },
-        {
-          "name": "NET_DEBT_TO_EBITDA",
-          "unit": "MULTIPLE",
-          "scope": "연결",
-          "value": null,
-          "period": "FY2025",
-          "reason": "순차입금 값 없음",
-          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
           "periodType": "FY"
         },
         {
