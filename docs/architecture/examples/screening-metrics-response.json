@@ -1,0 +1,834 @@
+{
+  "priceDate": "2026-12-03",
+  "asOf": "2026-12-05T09:00:00+09:00",
+  "companies": [
+    {
+      "companyId": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "industryCode": "2612",
+      "industryDivision": "26",
+      "companyType": "CYCLICAL",
+      "marketCap": null,
+      "zeroVolumeDays5": 0,
+      "screeningMetrics": [
+        {
+          "name": "PER",
+          "value": null,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "formula": "시가총액 ÷ 최근 4분기 순이익",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "PBR",
+          "value": null,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "formula": "시가총액 ÷ 2026Q3 기말 자본",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROE",
+          "value": 0.612343,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "최근 4분기 순이익 ÷ 2026Q3 기말 자본"
+        },
+        {
+          "name": "OPERATING_INCOME",
+          "value": 200656283000000,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "KRW",
+          "scope": "연결",
+          "formula": "최근 4분기 영업이익"
+        },
+        {
+          "name": "NET_INCOME_TO_OPERATING_INCOME",
+          "value": 0.941434,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "최근 4분기 순이익 ÷ 영업이익(크게 웃돌면 일회성 의심)"
+        },
+        {
+          "name": "TOTAL_EQUITY",
+          "value": 309087581000000,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "KRW",
+          "scope": "연결",
+          "formula": "2026Q3 기말 자본총계"
+        },
+        {
+          "name": "DEBT_RATIO",
+          "value": 0.267602,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "부채총계 ÷ 자본총계"
+        },
+        {
+          "name": "DEBT_RATIO_CHANGE",
+          "value": -0.191853,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "부채비율 − FY2025 기말 부채비율"
+        },
+        {
+          "name": "INTEREST_COVERAGE",
+          "value": 50.281056,
+          "period": "FY2025",
+          "periodType": "FY",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "formula": "영업이익 ÷ 현금흐름표 이자의 지급"
+        },
+        {
+          "name": "NET_DEBT_TO_EBITDA",
+          "value": null,
+          "period": "FY2025",
+          "periodType": "FY",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
+          "reason": "구조화 현금흐름표에 감가상각비 행 없음(주석에만 있는 회사)"
+        },
+        {
+          "name": "ANNUAL_YEARS",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "periodType": "FY",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "연간 재무가 있는 사업연도 수(최대 5)"
+        },
+        {
+          "name": "PER_NORMALIZED_5Y",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "formula": "시가총액 ÷ 5개 연도 평균 순이익",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROIC_5Y_AVG",
+          "value": 0.125964,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "5개 연도 ROIC 평균"
+        },
+        {
+          "name": "OPERATING_MARGIN_5Y_AVG",
+          "value": 0.209152,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "5개 연도 영업이익률 평균"
+        },
+        {
+          "name": "OPERATING_MARGIN_RANGE_5Y",
+          "value": 0.721855,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "5개 연도 영업이익률 최고 − 최저"
+        },
+        {
+          "name": "OPERATING_MARGIN_PERCENTILE_5Y",
+          "value": 1,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "최근 4분기 영업이익률 이하인 연간 영업이익률의 비율(5개 연도)"
+        },
+        {
+          "name": "ROE_5Y_AVG",
+          "value": 0.128661,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "5개 연도 순이익 ÷ 기말 자본 평균"
+        },
+        {
+          "name": "ROE_RANGE_5Y",
+          "value": 0.526441,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "5개 연도 ROE 최고 − 최저"
+        },
+        {
+          "name": "OPERATING_PROFIT_YEARS_5Y",
+          "value": 4,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "영업이익 흑자 연수(5개 연도)"
+        },
+        {
+          "name": "NET_INCOME_POSITIVE_YEARS_5Y",
+          "value": 4,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결 지배주주",
+          "formula": "순이익 흑자 연수(5개 연도)"
+        },
+        {
+          "name": "FCF_POSITIVE_YEARS_5Y",
+          "value": 3,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "영업현금흐름 − 유형자산 취득 흑자 연수(5개 연도)"
+        },
+        {
+          "name": "CFO_TO_NET_INCOME_5Y",
+          "value": 1.865049,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "5개 연도 영업현금흐름 합 ÷ 순이익 합"
+        },
+        {
+          "name": "CFO_NEGATIVE_LAST2",
+          "value": 0,
+          "period": "FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 2개 사업연도 중 영업현금흐름 적자 연수"
+        },
+        {
+          "name": "OPERATING_MARGIN_CHANGE_YOY",
+          "value": 0.330974,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "분기 영업이익률 − 전년 동기 영업이익률"
+        },
+        {
+          "name": "REVENUE_GROWTH_YOY",
+          "value": 3.278939,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "분기 매출 ÷ 전년 동기 매출 − 1"
+        },
+        {
+          "name": "IMPROVED_QUARTERS_4Q",
+          "value": 4,
+          "period": "2025Q4~2026Q3",
+          "periodType": "QUARTER",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 4분기 중 영업이익이 전년 동기보다 늘어난 분기 수"
+        },
+        {
+          "name": "DECLINED_QUARTERS_4Q",
+          "value": 0,
+          "period": "2025Q4~2026Q3",
+          "periodType": "QUARTER",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 4분기 중 영업이익이 전년 동기보다 줄어든 분기 수"
+        },
+        {
+          "name": "PROFITABLE_QUARTERS_4Q",
+          "value": 4,
+          "period": "2025Q4~2026Q3",
+          "periodType": "QUARTER",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 4분기 중 영업이익 흑자 분기 수"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "companyId": "105560",
+      "name": "KB금융",
+      "market": "KOSPI",
+      "industryCode": "64992",
+      "industryDivision": "64",
+      "companyType": "FINANCIAL",
+      "marketCap": null,
+      "zeroVolumeDays5": 0,
+      "screeningMetrics": [
+        {
+          "name": "PER",
+          "value": null,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "formula": "시가총액 ÷ 최근 4분기 순이익",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "PBR",
+          "value": null,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "formula": "시가총액 ÷ 2026Q3 기말 자본",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROE",
+          "value": 0.104663,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "최근 4분기 순이익 ÷ 2026Q3 기말 자본"
+        },
+        {
+          "name": "OPERATING_INCOME",
+          "value": 9564125000000,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "KRW",
+          "scope": "연결",
+          "formula": "최근 4분기 영업이익"
+        },
+        {
+          "name": "NET_INCOME_TO_OPERATING_INCOME",
+          "value": 0.664451,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "최근 4분기 순이익 ÷ 영업이익(크게 웃돌면 일회성 의심)"
+        },
+        {
+          "name": "TOTAL_EQUITY",
+          "value": 62497278000000,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "KRW",
+          "scope": "연결",
+          "formula": "2026Q3 기말 자본총계"
+        },
+        {
+          "name": "DEBT_RATIO",
+          "value": 12.623639,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "부채총계 ÷ 자본총계"
+        },
+        {
+          "name": "DEBT_RATIO_CHANGE",
+          "value": 0.506375,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "부채비율 − FY2025 기말 부채비율"
+        },
+        {
+          "name": "INTEREST_COVERAGE",
+          "value": null,
+          "period": "FY2025",
+          "periodType": "FY",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "formula": "영업이익 ÷ 현금흐름표 이자의 지급",
+          "reason": "이자 지급 없음 또는 값 없음"
+        },
+        {
+          "name": "NET_DEBT_TO_EBITDA",
+          "value": null,
+          "period": "FY2025",
+          "periodType": "FY",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
+          "reason": "순차입금 값 없음"
+        },
+        {
+          "name": "ANNUAL_YEARS",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "periodType": "FY",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "연간 재무가 있는 사업연도 수(최대 5)"
+        },
+        {
+          "name": "PER_NORMALIZED_5Y",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "formula": "시가총액 ÷ 5개 연도 평균 순이익",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROIC_5Y_AVG",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "5개 연도 ROIC 평균",
+          "reason": "ROIC 값 없음"
+        },
+        {
+          "name": "OPERATING_MARGIN_5Y_AVG",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "5개 연도 영업이익률 평균",
+          "reason": "매출·영업이익 값 없음"
+        },
+        {
+          "name": "OPERATING_MARGIN_RANGE_5Y",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "5개 연도 영업이익률 최고 − 최저",
+          "reason": "두 해 이상 값 필요"
+        },
+        {
+          "name": "OPERATING_MARGIN_PERCENTILE_5Y",
+          "value": null,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "최근 4분기 영업이익률 이하인 연간 영업이익률의 비율(5개 연도)",
+          "reason": "영업이익률 값 없음"
+        },
+        {
+          "name": "ROE_5Y_AVG",
+          "value": 0.087816,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "5개 연도 순이익 ÷ 기말 자본 평균"
+        },
+        {
+          "name": "ROE_RANGE_5Y",
+          "value": 0.020173,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "5개 연도 ROE 최고 − 최저"
+        },
+        {
+          "name": "OPERATING_PROFIT_YEARS_5Y",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "영업이익 흑자 연수(5개 연도)"
+        },
+        {
+          "name": "NET_INCOME_POSITIVE_YEARS_5Y",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결 지배주주",
+          "formula": "순이익 흑자 연수(5개 연도)"
+        },
+        {
+          "name": "FCF_POSITIVE_YEARS_5Y",
+          "value": 4,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "영업현금흐름 − 유형자산 취득 흑자 연수(5개 연도)"
+        },
+        {
+          "name": "CFO_TO_NET_INCOME_5Y",
+          "value": 0.626974,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "5개 연도 영업현금흐름 합 ÷ 순이익 합"
+        },
+        {
+          "name": "CFO_NEGATIVE_LAST2",
+          "value": 0,
+          "period": "FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 2개 사업연도 중 영업현금흐름 적자 연수"
+        },
+        {
+          "name": "OPERATING_MARGIN_CHANGE_YOY",
+          "value": null,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "분기 영업이익률 − 전년 동기 영업이익률",
+          "reason": "분기 단독 값 없음"
+        },
+        {
+          "name": "REVENUE_GROWTH_YOY",
+          "value": null,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "분기 매출 ÷ 전년 동기 매출 − 1",
+          "reason": "분기 단독 값 없음"
+        },
+        {
+          "name": "IMPROVED_QUARTERS_4Q",
+          "value": 4,
+          "period": "2025Q4~2026Q3",
+          "periodType": "QUARTER",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 4분기 중 영업이익이 전년 동기보다 늘어난 분기 수"
+        },
+        {
+          "name": "DECLINED_QUARTERS_4Q",
+          "value": 0,
+          "period": "2025Q4~2026Q3",
+          "periodType": "QUARTER",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 4분기 중 영업이익이 전년 동기보다 줄어든 분기 수"
+        },
+        {
+          "name": "PROFITABLE_QUARTERS_4Q",
+          "value": 4,
+          "period": "2025Q4~2026Q3",
+          "periodType": "QUARTER",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 4분기 중 영업이익 흑자 분기 수"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "companyId": "028300",
+      "name": "HLB",
+      "market": "KOSDAQ",
+      "industryCode": "213",
+      "industryDivision": "21",
+      "companyType": "GENERAL",
+      "marketCap": null,
+      "zeroVolumeDays5": 0,
+      "screeningMetrics": [
+        {
+          "name": "PER",
+          "value": null,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "formula": "시가총액 ÷ 최근 4분기 순이익",
+          "reason": "순이익 적자(-158512410563원)"
+        },
+        {
+          "name": "PBR",
+          "value": null,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "formula": "시가총액 ÷ 2026Q3 기말 자본",
+          "reason": "공개 예시에서 KRX 시세 값을 가림(재배포 금지)"
+        },
+        {
+          "name": "ROE",
+          "value": -0.511939,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "최근 4분기 순이익 ÷ 2026Q3 기말 자본"
+        },
+        {
+          "name": "OPERATING_INCOME",
+          "value": -102587799422,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "KRW",
+          "scope": "연결",
+          "formula": "최근 4분기 영업이익"
+        },
+        {
+          "name": "NET_INCOME_TO_OPERATING_INCOME",
+          "value": null,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "최근 4분기 순이익 ÷ 영업이익(크게 웃돌면 일회성 의심)",
+          "reason": "영업이익 적자 또는 값 없음"
+        },
+        {
+          "name": "TOTAL_EQUITY",
+          "value": 383718563095,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "KRW",
+          "scope": "연결",
+          "formula": "2026Q3 기말 자본총계"
+        },
+        {
+          "name": "DEBT_RATIO",
+          "value": 1.315649,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "부채총계 ÷ 자본총계"
+        },
+        {
+          "name": "DEBT_RATIO_CHANGE",
+          "value": 0.434275,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "부채비율 − FY2025 기말 부채비율"
+        },
+        {
+          "name": "INTEREST_COVERAGE",
+          "value": -31.865683,
+          "period": "FY2025",
+          "periodType": "FY",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "formula": "영업이익 ÷ 현금흐름표 이자의 지급"
+        },
+        {
+          "name": "NET_DEBT_TO_EBITDA",
+          "value": null,
+          "period": "FY2025",
+          "periodType": "FY",
+          "unit": "MULTIPLE",
+          "scope": "연결",
+          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
+          "reason": "구조화 현금흐름표에 감가상각비 행 없음(주석에만 있는 회사)"
+        },
+        {
+          "name": "ANNUAL_YEARS",
+          "value": 5,
+          "period": "FY2021~FY2025",
+          "periodType": "FY",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "연간 재무가 있는 사업연도 수(최대 5)"
+        },
+        {
+          "name": "PER_NORMALIZED_5Y",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "MULTIPLE",
+          "scope": "연결 지배주주",
+          "formula": "시가총액 ÷ 5개 연도 평균 순이익",
+          "reason": "평균 순이익 적자 또는 값 없음"
+        },
+        {
+          "name": "ROIC_5Y_AVG",
+          "value": -0.131951,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "5개 연도 ROIC 평균"
+        },
+        {
+          "name": "OPERATING_MARGIN_5Y_AVG",
+          "value": -1.550859,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "5개 연도 영업이익률 평균"
+        },
+        {
+          "name": "OPERATING_MARGIN_RANGE_5Y",
+          "value": 2.498812,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "5개 연도 영업이익률 최고 − 최저"
+        },
+        {
+          "name": "OPERATING_MARGIN_PERCENTILE_5Y",
+          "value": 0.8,
+          "period": "2025Q4~2026Q3",
+          "periodType": "TTM",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "최근 4분기 영업이익률 이하인 연간 영업이익률의 비율(5개 연도)"
+        },
+        {
+          "name": "ROE_5Y_AVG",
+          "value": -0.275008,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "5개 연도 순이익 ÷ 기말 자본 평균"
+        },
+        {
+          "name": "ROE_RANGE_5Y",
+          "value": 0.40442,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "5개 연도 ROE 최고 − 최저"
+        },
+        {
+          "name": "OPERATING_PROFIT_YEARS_5Y",
+          "value": 0,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "영업이익 흑자 연수(5개 연도)"
+        },
+        {
+          "name": "NET_INCOME_POSITIVE_YEARS_5Y",
+          "value": 0,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결 지배주주",
+          "formula": "순이익 흑자 연수(5개 연도)"
+        },
+        {
+          "name": "FCF_POSITIVE_YEARS_5Y",
+          "value": 0,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "영업현금흐름 − 유형자산 취득 흑자 연수(5개 연도)"
+        },
+        {
+          "name": "CFO_TO_NET_INCOME_5Y",
+          "value": null,
+          "period": "FY2021~FY2025",
+          "periodType": "FY_AVG",
+          "unit": "RATIO",
+          "scope": "연결 지배주주",
+          "formula": "5개 연도 영업현금흐름 합 ÷ 순이익 합",
+          "reason": "순이익 합 0 이하 또는 값 없음"
+        },
+        {
+          "name": "CFO_NEGATIVE_LAST2",
+          "value": 2,
+          "period": "FY2025",
+          "periodType": "FY_AVG",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 2개 사업연도 중 영업현금흐름 적자 연수"
+        },
+        {
+          "name": "OPERATING_MARGIN_CHANGE_YOY",
+          "value": -0.017198,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "분기 영업이익률 − 전년 동기 영업이익률"
+        },
+        {
+          "name": "REVENUE_GROWTH_YOY",
+          "value": 0.174962,
+          "period": "2026Q3",
+          "periodType": "QUARTER",
+          "unit": "RATIO",
+          "scope": "연결",
+          "formula": "분기 매출 ÷ 전년 동기 매출 − 1"
+        },
+        {
+          "name": "IMPROVED_QUARTERS_4Q",
+          "value": 2,
+          "period": "2025Q4~2026Q3",
+          "periodType": "QUARTER",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 4분기 중 영업이익이 전년 동기보다 늘어난 분기 수"
+        },
+        {
+          "name": "DECLINED_QUARTERS_4Q",
+          "value": 2,
+          "period": "2025Q4~2026Q3",
+          "periodType": "QUARTER",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 4분기 중 영업이익이 전년 동기보다 줄어든 분기 수"
+        },
+        {
+          "name": "PROFITABLE_QUARTERS_4Q",
+          "value": 0,
+          "period": "2025Q4~2026Q3",
+          "periodType": "QUARTER",
+          "unit": "COUNT",
+          "scope": "연결",
+          "formula": "최근 4분기 중 영업이익 흑자 분기 수"
+        }
+      ],
+      "issues": []
+    }
+  ],
+  "failed": [
+    {
+      "companyId": "0009K0",
+      "name": "에임드바이오",
+      "reason": "수집 전. POST /admin/dart/collect?stockCode=0009K0&baseDate=20261204"
+    },
+    {
+      "companyId": "003380",
+      "name": "하림지주",
+      "reason": "수집 전. POST /admin/dart/collect?stockCode=003380&baseDate=20261204"
+    }
+  ]
+}
