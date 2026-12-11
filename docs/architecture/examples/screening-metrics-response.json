@@ -277,7 +277,7 @@
       "market": "KOSPI",
       "industryCode": "64992",
       "industryDivision": "64",
-      "companyType": "FINANCIAL",
+      "companyType": "BANK_INSURANCE",
       "marketCap": null,
       "zeroVolumeDays5": 0,
       "screeningMetrics": [
@@ -553,7 +553,7 @@
       "market": "KOSDAQ",
       "industryCode": "213",
       "industryDivision": "21",
-      "companyType": "GENERAL",
+      "companyType": "PRE_PROFIT",
       "marketCap": null,
       "zeroVolumeDays5": 0,
       "screeningMetrics": [
