@@ -553,7 +553,7 @@
       "market": "KOSDAQ",
       "industryCode": "213",
       "industryDivision": "21",
-      "companyType": "PRE_PROFIT",
+      "companyType": "GENERAL",
       "marketCap": null,
       "zeroVolumeDays5": 0,
       "screeningMetrics": [

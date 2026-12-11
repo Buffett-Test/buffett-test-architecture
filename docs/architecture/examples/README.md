@@ -47,13 +47,13 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 | `screening-metrics-holiday.json` | `priceDate=20260924&asOf=2026-09-26T09:00:00+09:00` | 목요일 휴장(2026 추석): 응답 `priceDate`가 직전 거래일 `2026-09-23` |
 | `screening-metrics-not-published.json` | `priceDate=20261217`(아직 공개 전) | HTTP 409. `message`에 사유. 앞날 종가로 넘어가지 않는다(결정 기록 16절) |
 
-기업마다 `industryCode`·`industryDivision`·`companyType`이 있다. `companyType`은 6개 유형 `GENERAL`·`CYCLICAL`·`BANK_INSURANCE`·`CAPITAL_MARKETS`·`HOLDING`·`PRE_PROFIT`(결정 기록 26절). 예시의 세 기업:
+기업마다 `industryCode`·`industryDivision`·`companyType`이 있다. `companyType`은 5개 유형 `GENERAL`·`CYCLICAL`·`BANK_INSURANCE`·`CAPITAL_MARKETS`·`HOLDING`(결정 기록 26절). 예시의 세 기업:
 
 | 기업 | 유형 | 볼 것 |
 | --- | --- | --- |
 | `000660` SK하이닉스 | `CYCLICAL`(2612 반도체) | 정상. `NET_DEBT_TO_EBITDA`만 결측(감가상각비 행 없음) |
 | `105560` KB금융 | `BANK_INSURANCE`(64992 은행 중심 금융지주) | 금융업이라 매출·영업이익 기반 지표(`ROIC_5Y_AVG`, `OPERATING_MARGIN_*`, `REVENUE_GROWTH_YOY`, `INTEREST_COVERAGE`)가 `null`과 `reason`. 금융기업 기준에서는 이 지표를 쓰지 않는 쪽으로 처리 |
-| `028300` HLB | `PRE_PROFIT`(213 의약품, 최근 4분기 영업손실) | 적자라 `PER`이 `null`(`reason`에 적자 금액), 5개 연도 평균 순이익 적자로 `PER_NORMALIZED_5Y`도 `null` |
+| `028300` HLB | `GENERAL` | 적자라 `PER`이 `null`(`reason`에 적자 금액), 5개 연도 평균 순이익 적자로 `PER_NORMALIZED_5Y`도 `null` |
 
 - 결측은 항상 `value: null`과 `reason`이고 지표 목록에서 빠지지 않는다(28개 고정)
 - 수집 실패는 `failed[]`에 `{companyId, name, reason}`. 지금 예는 정기보고서를 아직 받지 않은 기업(`수집 전`). 토요일 주간 수집 뒤에는 줄어든다
