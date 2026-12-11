@@ -1,6 +1,6 @@
 # 서비스 경계 예시 JSON
 
-S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 기록은 예시 데이터다. 스냅샷과 평가 입출력은 [스냅샷 스키마](../스냅샷_스키마.md)와 [EvaluationEngine API](../EvaluationEngine_API.md)를 따른다. 게시 API의 경로와 본문은 §3의 제안이다.
+S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 기록은 예시 데이터다. 스냅샷과 평가 입출력은 [스냅샷 스키마](../스냅샷_스키마.md)와 [EvaluationEngine API](../EvaluationEngine_API.md)를 따른다. 게시 API는 결정 기록 28·30절을 따르고, §3의 리포트 응답 필드만 제안이다.
 
 ## 1. 스냅샷 (데이터 서비스 → 평가 서비스) — 확정
 
@@ -76,7 +76,7 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 
 ## 3. 게시 요청과 리포트 (평가 서비스 → 알림 서비스·웹)
 
-[시스템 구조 §4-1](../시스템구조.md#4-1-매주-평가와-알림)의 게시 요청을 JSON으로 옮긴 안이다.
+[시스템 구조 §4-1](../시스템구조.md#4-1-매주-평가와-알림)의 게시 요청을 JSON으로 옮긴 것이다.
 
 | 파일 | 설명 |
 | --- | --- |
@@ -87,8 +87,10 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 | `notification-publish-accepted.json` | `SEL-2026W51-FULL`의 `202` 응답 |
 | `notification-publish-status.json` | `GET /v1/publications/{selectionId}`. `SEL-2026W51-FULL` 게시 성공 |
 | `notification-publish-failed.json` | 같은 요청의 대안 응답. 텔레그램이 요청을 거절해 게시 실패가 확인된 경우 |
+| `notification-publish-unknown.json` | 같은 요청의 대안 응답. 텔레그램 응답을 받지 못해 게시 여부를 모르는 경우(`UNKNOWN`). 관리자가 채널을 확인할 때까지 다시 게시하지 않는다 |
+| `notification-admin-alert.json` | `POST /v1/admin-alerts`(평가 서비스 → 알림 서비스, `202` 응답 본문 없음). `SEL-2026W51-PARTIAL`을 09:00에 보류했다고 관리자에게 알린다 |
 
-제안의 근거와 검토할 점:
+근거와 규칙:
 
 - 중복 방지는 별도 키 없이 `selectionId`로 한다(결정 기록 14절 "ID 이름"). 같은 `selectionId`로 다시 요청하면 새로 게시하지 않고 기존 상태를 돌려준다.
 - 게시 요청은 `selectionId`, 게시 종류 `kind`, 리포트 링크 `reportUrl`, 평가 기준 시점 `asOf`와 후보별 요약 `candidates`를 담는다(결정 기록 28절). 알림 서비스는 평가 서비스를 다시 읽지 않는다.
@@ -101,4 +103,25 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 - 텔레그램 응답 유실 시 게시 상태는 `UNKNOWN`이다. 관리자가 채널을 확인할 때까지 재게시를 보류한다.
 - 고지 문구는 알림 서비스가 메시지 맨 끝에 붙인다(결정 기록 14절 "텔레그램 고지"). 요청에는 넣지 않는다.
 - M1에서 검증하는 연결은 `FULL` 선정 → 같은 `selectionId`의 리포트 발급·게시, 정상 후보 0개 → 링크 없는 공지, `PARTIAL` → 게시 요청 없음이다.
-- 미정: 오류 코드 전체 목록, 리포트 화면 필드 확정(웹 비공개 영역).
+- 전달·상태·오류(결정 기록 30절):
+  - 평가 서비스는 전달 응답을 못 받으면 `GET /v1/publications/{selectionId}`로 먼저 확인하고, `404`일 때만 같은 본문으로 다시 보낸다. 월요일 10:00 KST까지 넘기지 못하면 관리자에게 알린다.
+  - 상태는 `ACCEPTED`·`POSTED`·`FAILED`·`UNKNOWN`. 오류는 `400 INVALID_PUBLICATION`, `404 PUBLICATION_NOT_FOUND`, `409 PUBLICATION_CONFLICT`(본문 `{"error": 코드}`). 게시 실패 코드는 `TELEGRAM_REJECTED`(`FAILED`)와 `TELEGRAM_RESPONSE_LOST`(`UNKNOWN`).
+  - 두 API는 내부망 전용이다. Gateway가 라우팅하지 않는다.
+- 관리자 알림 `kind`는 `PUBLICATION_HELD`·`DELIVERY_FAILED`(평가 서비스가 요청), `TELEGRAM_FAILED`·`TELEGRAM_UNKNOWN`(알림 서비스가 직접 보냄). 보류 `reason`은 `NO_RESULT_BY_CUTOFF`·`NOT_PUBLISHABLE`·`NOT_VERIFIED`, `detail`은 관리자가 읽을 설명이다. 리포트 링크는 넣지 않는다.
+- 채널 글은 평문 한 건이고 링크 미리보기를 끈다. `notification-publish-request.json`은 아래처럼 게시된다(링크는 줄임).
+
+  ```text
+  이번 주 관찰 후보 (2026-12-19 기준)
+
+  1. 삼성전자
+  두 부문의 영업흑자가 관찰 근거이며, 최근 귀속 이익 둔화가 이어지는지 확인할 필요가 있다.
+  · 시가총액 420조원, FY2025 귀속 순이익 35조원 (2026-12-17 시가총액·FY2025 귀속 순이익 / 원)
+  · 부문 가 영업이익 20조원, 부문 나 영업이익 10조원 (2026Q3 누적 / 원)
+
+  리포트: https://example.invalid/r/Zk3m…
+
+  이 정보는 공개 자료를 바탕으로 한 참고용 분석이며, 투자 권유가 아닙니다. 투자 판단과 그 결과의 책임은 본인에게 있으며, 원금 손실이 발생할 수 있습니다.
+  ```
+
+  `notification-publish-no-candidates.json`은 "이번 주 신규 관찰 후보 없음 (2026-12-19 기준)"과 고지 문구만 게시한다.
+- 미정: 리포트 화면 필드 확정(웹 비공개 영역). 글의 문구는 알림 서비스 구현(B04)에서 다듬을 수 있다.
