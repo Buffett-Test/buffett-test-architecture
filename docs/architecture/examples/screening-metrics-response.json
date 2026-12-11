@@ -96,16 +96,6 @@
           "formula": "영업이익 ÷ 현금흐름표 이자의 지급"
         },
         {
-          "name": "NET_DEBT_TO_EBITDA",
-          "value": null,
-          "period": "FY2025",
-          "periodType": "FY",
-          "unit": "MULTIPLE",
-          "scope": "연결",
-          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
-          "reason": "구조화 현금흐름표에 감가상각비 행 없음(주석에만 있는 회사)"
-        },
-        {
           "name": "ANNUAL_YEARS",
           "value": 5,
           "period": "FY2021~FY2025",
@@ -364,16 +354,6 @@
           "scope": "연결",
           "formula": "영업이익 ÷ 현금흐름표 이자의 지급",
           "reason": "이자 지급 없음 또는 값 없음"
-        },
-        {
-          "name": "NET_DEBT_TO_EBITDA",
-          "value": null,
-          "period": "FY2025",
-          "periodType": "FY",
-          "unit": "MULTIPLE",
-          "scope": "연결",
-          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
-          "reason": "순차입금 값 없음"
         },
         {
           "name": "ANNUAL_YEARS",
@@ -640,16 +620,6 @@
           "unit": "MULTIPLE",
           "scope": "연결",
           "formula": "영업이익 ÷ 현금흐름표 이자의 지급"
-        },
-        {
-          "name": "NET_DEBT_TO_EBITDA",
-          "value": null,
-          "period": "FY2025",
-          "periodType": "FY",
-          "unit": "MULTIPLE",
-          "scope": "연결",
-          "formula": "(차입금·사채 − 현금) ÷ (영업이익 + 감가상각비·상각비)",
-          "reason": "구조화 현금흐름표에 감가상각비 행 없음(주석에만 있는 회사)"
         },
         {
           "name": "ANNUAL_YEARS",
