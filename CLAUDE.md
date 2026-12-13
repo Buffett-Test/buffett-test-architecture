@@ -11,6 +11,7 @@
 | `docs/결정_기록.md` | **결정과 그 이유, 정정된 내용, 남은 일** (가장 먼저 읽을 것) |
 | `docs/planning/` | 최초 기획서와 `architecture.json` (초기 안. 이후 결정과 다른 부분은 아래 문서가 우선). `legacy/`는 더 이전 다이어그램 |
 | `docs/architecture/시스템구조.md` | **현재 기준 시스템 큰 틀** + AI 평가 구조 반영(5절), 문서 간 불일치(9절) |
+| `docs/architecture/웹_화면_설계.md` | 웹 경로, 화면별 표시 항목, 고지 위치, 공개 API 계약 (A05) |
 | `docs/architecture/02_VDCE_AI_EVALUATION_ARCHITECTURE.md` | AI 팀원의 평가 구조·실험 설계 (`proposed`, 서비스 구조 아님) |
 | `docs/architecture/AI_협의안건_판정위치.md` | AI 팀원 협의 안건과 **답변 요약(9절)** |
 | `docs/architecture/AI_ARCHITECTURE_TEST_REDESIGN.md` | VDCE 실험의 배경·데이터셋·모델 선정 근거 |
