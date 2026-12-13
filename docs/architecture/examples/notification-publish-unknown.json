@@ -1,0 +1,10 @@
+{
+  "selectionId": "SEL-2026W51-FULL",
+  "status": "UNKNOWN",
+  "postedAt": null,
+  "attempts": 1,
+  "error": {
+    "code": "TELEGRAM_RESPONSE_LOST",
+    "message": "텔레그램 응답을 받지 못해 게시 여부를 알 수 없습니다. 관리자가 채널을 확인할 때까지 다시 게시하지 않습니다"
+  }
+}
