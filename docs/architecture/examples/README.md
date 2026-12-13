@@ -105,9 +105,9 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 - M1에서 검증하는 연결은 `FULL` 선정 → 같은 `selectionId`의 리포트 발급·게시, 정상 후보 0개 → 링크 없는 공지, `PARTIAL` → 게시 요청 없음이다.
 - 전달·상태·오류(결정 기록 30절):
   - 평가 서비스는 전달 응답을 못 받으면 `GET /v1/publications/{selectionId}`로 먼저 확인하고, `404`일 때만 같은 본문으로 다시 보낸다. 월요일 10:00 KST까지 넘기지 못하면 관리자에게 알린다.
-  - 상태는 `ACCEPTED`·`POSTED`·`FAILED`·`UNKNOWN`. 오류는 `400 INVALID_PUBLICATION`, `404 PUBLICATION_NOT_FOUND`, `409 PUBLICATION_CONFLICT`(본문 `{"error": 코드}`). 게시 실패 코드는 `TELEGRAM_REJECTED`(`FAILED`)와 `TELEGRAM_RESPONSE_LOST`(`UNKNOWN`).
+  - 상태는 `ACCEPTED`·`POSTED`·`FAILED`·`UNKNOWN`. 오류는 `400 INVALID_PUBLICATION`, `404 PUBLICATION_NOT_FOUND`, `409 PUBLICATION_CONFLICT`(본문 `{"error": 코드}`). 게시 실패 코드는 `TELEGRAM_REJECTED`(`FAILED`, 텔레그램 거절), `TELEGRAM_UNAVAILABLE`(`FAILED`, `429`·연결 실패 재시도 소진)과 `TELEGRAM_RESPONSE_LOST`(`UNKNOWN`).
   - 두 API는 내부망 전용이다. Gateway가 라우팅하지 않는다.
-- 관리자 알림 `kind`는 `PUBLICATION_HELD`·`DELIVERY_FAILED`(평가 서비스가 요청), `TELEGRAM_FAILED`·`TELEGRAM_UNKNOWN`(알림 서비스가 직접 보냄). 보류 `reason`은 `NO_RESULT_BY_CUTOFF`·`NOT_PUBLISHABLE`·`NOT_VERIFIED`, `detail`은 관리자가 읽을 설명이다. 리포트 링크는 넣지 않는다.
+- 관리자 알림 `kind`는 `PUBLICATION_HELD`·`DELIVERY_FAILED`(평가 서비스가 요청), `TELEGRAM_FAILED`·`TELEGRAM_UNKNOWN`(알림 서비스가 직접 보냄). 보류 `reason`은 `NO_RESULT_BY_CUTOFF`·`NOT_PUBLISHABLE`·`NOT_VERIFIED`, `detail`은 관리자가 읽을 설명이다. 리포트 링크는 넣지 않는다. 형식이 맞지 않으면 `400 INVALID_ALERT`(본문 `{"error": 코드}`).
 - 채널 글은 평문 한 건이고 링크 미리보기를 끈다. `notification-publish-request.json`은 아래처럼 게시된다(링크는 줄임).
 
   ```text
