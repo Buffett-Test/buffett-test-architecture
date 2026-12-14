@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "snapshotId": "SN-06d6dfbf7c322f33",
+  "snapshotId": "SN-3e8a1e3771f964e4",
   "companyId": "005930",
   "asOf": "2026-12-19T09:00:00+09:00",
-  "priceDate": "2026-12-17",
+  "priceDate": "2026-12-18",
   "createdAt": "2026-12-19T09:05:12+09:00",
   "basis": {
     "consolidation": "CONSOLIDATED",
@@ -29,12 +29,12 @@
     {
       "sourceId": "S2",
       "kind": "KRX_PRICE",
-      "versionId": "krx-005930-20261217-v1",
-      "observationDate": "2026-12-17",
+      "versionId": "krx-005930-20261218-v1",
+      "observationDate": "2026-12-18",
       "availability": {
-        "availableBy": "2026-12-18T08:00:00+09:00",
+        "availableBy": "2026-12-19T08:00:00+09:00",
         "method": "SOURCE_RECORD",
-        "recordRef": "records/S2/krx-005930-20261217-v1"
+        "recordRef": "records/S2/krx-005930-20261218-v1"
       },
       "url": "https://example.invalid/sources/krx-close"
     },
