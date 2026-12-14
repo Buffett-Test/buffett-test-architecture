@@ -19,7 +19,7 @@
     {
       "companyId": "005930",
       "expectedEvaluationId": "EV-2026W51-005930-ZERO",
-      "expectedSnapshotId": "SN-06d6dfbf7c322f33",
+      "expectedSnapshotId": "SN-3e8a1e3771f964e4",
       "runStatus": "COMPLETED",
       "evaluation": {
         "meta": {
@@ -31,7 +31,7 @@
         },
         "companyId": "005930",
         "evaluationId": "EV-2026W51-005930-ZERO",
-        "snapshotId": "SN-06d6dfbf7c322f33",
+        "snapshotId": "SN-3e8a1e3771f964e4",
         "valuation": {
           "priceAttractiveness": "UNATTRACTIVE",
           "method": "확정 사업연도 PER와 반복 수익력의 하방 비교",
@@ -171,8 +171,8 @@
           {
             "id": "E16",
             "source": "S2 KRX 시세와 S3 최근 사업보고서",
-            "availability": "S2 2026-12-18 08:00 KST, S3 2026-03-20 00:00 KST까지 사용 버전 가용 확인",
-            "periodUnit": "2026-12-17 시가총액·FY2025 귀속 순이익 / 원",
+            "availability": "S2 2026-12-19 08:00 KST, S3 2026-03-20 00:00 KST까지 사용 버전 가용 확인",
+            "periodUnit": "2026-12-18 시가총액·FY2025 귀속 순이익 / 원",
             "excerpt": "시가총액 420조원, FY2025 귀속 순이익 35조원",
             "references": [
               {

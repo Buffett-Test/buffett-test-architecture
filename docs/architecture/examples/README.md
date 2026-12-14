@@ -12,7 +12,7 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 
 ## 1-1. 실제 스냅샷 (A03-04 인계)
 
-테스트 DB에서 `POST /v1/snapshots`로 만든 실제 응답이다. 요청은 `{"companyIds":["005930","105560"],"asOf":"2026-12-05T09:00:00+09:00","priceDate":"2026-12-03"}`.
+테스트 DB에서 `POST /v1/snapshots`로 만든 실제 응답이다. 요청은 `{"companyIds":["005930","105560"],"asOf":"2026-12-05T09:00:00+09:00","priceDate":"2026-12-03"}`. 결정 기록 36절(금요일 종가) 이전에 목요일 종가로 실측한 기록이라 날짜를 바꾸지 않았다.
 
 | 파일 | 설명 |
 | --- | --- |
@@ -43,9 +43,9 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 
 | 파일 | 요청 | 보여 주는 것 |
 | --- | --- | --- |
-| `screening-metrics-response.json` | `priceDate=20261203&asOf=2026-12-05T09:00:00+09:00` | 정상·지표 결측·수집 실패 |
-| `screening-metrics-holiday.json` | `priceDate=20260924&asOf=2026-09-26T09:00:00+09:00` | 목요일 휴장(2026 추석): 응답 `priceDate`가 직전 거래일 `2026-09-23` |
-| `screening-metrics-not-published.json` | `priceDate=20261217`(아직 공개 전) | HTTP 409. `message`에 사유. 앞날 종가로 넘어가지 않는다(결정 기록 16절) |
+| `screening-metrics-response.json` | `priceDate=20261203&asOf=2026-12-05T09:00:00+09:00` | 정상·지표 결측·수집 실패. 36절 이전 목요일 종가로 실측한 응답 |
+| `screening-metrics-holiday.json` | `priceDate=20260925&asOf=2026-09-26T09:00:00+09:00` | 금요일 휴장(2026 추석 9/24~26): 응답 `priceDate`가 직전 거래일 `2026-09-23` |
+| `screening-metrics-not-published.json` | `priceDate=20261218`(아직 공개 전) | HTTP 409. `message`에 사유. 앞날 종가로 넘어가지 않는다(결정 기록 16절) |
 
 기업마다 `industryCode`·`industryDivision`·`companyType`이 있다. `companyType`은 5개 유형 `GENERAL`·`CYCLICAL`·`BANK_INSURANCE`·`CAPITAL_MARKETS`·`HOLDING`(결정 기록 26절). 예시의 세 기업:
 
@@ -115,7 +115,7 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 
   1. 삼성전자
   두 부문의 영업흑자가 관찰 근거이며, 최근 귀속 이익 둔화가 이어지는지 확인할 필요가 있다.
-  · 시가총액 420조원, FY2025 귀속 순이익 35조원 (2026-12-17 시가총액·FY2025 귀속 순이익 / 원)
+  · 시가총액 420조원, FY2025 귀속 순이익 35조원 (2026-12-18 시가총액·FY2025 귀속 순이익 / 원)
   · 부문 가 영업이익 20조원, 부문 나 영업이익 10조원 (2026Q3 누적 / 원)
 
   리포트: https://example.invalid/r/Zk3m…
