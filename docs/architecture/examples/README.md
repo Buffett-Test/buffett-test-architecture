@@ -67,7 +67,7 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 | `small-job-running.json` | `GET /v1/jobs/{jobId}` 진행 중 |
 | `small-job-completed.json` | 완료. `result`는 Small 응답. `C1`(차입금 ≤ 자기자본 10%)은 `E01`의 차입금 20조 ÷ 자기자본 400조 = 5%라 `MET`. `references`가 두 값의 출처와 필드를 가리킨다 |
 | `small-job-failed.json` | 실패(`OUTPUT_INVALID`). 자동 재시도 없음 |
-| `large-request.json` → `large-accepted.json` → `large-job-completed.json` | `SEL-2026W51-PARTIAL`. 승인 조건 C1을 전달한다. 비교 1·재검토 1·실패 1로 후보 한 곳이 있어도 `PARTIAL`이며 게시 요청을 만들지 않는다 |
+| `large-request.json` → `large-accepted.json` → `large-job-completed.json` | `SEL-2026W51-PARTIAL`. 승인 조건 C1을 전달한다. 비교 1·재검토 1·실패 1로 후보 한 곳이 있어도 평가를 마친 기업이 3곳 중 1곳이라 90%에 못 미쳐 게시 요청을 만들지 않는다 |
 | `large-request-full.json` → `large-job-completed-full.json` | `SEL-2026W51-FULL`. Small 완료 응답을 그대로 사용한다. Large가 검증된 가격·사업·하방 근거에 기대 한 곳을 선정하고 `publishable: true`를 반환한다 |
 | `large-request-zero.json` → `large-job-completed-zero.json` | `SEL-2026W51-ZERO`. 한 곳을 정상 비교했으나 적격 기업이 없다. `FULL`·`normalZeroCandidates: true`·`publishable: false`다 |
 | `large-job-failed.json` | 실패(`INPUT_INVALID`) |
@@ -99,15 +99,15 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
   - 같은 `selectionId`로 본문이 다른 요청이 오면 `409`로 거부하고 게시하지 않는다. 같은 본문이면 기존 상태를 돌려준다.
 - `report-response.json`은 FULL 예시(`large-request-full.json`·`large-job-completed-full.json`·`snapshot-response.json`)로 평가 서비스 코드가 만든 값이다. 검산을 통과하고(`publishable: true`), 허용 필드만 담는다: Large 설명, 검증된 Small 설명, 당시 공통 지표, 근거 발췌, 인용 출처의 URL·가용 시점. 내부 가치 범위·조건부 전망·가격 등급·비교 상태·다른 기업 판정·실행 정보·스냅샷 경로는 없다. 잘못되거나 폐기된 토큰은 `404 {"error":"REPORT_NOT_FOUND"}`이며 만료는 없다.
 - 평가 실패 주는 게시 요청을 보내지 않는다(관리자에게만 알림).
-- 월요일 09:00 KST에 검증·저장된 현재 선정 결과로 배치당 한 번 게시 요청을 확정한다. `publishable: true`이면 후보 요약과 링크를, `normalZeroCandidates: true`이면 “이번 주 신규 관찰 후보 없음”을 링크 없이 게시한다. 미완료·부분 완료·실패·비교 불가인 배치는 게시를 보류하고, 정시 이후 복구분은 내부에 기록한다.
+- 월요일 09:00 KST에 검증·저장된 현재 선정 결과로 배치당 한 번 게시 요청을 확정한다. `publishable: true`이면 후보 요약과 링크를, `normalZeroCandidates: true`이면 “이번 주 신규 관찰 후보 없음”을 링크 없이 게시한다. 평가를 마친 기업이 90% 이상인 `PARTIAL`에 검증된 후보가 있으면 같은 형식으로 게시하고, 평가한 기업 수는 관리자 알림 `PUBLISHED_PARTIAL`로만 보낸다(결정 기록 47절). 그 밖의 부분 완료와 미완료·실패·비교 불가인 배치는 게시를 보류하고, 정시 이후 복구분은 내부에 기록한다.
 - 텔레그램 응답 유실 시 게시 상태는 `UNKNOWN`이다. 관리자가 채널을 확인할 때까지 재게시를 보류한다.
 - 고지 문구는 알림 서비스가 메시지 맨 끝에 붙인다(결정 기록 14절 "텔레그램 고지"). 요청에는 넣지 않는다.
-- M1에서 검증하는 연결은 `FULL` 선정 → 같은 `selectionId`의 리포트 발급·게시, 정상 후보 0개 → 링크 없는 공지, `PARTIAL` → 게시 요청 없음이다.
+- M1에서 검증하는 연결은 `FULL` 선정 → 같은 `selectionId`의 리포트 발급·게시, 정상 후보 0개 → 링크 없는 공지, 평가를 마친 기업이 90% 미만인 `PARTIAL` → 게시 요청 없음이다.
 - 전달·상태·오류(결정 기록 30절):
   - 평가 서비스는 전달 응답을 못 받으면 `GET /v1/publications/{selectionId}`로 먼저 확인하고, `404`일 때만 같은 본문으로 다시 보낸다. 월요일 10:00 KST까지 넘기지 못하면 관리자에게 알린다.
   - 상태는 `ACCEPTED`·`POSTED`·`FAILED`·`UNKNOWN`. 오류는 `400 INVALID_PUBLICATION`, `404 PUBLICATION_NOT_FOUND`, `409 PUBLICATION_CONFLICT`(본문 `{"error": 코드}`). 게시 실패 코드는 `TELEGRAM_REJECTED`(`FAILED`, 텔레그램 거절), `TELEGRAM_UNAVAILABLE`(`FAILED`, `429`·연결 실패 재시도 소진)과 `TELEGRAM_RESPONSE_LOST`(`UNKNOWN`).
   - 두 API는 내부망 전용이다. Gateway가 라우팅하지 않는다.
-- 관리자 알림 `kind`는 `PUBLICATION_HELD`·`DELIVERY_FAILED`(평가 서비스가 요청), `TELEGRAM_FAILED`·`TELEGRAM_UNKNOWN`(알림 서비스가 직접 보냄). 보류 `reason`은 `NO_RESULT_BY_CUTOFF`·`NOT_PUBLISHABLE`·`NOT_VERIFIED`, `detail`은 관리자가 읽을 설명이다. 리포트 링크는 넣지 않는다. 형식이 맞지 않으면 `400 INVALID_ALERT`(본문 `{"error": 코드}`).
+- 관리자 알림 `kind`는 `PUBLICATION_HELD`·`PUBLISHED_PARTIAL`(일부 기업의 평가가 빠진 채 게시)·`DELIVERY_FAILED`(평가 서비스가 요청), `TELEGRAM_FAILED`·`TELEGRAM_UNKNOWN`(알림 서비스가 직접 보냄). 보류 `reason`은 `NO_RESULT_BY_CUTOFF`·`NOT_PUBLISHABLE`·`NOT_VERIFIED`, `detail`은 관리자가 읽을 설명이다. 리포트 링크는 넣지 않는다. 형식이 맞지 않으면 `400 INVALID_ALERT`(본문 `{"error": 코드}`).
 - 채널 글은 평문 한 건이고 링크 미리보기를 끈다. `notification-publish-request.json`은 아래처럼 게시된다(링크는 줄임).
 
   ```text
