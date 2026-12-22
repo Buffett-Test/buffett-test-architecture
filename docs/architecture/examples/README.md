@@ -25,7 +25,7 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
 
 - 지표 값이 없으면 `value: null`과 `reason`. 예: KB금융 `INTEREST_COVERAGE`는 "이자 지급 없음 또는 값 없음"
 - ② 부문·⑤ KPI·⑥ 비용·⑩⑪ 항목 같은 구조화 값은 실제 요약(이슈 Q05) 전까지 비어 있고, 서술 절은 원문 발췌가 `summary`에 들어 있다(결정 기록 18절)
-- ECOS 출처의 `availableBy`가 `2026-12-10T10:28:25+09:00`으로 `asOf`보다 뒤다(지난 마감으로 만든 테스트라서). `STRICT`에서는 가용성을 확인할 수 없는 자료로 판정해야 하는 예다
+- ECOS 출처의 `availableBy`가 `2026-12-10T10:28:25+09:00`으로 `asOf`보다 뒤다(지난 마감으로 만든 테스트라서). `STRICT`에서는 가용성을 확인할 수 없는 자료로 판정해야 하는 예다. 결정 기록 53절 전에 만든 예시라 받은 시각이 들어 있고, 지금은 공개된 시각이 들어간다
 
 근거 경로에서 출처 찾기(EvaluationEngine API 2절): `meta.asOf`가 `snapshot.asOf`와 같은지 확인하고, `evidence[].references[].path`와 같거나 그 상위인 `fieldSources` 키 중 가장 긴 것을 고른다. 그 `sourceId`로 `sources[]`의 `versionId`·`availability`를 본다. 아래는 `snapshot-real-005930.json`에서 실제로 찾은 결과다.
 
