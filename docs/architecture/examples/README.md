@@ -108,15 +108,13 @@ S01-01 서비스 경계 검증용 합성 예시다. 숫자·공시·URL·가용 
   - 상태는 `ACCEPTED`·`POSTED`·`FAILED`·`UNKNOWN`. 오류는 `400 INVALID_PUBLICATION`, `404 PUBLICATION_NOT_FOUND`, `409 PUBLICATION_CONFLICT`(본문 `{"error": 코드}`). 게시 실패 코드는 `TELEGRAM_REJECTED`(`FAILED`, 텔레그램 거절), `TELEGRAM_UNAVAILABLE`(`FAILED`, `429`·연결 실패 재시도 소진)과 `TELEGRAM_RESPONSE_LOST`(`UNKNOWN`).
   - 두 API는 내부망 전용이다. Gateway가 라우팅하지 않는다.
 - 관리자 알림 `kind`는 `PUBLICATION_HELD`·`PUBLISHED_PARTIAL`(일부 기업의 평가가 빠진 채 게시)·`DELIVERY_FAILED`(평가 서비스가 요청), `TELEGRAM_FAILED`·`TELEGRAM_UNKNOWN`(알림 서비스가 직접 보냄). 보류 `reason`은 `NO_RESULT_BY_CUTOFF`·`NOT_PUBLISHABLE`·`NOT_VERIFIED`, `detail`은 관리자가 읽을 설명이다. 리포트 링크는 넣지 않는다. 형식이 맞지 않으면 `400 INVALID_ALERT`(본문 `{"error": 코드}`).
-- 채널 글은 평문 한 건이고 링크 미리보기를 끈다. `notification-publish-request.json`은 아래처럼 게시된다(링크는 줄임).
+- 채널 글은 평문 한 건이고 링크 미리보기를 끈다. 후보마다 이름·한 줄 요약만 넣고, 요청의 `keyEvidence`는 글에 넣지 않는다(결정 기록 51절). `notification-publish-request.json`은 아래처럼 게시된다(링크는 줄임).
 
   ```text
   이번 주 관찰 후보 (2026-12-19 기준)
 
   1. 삼성전자
   두 부문의 영업흑자가 관찰 근거이며, 최근 귀속 이익 둔화가 이어지는지 확인할 필요가 있다.
-  · 시가총액 420조원, FY2025 귀속 순이익 35조원 (2026-12-18 시가총액·FY2025 귀속 순이익 / 원)
-  · 부문 가 영업이익 20조원, 부문 나 영업이익 10조원 (2026Q3 누적 / 원)
 
   리포트: https://example.invalid/r/Zk3m…
 
