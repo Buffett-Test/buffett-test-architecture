@@ -10,6 +10,7 @@
 - [시스템 구조](docs/architecture/시스템구조.md)
 - [운영 평가 API](docs/architecture/EvaluationEngine_API.md)
 - [평가 입력 스냅샷](docs/architecture/스냅샷_스키마.md)
+- [재무지표 입력 계약](docs/architecture/재무지표_입력_계약.md)
 - [데이터 소스 정리](docs/data/데이터_소스_정리.md)
 - [정기보고서 요소 정리](docs/data/정기보고서_요소_정리.md)
 - [법적 가이드라인](docs/법적가이드라인.md)
