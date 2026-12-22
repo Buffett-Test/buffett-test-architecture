@@ -50,10 +50,11 @@
 
 - `snapshot`: 데이터 서비스의 평가 입력 스냅샷 JSON을 평가 서비스가 그대로 넣는다. 내부 구조는 `스냅샷_스키마.md`를 따른다.
 - 첫 Small 접수에 사용한 스냅샷을 배치 대상 기록에 고정하고, `meta.asOf`와 `snapshot.asOf`가 일치하는지 검증한다.
-- `screeningContext`(선택, A09-01 합의, 구현 전): 사전 선별이 실제로 쓴 기업 유형과 경고. 예: `{"companyType": "CYCLICAL", "flags": ["CYCLICAL"]}`.
+- `screeningContext`(선택, B09-03): 사전 선별이 실제로 쓴 기업 유형. 예: `{"companyType": "CYCLICAL"}`.
   - `companyType`은 `GENERAL`·`CYCLICAL`·`BANK_INSURANCE`·`CAPITAL_MARKETS`·`HOLDING` 중 하나다.
-  - `flags`는 `CYCLICAL`·`TURNAROUND`·`ONE_OFF_INCOME_SUSPECTED`·`NO_HEALTH_METRIC`·`NO_CASH_QUALITY_METRIC` 중 해당하는 것이다. **빈 배열은 경고가 없다고 확인됐다는 뜻이 아니다.**
-  - 점수·순위·전주 후보 여부는 보내지 않는다. 필드가 없으면 "확인 불가"로 읽는다.
+  - 최초 접수와 재평가는 같은 값을 보낸다. 유형을 모르면 필드를 넣지 않으며, 필드가 없다고 일반 기업으로 간주하지 않는다.
+  - 워커는 유형을 참고 맥락으로만 모델에 준다. 근거로 인용할 수 없고, 이것만으로 등급을 정하지 않는다.
+  - 선별 경고(`flags`)·점수·순위·선정 관점·전주 후보 여부는 보내지 않는다.
 - `conditions`는 이 기업에 적용되는 배치 승인 목록이다. 항목은 문자열 `conditionId`, `target`(`ALL` 또는 기업 ID), `criterion`, `requiredEvidence`로 구성한다. 적용 조건이 없으면 빈 배열이다.
 
 ### 응답 (`result`)
