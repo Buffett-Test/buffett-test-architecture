@@ -18,6 +18,7 @@
 | `docs/data/데이터_소스_정리.md` | 사용하는 API, 실제 호출로 확인한 결과, 가공 규칙 |
 | `docs/data/정기보고서_요소_정리.md` | 정기보고서에서 평가에 넣는 15개 요소 |
 | `docs/architecture/EvaluationEngine_API.md`, `docs/architecture/스냅샷_스키마.md` | 운영 JSON 계약, 작업 복구, 게시용 근거 검증 |
+| `docs/architecture/백엔드_패키지_구조.md` | 백엔드 세 서비스의 패키지와 의존 방향, 남은 객체지향 과제 (결정 기록 52절) |
 | `docs/architecture/업종_동향_출처.md` | 업종 동향(E19) 출처, 섹터별 대응표, 공개 시점 규칙, 쓰지 않는 자료 |
 | `docs/data/samples/` | 2023-12-05 기준 실험 표본 40개. 반도체·제약바이오·필수소비재·유통 각 10개. 원본 시세는 `*_price/`에 로컬 보관하고 AI 실험에는 `*_masked/`를 사용 |
 | `test/` | Small·Large Agent 프롬프트와 Markdown 실험 실행 안내. 평가 계약 v2는 판정·상태의 의미와 선정 상한(0~3개)의 기준 |
